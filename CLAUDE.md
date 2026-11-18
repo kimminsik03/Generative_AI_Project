@@ -115,7 +115,8 @@ Generative_AI_Project/
 - 지도는 처음에 JSON 파일(`client/src/data/bins.json`)로 개발하고, 칸 이름을 `bins`와 같게(`name`, `lat`, `lng`, `fill_level`) 맞춘 뒤 `/api/bins`로 교체한다.
 - 팀원 새 페이지 주소: 자주하는 질문 `/faq`(`pages/Faq.tsx`), 약관 `/terms`(`pages/Terms.tsx`), 공지사항(옵션) `/notice`(`pages/Notice.tsx`)
 - 문서 역할: `README.md` = 프로젝트 개요(동기·요구사항·진행 상황·일정), `docs/팀원-가이드.md` = 팀원 할 일·규칙·Claude 무료 버전용 프롬프트,
-  `docs/git-가이드.md` = 클론·설치·실행부터 브랜치·커밋·PR까지 (환경 설정 명령이 바뀌면 이 파일을 고칠 것).
+  `docs/환경-구축-가이드.md` = 프로그램 설치·clone·패키지·.env·실행, Windows 전용 (설치·실행 명령이 바뀌면 이 파일을 고칠 것),
+  `docs/git-가이드.md` = 브랜치·커밋·PR 매일 작업 순서.
   기능이 완료되면 README의 "요구사항과 진행 상황" 표 상태도 같이 갱신할 것
 - **네이버 지도 스크립트는 `client/index.html`에서 이미 불러온다** (`?ncpKeyId=%VITE_NAVER_MAP_CLIENT_ID%`, Vite가 키 값을 채움).
   파라미터 이름은 반드시 `ncpKeyId` (11/17 확인. 옛 이름 `ncpClientId`는 인증 실패).

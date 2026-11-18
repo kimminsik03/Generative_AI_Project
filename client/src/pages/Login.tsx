@@ -15,7 +15,7 @@ export default function Login() {
   }
 
   async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
-    e.preventDefault();
+    e.preventDefault(); 
     setError("");
     setSubmitting(true);
     try {
