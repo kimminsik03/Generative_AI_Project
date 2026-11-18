@@ -114,7 +114,8 @@ Generative_AI_Project/
 - 팀원 담당 파일: `pages/MapPage.tsx`, 메뉴·자주하는 질문·약관 페이지. 이 파일들은 팀원과 상의 없이 크게 바꾸지 않는다.
 - 지도는 처음에 JSON 파일(`client/src/data/bins.json`)로 개발하고, 칸 이름을 `bins`와 같게(`name`, `lat`, `lng`, `fill_level`) 맞춘 뒤 `/api/bins`로 교체한다.
 - 팀원 새 페이지 주소: 자주하는 질문 `/faq`(`pages/Faq.tsx`), 약관 `/terms`(`pages/Terms.tsx`), 공지사항(옵션) `/notice`(`pages/Notice.tsx`)
-- 문서 역할: `README.md` = 프로젝트 개요(동기·요구사항·진행 상황·일정), `docs/팀원-가이드.md` = 팀원 환경 설정·할 일·Claude 무료 버전용 프롬프트.
+- 문서 역할: `README.md` = 프로젝트 개요(동기·요구사항·진행 상황·일정), `docs/팀원-가이드.md` = 팀원 할 일·규칙·Claude 무료 버전용 프롬프트,
+  `docs/git-가이드.md` = 클론·설치·실행부터 브랜치·커밋·PR까지 (환경 설정 명령이 바뀌면 이 파일을 고칠 것).
   기능이 완료되면 README의 "요구사항과 진행 상황" 표 상태도 같이 갱신할 것
 - **네이버 지도 스크립트는 `client/index.html`에서 이미 불러온다** (`?ncpKeyId=%VITE_NAVER_MAP_CLIENT_ID%`, Vite가 키 값을 채움).
   파라미터 이름은 반드시 `ncpKeyId` (11/17 확인. 옛 이름 `ncpClientId`는 인증 실패).
@@ -140,7 +141,9 @@ Generative_AI_Project/
   공용: `client/src/bins.ts`(위치 + 가까운 자판기), `components/FillBar.tsx`(찬 정도 막대), `format.ts`. 환전(`/redeem`)은 아직 `ComingSoon`
 - 개발용 임시 데이터: `Server\venv\Scripts\python Server\seed_dev.py` (다시 넣기) / `--clean` (지우기).
   "[테스트]" 자판기 8개 + 테스트 회원 `test@rebin.dev` / `test1234` (보유 480P). 실제 자판기 데이터 넣기 전에 `--clean`.
-- 남은 정리: `git init` 후 `.env`·`venv`·`node_modules`가 무시되는지 확인
+- 완료(11/18): GitHub 저장소 `kimminsik03/Generative_AI_Project` (Private, `main`). `.env`·`venv`·`node_modules` 제외 확인. 팀원 초대·clone 완료.
+  **git 규칙:** 팀장은 `main`에 직접 커밋(push 전 `npm run dev`로 동작 확인 + `git pull` 먼저), 팀원은 `feature/작업이름` 브랜치 → PR → 팀장이 Merge.
+  큰 작업(챗봇 등)은 팀장도 브랜치 권장
 - 완료(11/17): 내 정보 관리 `/account` (이름·전화번호 수정, 비밀번호 변경). 마이페이지에서 링크. **회원 탈퇴는 팀원 담당**
   (서버에 `DELETE /api/auth/me` 추가 → `get_current_user`로 본인 확인 후 `supabase.auth.admin.delete_user`. 11/18: profiles·recycle_logs·redemptions의 user_id FK를 모두 `on delete cascade`로 변경·확인 완료 → `delete_user` 한 번이면 기록까지 같이 삭제됨.
   새 테이블에 user_id를 둘 때도 `references auth.users(id) on delete cascade`로 만들 것)
