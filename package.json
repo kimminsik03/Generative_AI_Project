@@ -1,0 +1,13 @@
+{
+  "name": "generative-ai-project",
+  "private": true,
+  "scripts": {
+    "dev": "npm run stop && concurrently -k -n server,client -c blue,green \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "cd Server && venv\\Scripts\\python -m uvicorn main:app --reload",
+    "dev:client": "npm --prefix client run dev",
+    "stop": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/stop-server.ps1"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7"
+  }
+}
