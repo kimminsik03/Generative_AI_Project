@@ -1,0 +1,195 @@
+# ReBin 프로젝트 소개 (Claude에게 주는 자료)
+
+> **팀원 사용법:** 웹 claude.ai에서 새 대화를 시작할 때 채팅창의 **+ 버튼 → 파일 업로드**로 이 파일(`D:\Generative_AI_Project\docs\claude-프로젝트-소개.md`)을 첨부하고, 하고 싶은 작업과 관련 파일 내용을 붙여넣으세요.
+> 파일 탐색기에서 이 파일을 채팅창으로 끌어다 놓아도 됩니다.
+> 이 파일에는 키 값이 없어서 Claude에 올려도 안전합니다. `.env` 내용은 절대 붙여넣지 마세요.
+> 팀장이 기능을 추가하면 이 파일도 같이 갱신합니다. 작업 전에 `git pull`로 최신본을 받으세요.
+
+---
+
+## 나에 대해 (Claude에게)
+
+- 나는 2인 팀 웹 프로젝트 **ReBin(리빈)** 의 **팀원**이다. React와 TypeScript는 처음이다.
+- 코드를 줄 때는 **어느 파일의 어디에** 넣는지 같이 알려주고, 처음 나오는 문법은 짧게 설명해 달라.
+- 내가 보여주지 않은 파일의 내용을 추측해서 고치지 말고, 필요하면 그 파일을 보여 달라고 말해 달라.
+- 마감: 발표 2026-12-11. 팀장(민식)이 서버와 핵심 기능, 내가 지도·자판기 자료·메뉴 페이지를 맡는다.
+
+## 프로젝트 개요
+
+재활용 웹사이트. 페트병 자판기 위치와 찬 정도를 지도에서 보고, 자판기 앞에서 인증해 포인트를 쌓고, 분리배출 방법은 AI 챗봇에게 묻는다.
+실제 자판기와 연동하지 않으며 찬 정도·인증·환전은 모두 **시뮬레이션**이다.
+
+| 구분 | 기술 | 주소 |
+|---|---|---|
+| 화면 (`client/`) | React 19, TypeScript, Vite 8, react-router-dom | http://localhost:5173 |
+| 서버 (`Server/`) | Python 3.12, FastAPI | http://127.0.0.1:8000 |
+| DB · 로그인 | Supabase (PostgreSQL + Auth). **서버에서만** 사용 | |
+| 챗봇 | OpenAI API (팀장이 개발 예정) | |
+| 지도 | 네이버 지도 Web Dynamic Map | |
+
+- `npm run dev` 한 번으로 서버와 화면이 같이 켜진다. Vite가 `/api` 요청을 8000번 서버로 넘겨준다.
+- 환경변수는 최상위 `.env` 하나를 서버와 화면이 같이 쓴다. 화면에서는 `VITE_`로 시작하는 값만 보인다.
+- 개발 환경은 Windows, VS Code.
+
+## 진행 상황 (2026-11-18 기준)
+
+| 기능 | 상태 | 담당 |
+|---|:-:|:-:|
+| 회원가입 · 로그인 · 로그아웃 | ✅ | 팀장 |
+| 홈 (보유 포인트, 가까운 자판기 3곳) | ✅ | 팀장 |
+| 자판기 인증 → 포인트 적립 `/recycle` | ✅ | 팀장 |
+| 포인트 내역 `/points` | ✅ | 팀장 |
+| 내 정보 관리 `/account` (이름·전화번호·비밀번호) | ✅ | 팀장 |
+| 자판기 자료 `client/src/data/bins.json` | ⬜ | **나** |
+| 햄버거 메뉴, 자주하는 질문 `/faq`, 약관 `/terms`, 공지사항 `/notice`(옵션) | ⬜ | **나** |
+| 지도 `/map` | ⬜ (빈 틀만 있음) | **나** |
+| 회원 탈퇴 (`DELETE /api/auth/me`) | ⬜ | **나** |
+| 챗봇 `/chat` | ⬜ (빈 틀만 있음) | 팀장 |
+| 환전 `/redeem` (옵션) | ⬜ ("준비 중" 화면) | 팀장 |
+
+## 파일 구조
+
+```
+Generative_AI_Project/
+├── .env                   비밀 키 (git에 안 올라감. 내용을 Claude에 붙여넣지 말 것)
+├── package.json           npm run dev / stop
+├── client/
+│   ├── index.html         네이버 지도 스크립트를 여기서 이미 불러옴
+│   └── src/
+│       ├── main.tsx       시작점 (AuthProvider, BrowserRouter로 App을 감쌈)
+│       ├── App.tsx        상단 메뉴(<header>) + 주소별 페이지 연결(<Routes>)
+│       ├── api.ts         서버 요청 함수 api()
+│       ├── auth/          로그인 상태 (AuthContext.ts의 useAuth, AuthProvider.tsx)
+│       ├── bins.ts        내 위치 구하기 + 가까운 자판기 요청
+│       ├── format.ts      숫자·날짜 표시 형식
+│       ├── components/FillBar.tsx   찬 정도 막대
+│       ├── styles.css     모든 스타일. 맨 위에 색 변수
+│       └── pages/         Home, Login, Register, MyPage, Account, Recycle, Points,
+│                          ComingSoon("준비 중" 화면), Chat(빈 틀), MapPage(빈 틀)
+└── Server/
+    ├── main.py            라우터 등록 (auth, points, bins, recycle)
+    ├── db.py              Supabase 연결 (supabase 관리자 클라이언트)
+    ├── auth.py            /api/auth/* 가입·로그인·내 정보, get_current_user
+    ├── points.py          /api/points
+    ├── bins.py            /api/bins/nearby
+    ├── recycle.py         /api/recycle
+    └── seed_dev.py        개발용 테스트 데이터 넣기/지우기
+```
+
+## 꼭 지킬 규칙
+
+1. **화면(client)에서 Supabase를 직접 쓰지 않는다.** supabase-js를 설치하지 않는다. 데이터는 항상 서버 `/api/...`로 요청한다.
+2. **비밀 키를 화면 코드에 넣지 않는다.** 비밀 키 이름에 `VITE_`를 붙이지 않는다.
+3. **서버에서 로그인 사용자는 `get_current_user(request, response)`로 가져온다.** user_id를 요청 값(body, 주소)으로 받지 않는다.
+4. **색은 `styles.css` 맨 위 변수만 쓴다:** `var(--main)`(초록), `var(--bg)`, `var(--text)`, `var(--error)`. `#2e7d32` 같은 색 코드를 직접 쓰지 않는다.
+5. **한 줄에 한 문장.** `if (!x) return;` 처럼 한 줄로 쓰지 않고 중괄호와 줄바꿈으로 쓴다.
+6. **모든 API 주소는 `/api`로 시작한다.**
+7. **서버 오류 응답에는 DB 오류 원문을 넣지 않고** 한국어 안내 문구만 보낸다 (`HTTPException(400, "…")`).
+8. 팀장 파일(`App.tsx`, `auth.py`, `Account.tsx`, `styles.css` 등)을 크게 바꿀 때는 팀장에게 먼저 말한다.
+9. 작업은 `feature/작업이름` 브랜치에서 하고 PR로 올린다. `main`에서 직접 작업하지 않는다.
+
+## 자주 쓰는 코드 모양
+
+**서버에 요청하기** (`client/src/api.ts`)
+```tsx
+import { api, ApiError } from "../api";
+
+// GET: 주소에서 /api는 빼고 쓴다
+const data = await api<{ balance: number }>("/points");
+
+// body가 있으면 자동으로 POST
+await api("/recycle", { body: { bin_id: 1, item_type: "pet", quantity: 3 } });
+
+// 다른 방식은 method로
+await api("/auth/me", { method: "DELETE" });
+
+// 실패하면 ApiError가 던져지고 message에 서버의 한국어 안내 문구가 들어 있다
+try {
+  await api("/points");
+} catch (err) {
+  if (err instanceof ApiError) {
+    setError(err.message);
+  }
+}
+```
+
+**로그인 상태 가져오기** (`client/src/auth/AuthContext.ts`)
+```tsx
+import { useAuth } from "../auth/AuthContext";
+
+const { user, logout } = useAuth();   // user: { id, email, name, phone } 또는 null(로그아웃 상태)
+```
+
+**새 페이지 연결하기** (`client/src/App.tsx`)
+```tsx
+import Faq from "./pages/Faq";                 // 위쪽 import 모음에 추가
+<Route path="/faq" element={<Faq />} />       // <Routes> 안에 추가
+```
+페이지 이동은 `react-router-dom`의 `<NavLink to="/faq">` 또는 `const navigate = useNavigate(); navigate("/");`
+
+**서버에 로그인 필요한 API 만들기** (`Server/auth.py` 안)
+```python
+@router.delete("/me")
+def delete_me(request: Request, response: Response):
+    user = get_current_user(request, response)   # 로그인 안 했으면 여기서 401
+    ...
+```
+- `router = APIRouter(prefix="/api/auth")` 이므로 `@router.delete("/me")` = `DELETE /api/auth/me`
+- 같은 파일의 `change_password` 함수가 참고하기 좋은 예시다.
+- 오류 원문은 `log.warning("…실패: %s", e)`로 서버 로그에만 남기고, 응답은 `HTTPException(500, "한국어 문구")`.
+
+## 이미 있는 서버 API
+
+| 방식 | 주소 | 하는 일 |
+|---|---|---|
+| POST | `/api/auth/register` | 회원가입 `{ email, password, name, phone }` |
+| POST | `/api/auth/login` | 로그인 `{ email, password }` |
+| POST | `/api/auth/logout` | 로그아웃 |
+| GET | `/api/auth/me` | 내 정보 (로그인 안 했으면 401) |
+| PATCH | `/api/auth/me` | 이름·전화번호 수정 `{ name, phone }` |
+| POST | `/api/auth/password` | 비밀번호 변경 `{ current_password, new_password }` |
+| GET | `/api/points` | `{ balance, earned, spent, history[] }` |
+| GET | `/api/bins/nearby?lat=&lng=&limit=3` | 가까운 자판기 (`distance_km` 포함) |
+| GET | `/api/recycle/info` | 인증 화면용 정보 |
+| POST | `/api/recycle` | 인증 후 포인트 적립 `{ bin_id, item_type, quantity }` |
+
+로그인은 서버가 **HttpOnly 쿠키**로 관리한다. 화면 코드에서 토큰을 직접 다루지 않는다 (`api()`가 쿠키를 자동으로 보냄).
+
+## DB (Supabase)
+
+| 테이블 | 칸 |
+|---|---|
+| `profiles` | user_id, name, phone |
+| `bins` | id, name, lat, lng, fill_level(찬 정도 0~100%) |
+| `recycle_logs` | id, user_id, bin_id, item_type(`pet`/`can`/`glass`), quantity, points, created_at |
+| `redemptions` | id, user_id, amount, status, created_at |
+
+- 보유 포인트는 저장하지 않고 계산한다: 적립 합계 − 환전 합계.
+- 포인트: 페트병 10, 캔 15, 유리병 20 (1개당). 하루 인증 5회.
+- profiles·recycle_logs·redemptions는 회원을 지우면 **자동으로 같이 지워진다** (on delete cascade). 회원 탈퇴는 `supabase.auth.admin.delete_user(user.id)` 한 번이면 된다.
+
+## 내 작업 메모
+
+**자판기 자료** `client/src/data/bins.json`
+```json
+[
+  { "name": "강남역 11번 출구", "lat": 37.4985, "lng": 127.0281, "fill_level": 35 }
+]
+```
+칸 이름(`name`, `lat`, `lng`, `fill_level`)은 DB와 같아야 한다. 바꾸지 않는다. 수거 시간 칸은 팀장과 형식을 정한 뒤 추가한다.
+
+**지도** `client/src/pages/MapPage.tsx`
+- 네이버 지도 스크립트는 `client/index.html`에서 이미 불러온다(`ncpKeyId` 방식). **스크립트를 다시 넣지 않는다.**
+- 코드에서 바로 `new naver.maps.Map(div, {...})`를 쓴다. 타입(`@types/navermaps`) 설치되어 있다.
+- `useRef`로 지도 `<div>`를 잡고, `useEffect` 안에서 지도를 만들고, 정리 함수에서 `map.destroy()`.
+- 지도 `<div>`에 높이가 없으면 안 보인다 (`styles.css`에 `.map { height: 500px; }`).
+- 처음에는 `bins.json`을 쓰고, 11/27~29에 팀장이 서버 `/api/bins`로 바꾼다.
+
+**햄버거 메뉴** `client/src/App.tsx`의 `<header className="topbar">` 안
+- 메뉴 항목: 내 정보 관리(`/account`, 이미 있음), 자주하는 질문(`/faq`), 약관 및 정책(`/terms`), 공지사항(`/notice`, 옵션)
+- 새 페이지 모양은 `pages/ComingSoon.tsx`를 참고한다.
+
+**회원 탈퇴**
+- 서버: `auth.py`에 `DELETE /api/auth/me` (본인 확인 → `delete_user` → `clear_session_cookies(response)`)
+- 화면: `Account.tsx` 아래에 버튼, `confirm("정말 탈퇴할까요?")` 후 `api("/auth/me", { method: "DELETE" })`
+  → 성공하면 `useAuth()`의 `logout()`을 불러 화면의 로그인 상태를 비우고 → `navigate("/")`로 홈 이동.
