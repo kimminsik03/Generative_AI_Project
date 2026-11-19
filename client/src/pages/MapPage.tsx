@@ -1,3 +1,3 @@
 export default function MapPage() {
-  return <h1>지도</h1>;
-}
+  return <h1>지도11</h1>;
+} 
