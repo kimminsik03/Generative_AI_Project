@@ -4,6 +4,7 @@ import { api } from "../api";
 import { useAuth } from "../auth/AuthContext";
 import { fetchNearbyBins, type NearbyBin } from "../bins";
 import FillBar from "../components/FillBar";
+import logo from "../assets/logo.png";
 import { formatDistance, formatPoints } from "../format";
 
 type PointsResponse = {
@@ -14,7 +15,9 @@ export default function Home() {
   return (
     <section className="home">
       <div className="home-header">
-        <h1 className="brand">ReBin</h1>
+        <h1 className="brand">
+          <img src={logo} alt="ReBin" />
+        </h1>
         <Link to="/recycle" className="primary-button">
           인증
         </Link>

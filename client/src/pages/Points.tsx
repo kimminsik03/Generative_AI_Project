@@ -20,7 +20,23 @@ type HistoryItem =
       points: number;
       status: string;
       created_at: string;
+    }
+  | {
+      type: "photo"; // 챗봇 사진 질문 추가 사용 (무료 사용분은 내역에 없음)
+      id: number;
+      points: number;
+      created_at: string;
     };
+
+function historyTitle(h: HistoryItem) {
+  if (h.type === "earn") {
+    return `${ITEM_LABELS[h.item_type] ?? h.item_type} ${h.quantity}개`;
+  }
+  if (h.type === "redeem") {
+    return `환전 신청 (${h.status})`;
+  }
+  return "챗봇 사진 질문";
+}
 
 type PointsResponse = {
   balance: number;
@@ -75,11 +91,7 @@ export default function Points() {
               {data.history.map((h) => (
                 <li key={`${h.type}-${h.id}`}>
                   <div>
-                    <p className="history-title">
-                      {h.type === "earn"
-                        ? `${ITEM_LABELS[h.item_type] ?? h.item_type} ${h.quantity}개`
-                        : `환전 신청 (${h.status})`}
-                    </p>
+                    <p className="history-title">{historyTitle(h)}</p>
                     <p className="history-sub">
                       {formatDate(h.created_at)}
                       {h.type === "earn" && ` · ${h.bin_name}`}

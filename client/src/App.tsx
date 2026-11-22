@@ -10,6 +10,8 @@ import ComingSoon from "./pages/ComingSoon";
 import Recycle from "./pages/Recycle";
 import Points from "./pages/Points";
 import Account from "./pages/Account";
+import Footer from "./components/Footer";
+import logoWhite from "./assets/logo-white.png";
 
 export default function App() {
   const { user, loading, logout } = useAuth();
@@ -24,7 +26,7 @@ export default function App() {
     <>
       <header className="topbar">
         <NavLink to="/" className="logo">
-          재활용 앱
+          <img src={logoWhite} alt="ReBin" />
         </NavLink>
         <nav>
           <NavLink to="/chat">챗봇</NavLink>
@@ -65,6 +67,7 @@ export default function App() {
           </Routes>
         )}
       </main>
+      <Footer />
     </>
   );
 }

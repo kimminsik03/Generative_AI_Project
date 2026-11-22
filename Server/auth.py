@@ -154,6 +154,31 @@ def get_current_user(request: Request, response: Response):
     raise HTTPException(401, "로그인이 필요합니다.")
 
 
+def copy_cookies(source: Response, target: Response) -> None:
+    """Response를 직접 만들어 돌려줄 때(사진, mp3) get_current_user가 갱신한 로그인 쿠키를 옮겨 준다."""
+    for key, value in source.headers.items():
+        if key.lower() == "set-cookie":
+            target.headers.append("set-cookie", value)
+
+
+def get_optional_user(request: Request, response: Response):
+    """로그인했으면 사용자, 안 했으면 None. (비로그인도 쓸 수 있는 API용. 예: 챗봇)
+
+    get_current_user()와의 차이:
+      get_current_user()  → 로그인 안 했으면 401 오류로 멈춘다 (포인트·인증 등 로그인 필수 API)
+      get_optional_user() → 로그인 안 했으면 None을 주고 계속 진행 (챗봇 질문·음성)
+    """
+    # 쿠키가 아예 없으면 확인할 것도 없이 비로그인
+    if not request.cookies.get(ACCESS_COOKIE) and not request.cookies.get(REFRESH_COOKIE):
+        return None
+    # 쿠키가 있으면 get_current_user()로 진짜 확인한다 (같은 확인 코드를 두 번 쓰지 않으려고 빌려 씀)
+    # 확인에 실패하면(토큰 만료 등) get_current_user가 401을 던지는데, 그걸 잡아서 None으로 바꾼다
+    try:
+        return get_current_user(request, response)
+    except HTTPException:
+        return None
+
+
 # ---------- API ----------
 @router.post("/register")
 def register(body: RegisterBody, response: Response):
