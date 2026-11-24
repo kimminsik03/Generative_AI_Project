@@ -6,12 +6,12 @@ import MapPage from "./pages/MapPage";
 import MyPage from "./pages/MyPage";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
-import ComingSoon from "./pages/ComingSoon";
 import Recycle from "./pages/Recycle";
 import Points from "./pages/Points";
 import Account from "./pages/Account";
+import Redeem from "./pages/Redeem";
 import Footer from "./components/Footer";
-import logoWhite from "./assets/logo-white.png";
+import logo from "./assets/logo.png"; // 상단 메뉴가 흰 바탕이라 초록 로고 (푸터는 흰 로고)
 
 export default function App() {
   const { user, loading, logout } = useAuth();
@@ -26,7 +26,7 @@ export default function App() {
     <>
       <header className="topbar">
         <NavLink to="/" className="logo">
-          <img src={logoWhite} alt="ReBin" />
+          <img src={logo} alt="ReBin" />
         </NavLink>
         <nav>
           <NavLink to="/chat">챗봇</NavLink>
@@ -36,7 +36,10 @@ export default function App() {
             (user ? (
               <>
                 <NavLink to="/mypage">마이페이지</NavLink>
-                <span className="user-name">{user.name}님</span>
+                {/* 이름만 크게(strong) 해서 옆의 메뉴 링크와 구별 */}
+                <span className="user-name">
+                  <strong>{user.name}</strong>님
+                </span>
                 <button type="button" className="link-button" onClick={handleLogout}>
                   로그아웃
                 </button>
@@ -63,7 +66,7 @@ export default function App() {
             <Route path="/recycle" element={<Recycle />} />
             <Route path="/points" element={<Points />} />
             <Route path="/account" element={<Account />} />
-            <Route path="/redeem" element={<ComingSoon title="환전하기" />} />
+            <Route path="/redeem" element={<Redeem />} />
           </Routes>
         )}
       </main>

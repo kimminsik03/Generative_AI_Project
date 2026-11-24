@@ -8,6 +8,8 @@ import { api } from "../api";
 import { useAuth } from "../auth/AuthContext";
 import { getPosition } from "../bins";
 import { resizeImage, speechToText, textToSpeech } from "../chatApi";
+import Icon from "../components/Icon";
+import VoiceMeter from "../components/VoiceMeter";
 
 const MESSAGE_MAX = 500; // 서버 chat.py와 같게
 const HISTORY_MAX = 10; // 비로그인 사용자가 같이 보내는 이전 메시지 개수
@@ -16,6 +18,14 @@ const RECORD_MAX_MS = 30_000; // 녹음 최대 30초
 const DEFAULT_PHOTO_QUESTION = "사진 속 물건은 어떻게 분리배출해?";
 const EXAMPLES = ["페트병 라벨은 떼야 해?", "깨진 유리는 어떻게 버려?", "근처 자판기 알려줘"];
 
+// RAG 출처 하나 (서버 rag.py의 source_list). 예: 환경부 지침 2쪽 "라. 금속캔 / 기타캔류(부탄가스...)"
+type Source = {
+  source: string;
+  page: string;
+  item: string;
+  detail: string;
+};
+
 type Message = {
   key: string;
   role: "user" | "assistant";
@@ -23,6 +33,7 @@ type Message = {
   image?: string; // 이번에 올린 사진 미리보기
   hasImage: boolean;
   dbId?: number; // 저장된 메시지 id (다시 연 대화의 사진을 서버에서 불러올 때 사용)
+  sources?: Source[]; // 봇 답의 참고 자료 (방금 받은 답에만 있음. 저장하지 않아 다시 연 대화에는 없음)
 };
 
 type Conversation = {
@@ -42,6 +53,7 @@ type ChatResponse = {
   reply: string;
   conversation: Conversation | null;
   photo: PhotoInfo | null;
+  sources: Source[];
 };
 
 type ConversationDetail = Conversation & {
@@ -72,7 +84,8 @@ function ChatRoom({ loggedIn }: { loggedIn: boolean }) {
   const [photo, setPhoto] = useState<string | null>(null);
   const [photoInfo, setPhotoInfo] = useState<PhotoInfo | null>(null);
   const [sending, setSending] = useState(false);
-  const [recording, setRecording] = useState(false); // 🎤 녹음 중인지 → 버튼이 ⏹로, 입력창에 "듣고 있어요..." (6단계)
+  const [recording, setRecording] = useState(false); // 🎤 녹음 중인지 → 버튼이 ⏹로, 입력창 자리에 소리 막대 (6단계)
+  const [micStream, setMicStream] = useState<MediaStream | null>(null); // 녹음 중인 마이크 소리 → VoiceMeter가 막대로 그림
   const [transcribing, setTranscribing] = useState(false); // 녹음을 글자로 바꾸는 중인지 → "글자로 바꾸는 중..." (6단계)
   const [playingKey, setPlayingKey] = useState<string | null>(null); // 🔊 지금 재생 중인 말풍선의 key (7단계)
   const [error, setError] = useState("");
@@ -224,8 +237,11 @@ function ChatRoom({ loggedIn }: { loggedIn: boolean }) {
           lng: coords?.longitude,
         },
       });
-      // [5] 성공: 서버가 준 답(res.reply)으로 봇 말풍선 추가
-      setMessages((prev) => [...prev, { key: nextKey(), role: "assistant", content: res.reply, hasImage: false }]);
+      // [5] 성공: 서버가 준 답(res.reply)과 참고 자료(res.sources)로 봇 말풍선 추가
+      setMessages((prev) => [
+        ...prev,
+        { key: nextKey(), role: "assistant", content: res.reply, hasImage: false, sources: res.sources },
+      ]);
       if (res.conversation) {
         setConversationId(res.conversation.id); // 새 대화였으면 서버가 만든 번호를 기억 → 다음 질문부터 이어짐
         refreshConversations(); // 왼쪽 대화 목록 다시 불러오기
@@ -317,6 +333,7 @@ function ChatRoom({ loggedIn }: { loggedIn: boolean }) {
       stream.getTracks().forEach((track) => track.stop()); // 마이크 끄기 (안 끄면 탭의 빨간 마이크 표시가 남음)
       recorderRef.current = null; // 녹음기 기억 지우기 → 다음에 누르면 새로 녹음 시작
       setRecording(false); // 버튼을 다시 🎤로
+      setMicStream(null); // 소리 막대 없애고 입력창 다시 보이기
 
       // Blob = 브라우저 안의 "파일 덩어리". 바구니의 조각들을 녹음 파일 하나로 합친다
       const audio = new Blob(chunks, { type: recorder.mimeType });
@@ -341,7 +358,8 @@ function ChatRoom({ loggedIn }: { loggedIn: boolean }) {
     recorder.start();
     recorderRef.current = recorder; // 녹음기를 기억 → 다음에 버튼을 누르면 (가)에서 멈출 수 있게
     setError("");
-    setRecording(true); // 버튼이 ⏹로, 입력창에 "듣고 있어요..."
+    setRecording(true); // 버튼이 ⏹로
+    setMicStream(stream); // 입력창 자리에 소리 막대 (components/VoiceMeter.tsx)
   }
 
   // ===== 🔊 음성 듣기 (7단계 TTS: 글 → 말) =====
@@ -447,7 +465,23 @@ function ChatRoom({ loggedIn }: { loggedIn: boolean }) {
               {m.image && <img src={m.image} alt="올린 사진" className="chat-photo" />}
               {!m.image && m.hasImage && <SavedPhoto messageId={m.dbId} />}
               <p>{m.content}</p>
-              {/* 🔊 듣기 버튼: 봇 말풍선(assistant)에만. 재생 중인 말풍선만 "⏹ 멈추기"로 바뀜 (7단계 togglePlay) */}
+              {/* 참고 자료: 서버가 RAG로 찾은 지침 항목. <details>는 누르면 펼쳐지는 칸 (교안 46쪽 expander) */}
+              {m.sources && m.sources.length > 0 && (
+                <details className="chat-sources">
+                  <summary>참고 자료 {m.sources.length}개</summary>
+                  <ul>
+                    {m.sources.map((s) => (
+                      <li key={`${s.page}-${s.detail}`}>
+                        {s.detail}
+                        <span className="chat-source-meta">
+                          {s.source} {s.page}쪽
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+              {/* 듣기 버튼: 봇 말풍선(assistant)에만. 재생 중인 말풍선만 "멈추기"로 바뀜 (7단계 togglePlay) */}
               {m.role === "assistant" && (
                 <button
                   type="button"
@@ -455,7 +489,8 @@ function ChatRoom({ loggedIn }: { loggedIn: boolean }) {
                   onClick={() => togglePlay(m)}
                   aria-label={playingKey === m.key ? "듣기 멈추기" : "소리로 듣기"}
                 >
-                  {playingKey === m.key ? "⏹ 멈추기" : "🔊 듣기"}
+                  <Icon name={playingKey === m.key ? "stop" : "speaker"} size={16} />
+                  {playingKey === m.key ? "멈추기" : "듣기"}
                 </button>
               )}
             </div>
@@ -485,7 +520,7 @@ function ChatRoom({ loggedIn }: { loggedIn: boolean }) {
                 aria-label="사진 올리기"
                 title="사진 올리기"
               >
-                📷
+                <Icon name="camera" />
               </button>
               <input
                 ref={fileRef}
@@ -496,7 +531,7 @@ function ChatRoom({ loggedIn }: { loggedIn: boolean }) {
               />
             </>
           )}
-          {/* 🎤 음성 입력 버튼: 누르면 녹음 시작, 다시 누르면(⏹) 끝 (6단계 toggleRecording). 비로그인도 사용 가능 */}
+          {/* 음성 입력 버튼(마이크): 누르면 녹음 시작, 다시 누르면(멈춤 네모) 끝 (6단계 toggleRecording). 비로그인도 사용 가능 */}
           <button
             type="button"
             className={recording ? "chat-icon-button recording" : "chat-icon-button"}
@@ -505,19 +540,22 @@ function ChatRoom({ loggedIn }: { loggedIn: boolean }) {
             aria-label={recording ? "녹음 끝내기" : "말로 입력하기"}
             title={recording ? "녹음 끝내기" : "말로 입력하기 (최대 30초)"}
           >
-            {recording ? "⏹" : "🎤"}
+            <Icon name={recording ? "stop" : "mic"} />
           </button>
-          <textarea
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={handleKeyDown}
-            maxLength={MESSAGE_MAX}
-            rows={1}
-            placeholder={
-              recording ? "듣고 있어요... 다 말하면 ⏹를 눌러 주세요" : transcribing ? "글자로 바꾸는 중..." : "질문을 입력하세요"
-            }
-            disabled={recording || transcribing}
-          />
+          {/* 녹음 중이면 입력창 대신 소리 막대 + 시간. 막대가 움직이면 마이크가 소리를 받고 있다는 뜻 */}
+          {micStream ? (
+            <VoiceMeter stream={micStream} maxMs={RECORD_MAX_MS} />
+          ) : (
+            <textarea
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={handleKeyDown}
+              maxLength={MESSAGE_MAX}
+              rows={1}
+              placeholder={transcribing ? "글자로 바꾸는 중..." : "질문을 입력하세요"}
+              disabled={recording || transcribing}
+            />
+          )}
           <button type="submit" className="primary-button" disabled={busy || recording || (!input.trim() && !photo)}>
             전송
           </button>
@@ -530,12 +568,17 @@ function ChatRoom({ loggedIn }: { loggedIn: boolean }) {
 }
 
 // 다시 연 대화의 사진. 서버가 본인 사진인지 확인한 뒤 돌려준다.
-// 저장 기능 이전에 올린 사진처럼 불러올 수 없으면 "📷 사진" 글자만 보여준다.
+// 저장 기능 이전에 올린 사진처럼 불러올 수 없으면 카메라 아이콘과 "사진" 글자만 보여준다.
 function SavedPhoto({ messageId }: { messageId?: number }) {
   const [failed, setFailed] = useState(false);
 
   if (messageId === undefined || failed) {
-    return <span className="chat-photo-label">📷 사진</span>;
+    return (
+      <span className="chat-photo-label">
+        <Icon name="camera" size={16} />
+        사진
+      </span>
+    );
   }
   return (
     <img
@@ -552,7 +595,7 @@ function photoInfoText(info: PhotoInfo) {
     return `오늘 사진 질문을 모두 썼어요. (하루 ${info.daily_max}장)`;
   }
   if (info.free_left > 0) {
-    return `📷 오늘 무료 사진 ${info.free_left}장 남음`;
+    return `오늘 무료 사진 ${info.free_left}장 남음`;
   }
-  return `📷 무료 사진을 다 썼어요. 추가 사진은 1장에 ${info.next_cost}P (오늘 ${info.today_count}/${info.daily_max}장)`;
+  return `무료 사진을 다 썼어요. 추가 사진은 1장에 ${info.next_cost}P (오늘 ${info.today_count}/${info.daily_max}장)`;
 }

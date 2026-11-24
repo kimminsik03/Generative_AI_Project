@@ -3,7 +3,7 @@
 재활용 웹사이트. 페트병 자판기 위치·찬 정도를 지도에서 보고, 인증으로 포인트를 쌓고,
 분리배출 방법은 챗봇에게 묻는다. 수퍼빈 앱을 벤치마크로 하되 이름·색·문구는 자체 제작.
 
-- 마감: 2026-12-11 (발표)
+- 마감: 2026-12-15(화) 제출 (11/24 변경, 원래 12/11). 시연은 로컬(배포 안 함)
 - 팀: 2명. 팀장(민식)이 서버와 핵심 기능, 팀원(석민)이 지도·자판기 자료·메뉴 페이지 담당
 - 실제 자판기와 연동하지 않음. 찬 정도(fill_level), 인증, 환전은 모두 시뮬레이션
 
@@ -15,6 +15,7 @@
 | Server | Python 3.12, FastAPI, Uvicorn |
 | DB·로그인 | Supabase (PostgreSQL, Supabase Auth), supabase-py |
 | 챗봇 | OpenAI API (`openai` 패키지). 채팅 `gpt-5.4-mini`(function calling), STT `gpt-4o-mini-transcribe`, TTS `gpt-4o-mini-tts` |
+| RAG | LangChain(`langchain-openai`, `langchain-chroma`) + Chroma 로컬 DB(`Server/chroma_DB/`), 임베딩 `text-embedding-3-large` |
 | 지도 | 네이버 지도 Web Dynamic Map |
 
 ## 폴더 구조
@@ -26,7 +27,8 @@ Generative_AI_Project/
 ├── package.json          실행 명령 통합 (concurrently)
 ├── scripts/stop-server.ps1
 ├── Server/               main.py, db.py, auth.py, points.py, bins.py, recycle.py,
-│                         ai.py, chat.py, voice.py, guest_limit.py, venv/
+│                         redeem.py, ai.py, chat.py, voice.py, guest_limit.py, rag.py, build_rag_db.py,
+│                         rag_data/<지역>/*.txt (RAG 자료), chroma_DB/ (생성물, gitignore), venv/
 └── client/               src/ (App.tsx, main.tsx, styles.css, pages/)
 ```
 
@@ -49,7 +51,8 @@ Generative_AI_Project/
 4. **입력값 검증**: 개수·금액은 양의 정수, 문자열 길이 제한, 전화번호는 `010` + 숫자 8자리.
 5. **오류 응답에 stack, SQL, DB 오류 내용을 노출하지 않는다.**
 6. **모든 API 주소는 `/api`로 시작한다.**
-7. **색은 `client/src/styles.css` 맨 위 CSS 변수(`--main`, `--bg`, `--text`)로만 쓴다.** 디자인은 마지막 주에 일괄 정리.
+7. **색은 `client/src/styles.css` 맨 위 CSS 변수로만 쓴다.** (`--main` 로고 초록 #077139, `--bg` 흰색(카드·메뉴 바·초록 위 글자), `--page`·`--dot` 옅은 회색 점 무늬 바탕, `--soft` 봇 말풍선, `--text`, `--shadow`, `--error`)
+   11/24 디자인 방향: 흰 카드 + 옅은 회색 점 무늬 바탕 + 초록은 버튼·링크·내 말풍선·선택된 메뉴에만 (눈 피로 줄이기)
 8. **코드 스타일**: 한 줄에 한 문장. 짧아도 세미콜론으로 이어 쓰지 않고 줄을 나눈다.
 
 ## 로그인 방식 (구현 완료, `Server/auth.py`)
@@ -71,7 +74,7 @@ Generative_AI_Project/
 | `profiles` | user_id(uuid, PK, auth.users 참조, cascade), name, phone(unique, `^010[0-9]{8}$`) | |
 | `bins` | id, name, lat, lng, fill_level(int, 기본 0, **찬 정도 0~100%**, 화면에도 그대로 "OO% 참"으로 표시) | 수거 시간 칸(`collect_time` 등) 추가 예정 |
 | `recycle_logs` | id, user_id, bin_id, item_type, quantity(>0), points, created_at | 적립 기록 |
-| `redemptions` | id, user_id, amount(>0), status(기본 '신청됨'), created_at | 환전 신청 (옵션, 테이블 생성 완료) |
+| `redemptions` | id, user_id, amount(>0), status(기본 '신청됨'), created_at | 환전 신청 (`Server/redeem.py`, 11/24 구현) |
 | `chat_conversations` | id, user_id(cascade), title(첫 질문 앞 30자), created_at, updated_at | 로그인 사용자 대화. 사용자당 최대 10개, 넘으면 updated_at 오래된 것부터 서버가 삭제 |
 | `chat_messages` | id, conversation_id(chat_conversations 참조, cascade), role(`user`/`assistant`), content, has_image(기본 false), image(text, 사진 data URL, 11/20 추가), created_at | 사진은 대화를 다시 열 때 보여주기용. 목록 API에서는 image 칸을 빼고 조회 |
 | `photo_uploads` | id, user_id(cascade), cost(>=0, 무료 0 · 추가 20), created_at | 챗봇 사진 질문 기록 (하루 개수 세기 + 포인트 차감) |
@@ -94,7 +97,7 @@ Generative_AI_Project/
 | GET | `/api/recycle/info` | ✅ 인증 화면용 정보 `{ points(품목별), max_quantity, daily_limit, today_count }` |
 | POST | `/api/recycle` | ✅ 인증 후 포인트 적립 `{ bin_id, item_type, quantity }` (quantity 1~100 정수, 하루 5회, 가득 찬 자판기 거부, 넣은 개수만큼 fill_level +1%) |
 | GET | `/api/points` | ✅ 보유 포인트와 내역 `{ balance, earned, spent, history[] }` (history: `type`이 `earn`/`redeem`/`photo`, 최신순). `points.py`의 `get_balance()`는 환전·인증·사진에서 재사용 |
-| POST | `/api/chat` | ✅ 챗봇 `{ message, conversation_id?, history?, image?, lat?, lng? }` → `{ reply, conversation, photo }`. 로그인: conversation_id로 DB 대화 이어가기. 비로그인: history(최근 10개)로 문맥 전달, 사진 401 |
+| POST | `/api/chat` | ✅ 챗봇 `{ message, conversation_id?, history?, image?, lat?, lng? }` → `{ reply, conversation, photo, sources }` (sources = RAG 참고 자료 `[{source, page, item, detail}]`, 저장 안 함). 로그인: conversation_id로 DB 대화 이어가기. 비로그인: history(최근 10개)로 문맥 전달, 사진 401 |
 | GET | `/api/chat/photo-info` | ✅ 사진 현황 `{ free_per_day, cost, daily_max, today_count, free_left, next_cost }` (로그인) |
 | GET | `/api/chat/conversations` | ✅ 대화 목록 (최근 사용순, 최대 10개, 로그인) |
 | GET | `/api/chat/conversations/{id}` | ✅ 대화 내용 `{ id, title, messages[] }` (본인 것만, 아니면 404) |
@@ -102,7 +105,8 @@ Generative_AI_Project/
 | GET | `/api/chat/messages/{id}/image` | ✅ 올렸던 사진 이미지 (본인 대화만, 아니면 404. 화면 `<img src>`용) |
 | POST | `/api/chat/stt` | ✅ 녹음 → 글자. form-data `audio` (webm/mp4/mp3/ogg/wav, 3MB) → `{ text }` |
 | POST | `/api/chat/tts` | ✅ 글자 → mp3. `{ text }` (1,000자) |
-| POST | `/api/redemptions` | 환전 신청 `{ amount }` (옵션, 1,000포인트 이상) |
+| GET | `/api/redemptions/info` | ✅ 환전 화면용 `{ balance, min_amount }` |
+| POST | `/api/redemptions` | ✅ 환전 신청 `{ amount }` (정수 1,000~1,000,000, 잔액 이하) → `{ redemption, balance }` |
 
 - `/api/health`, `/api/db-check`는 현재 `main.py`에 없음 (11/20 확인)
 
@@ -124,9 +128,12 @@ Generative_AI_Project/
   - 사진 질문: **하루 3장 무료, 이후 1장 20P, 하루 최대 10장** (`chat.py` 상수. 11/20 변경: 사진 1장 비용 약 4~5원, 1P≈1원 기준).
     화면에서 1024px jpg로 줄여 보내고, 서버가 형식·2MB·개수·잔액 검사. **답변 성공 후에만** `photo_uploads` 기록(=차감).
     사진은 `chat_messages.image`에 저장(대화·회원 삭제 시 cascade). 지난 사진은 OpenAI에 다시 보내지 않음(비용)
-  - 음성(11/20 결정, 하기로 변경): 🎤 녹음(최대 30초) → `/api/chat/stt` → 입력창에 글자 / 봇 말풍선 🔊 → `/api/chat/tts` → mp3 재생
+  - 음성(11/20 결정, 하기로 변경): 마이크 녹음(최대 30초) → `/api/chat/stt` → 입력창에 글자 / 봇 말풍선 듣기 → `/api/chat/tts` → mp3 재생
+    11/24: 이모지 대신 선 아이콘(`components/Icon.tsx`: mic·stop·camera·speaker, currentColor). 녹음 중에는 입력창 자리에 소리 막대 + 시간(`components/VoiceMeter.tsx`, Web Audio AnalyserNode)
   - `OPENAI_API_KEY`가 없어도 서버는 켜지고 챗봇·음성만 503 (팀원은 키를 비워 둠)
-  - 다음 단계: RAG (분리배출 자료 JSON + 임베딩 유사도 검색 → `chat.py`의 `build_messages()`에 추가)
+  - RAG(11/24 완료): 질문마다 `rag.search()`로 환경부 지침에서 유사도 0.1 이상 최대 3개를 찾아 `build_messages()`가 [참고 자료] 시스템 메시지로 붙임.
+    이전 대화가 있으면 질문 다듬기(교안 query augmentation) 후 "원래 질문 + 다듬은 질문"으로 검색. 사진 질문은 검색 안 함, 자판기 함수를 쓴 답은 sources 비움.
+    구청 안내 문구는 자료에 없고 지역마다 다른 항목일 때만. 자료 수정 시 `Server\venv\Scripts\python Server\build_rag_db.py` 다시 실행 + 서버 재시작
   - 수익 모델(발표용): 지금은 포인트로 사진 추가, 확장으로 유료 회원·지자체/운영사 제휴 (README "수익 모델" 참고)
 
 ## 화면
@@ -135,8 +142,8 @@ Generative_AI_Project/
 - 푸터(11/20, `components/Footer.tsx`, App.tsx의 `<main>` 다음): 소개 + 서비스·내 계정·도움말 링크, 아래줄 개인정보 처리방침(`/terms#privacy`)·이용약관(`/terms`)·저작권.
   배경 `var(--text)`, 글자 `var(--bg)`. `#root`를 세로 flex로 해서 짧은 페이지에서도 맨 아래에 붙음
 - 로고(11/20): `client/src/assets/logo-original.png`(Nano Banana 생성, 흰 배경 원본)에서 흰 배경을 지워 만든 투명 PNG 2개.
-  `logo.png`(초록, 홈 72px) · `logo-white.png`(흰색, 상단 메뉴 40px · 푸터 52px). 이미지 색은 CSS 변수로 안 바뀌므로 사이트 색을 바꾸면 로고도 다시 만들 것.
-  탭 아이콘(`client/public/favicon.svg`)은 아직 Vite 기본
+  `logo.png`(초록, 상단 메뉴 40px · 홈 72px) · `logo-white.png`(흰색, 푸터 52px). 상단 메뉴는 11/24부터 흰 바탕 + 메뉴 글자 굵게 + 로그인 이름 크게(초록). 이미지 색은 CSS 변수로 안 바뀌므로 사이트 색을 바꾸면 로고도 다시 만들 것.
+  탭 아이콘(11/24): `client/public/favicon.svg` 초록(#077139) 정사각형 + 흰 R (로고가 가로로 길어 따로 만듦. 색 변수 적용 안 됨)
 - 폰트(11/20): 본문·사이트 전체 = **엘리스 디지털배움체**(`--font`, `styles.css`의 `@font-face` 400·700, jsdelivr noonnu woff),
   제목 h1·h2 = **주아 Jua**(`--font-title`, `client/index.html`에서 구글 폰트 link, 굵기 하나라 font-weight 400).
   못 받으면 맑은 고딕. 폰트를 바꿀 때는 변수와 `@font-face`/link만 고치면 됨
@@ -149,8 +156,8 @@ Generative_AI_Project/
   `docs/환경-구축-가이드.md` = 프로그램 설치·clone·패키지·.env·실행, Windows 전용 (설치·실행 명령이 바뀌면 이 파일을 고칠 것),
   `docs/git-가이드.md` = 브랜치·커밋·PR 매일 작업 순서,
   `docs/claude-프로젝트-소개.md` = 팀원이 무료 Claude 대화에 첨부하는 자료(진행 상황·파일 구조·규칙·코드 모양·API).
-  `docs/코드-읽기-가이드.md` = 팀장 공부용. 프로젝트 전체 기능(뼈대·로그인·내 정보·홈·인증·포인트·챗봇 8단계·지도·디자인·도구·미구현)별로
-  흐름 그림 + 표 하나(순서·파일·부분·줄 링크·하는 일, 흐름 순서대로) + 설명·주석 진행 상황(11/22: 챗봇 1·2·4·6·7단계만 설명·주석 완료, 나머지 ⬜).
+  `docs/코드-읽기-가이드.md` = 팀장 공부용. 프로젝트 전체 기능(뼈대·로그인·내 정보·홈·인증·포인트·챗봇 9단계·지도·디자인·도구·미구현)별로
+  흐름 그림 + 표 하나(순서·파일·부분·줄 링크·하는 일, 흐름 순서대로) + 설명·주석 진행 상황(11/24: 챗봇 1·2·4·6·7·9(RAG)단계만 설명·주석 완료, 나머지 ⬜).
   기능 추가나 큰 수정으로 줄이 바뀌면 이 문서의 줄 번호와 진행 상황 표도 갱신할 것
   **기능 완료·API 추가·파일 추가 시 이 파일의 진행 상황 표와 API 표도 같이 갱신할 것.**
   기능이 완료되면 README의 "요구사항과 진행 상황" 표 상태도 같이 갱신할 것
@@ -175,7 +182,7 @@ Generative_AI_Project/
 - DB 확인(11/17): profiles(FK·cascade·phone check·unique), recycle_logs(quantity>0, FK) 제약 정상. `redemptions` 생성 완료. `bins`는 임시 데이터만 있음, `collect_time` 칸 없음
 - 완료(11/17): 홈 화면 (ReBin 로고·인증 버튼, 포인트 카드, 가까운 자판기 3곳 + 찬 정도 막대), `GET /api/points`, `GET /api/bins/nearby`.
 - 완료(11/17): 인증 `/recycle` (자판기 선택 → 본인 확인 → 품목·개수 투입 → 적립 완료, `Server/recycle.py`), 포인트 내역 `/points`.
-  공용: `client/src/bins.ts`(위치 + 가까운 자판기), `components/FillBar.tsx`(찬 정도 막대), `format.ts`. 환전(`/redeem`)은 아직 `ComingSoon`
+  공용: `client/src/bins.ts`(위치 + 가까운 자판기), `components/FillBar.tsx`(찬 정도 막대), `format.ts`. 환전(`/redeem`)은 11/24 구현(`pages/Redeem.tsx`)
 - 개발용 임시 데이터: `Server\venv\Scripts\python Server\seed_dev.py` (다시 넣기) / `--clean` (지우기).
   "[테스트]" 자판기 8개 + 테스트 회원 `test@rebin.dev` / `test1234` (보유 480P). 실제 자판기 데이터 넣기 전에 `--clean`.
 - 완료(11/18): GitHub 저장소 `kimminsik03/Generative_AI_Project` (Private, `main`). `.env`·`venv`·`node_modules` 제외 확인. 팀원 초대·clone 완료.
@@ -187,4 +194,14 @@ Generative_AI_Project/
 - `.env`에 `OPENAI_API_KEY`(서버), `VITE_NAVER_MAP_CLIENT_ID`(client, 타입은 `client/src/env.d.ts`) 값 입력 완료, 둘 다 동작 확인(11/17)
 - 완료(11/20): 챗봇 `/chat` (`ai.py`, `chat.py`, `voice.py`, `guest_limit.py`, `client/src/chatApi.ts`, `pages/Chat.tsx`). DB에 chat_conversations·chat_messages·photo_uploads 생성.
   패키지 `openai`, `python-multipart` 추가 → 팀원은 pull 후 `Server\venv\Scripts\python -m pip install -r Server\requirements.txt` 다시 실행
-- **다음 작업:** 화면 확인(마이크·사진 실제 테스트), 챗봇 RAG, 지도 `/api/bins` 연결(11/27~29)
+- 완료(11/24): 챗봇 RAG (수업 12주차 교안 Practice I~V 순서, LangChain + Chroma 로컬).
+  자료 `Server/rag_data/<지역>/*.txt` (세부품목 하나 = chunk 하나, `=====`로 구분, 폴더 이름 = region 꼬리표. 지금은 `national/moe_separation_guide.txt` 환경부 별표1 28개, 통합배출 표는 제외).
+  `Server/build_rag_db.py`로 `Server/chroma_DB/`(gitignore) 생성·검색 테스트(`--test`) 완료. 임베딩 `text-embedding-3-large`, k=3.
+  완료: `Server/rag.py` (서버 시작 시 DB 불러오기 + retriever + 질문 다듬기 체인. `search(history, message)` → Document 목록, `format_context()`. 키·DB 없으면 빈 목록으로 RAG 없이 동작. 이전 대화 없으면 다듬기 생략).
+  완료: `chat.py`의 `answer()`(검색 → `build_messages()`에 참고 자료 → 기존 OpenAI 호출 유지) → 응답 `sources` + `Chat.tsx` 말풍선 아래 `<details>` "참고 자료 N개"(방금 받은 답에만, DB 저장 안 함).
+  `docs/코드-읽기-가이드.md`에 챗봇 9단계(RAG) 추가, 줄 번호 11/24 기준으로 갱신.
+  범위: 환경부 지침(전국 공통)만. 지역 자료(인천 등)는 넣지 않기로 결정(11/24, 재활용품 배출 방법은 지역 차이가 거의 없음).
+  지역마다 다른 항목(음식물·대형폐기물·종량제)과 폐의약품은 RAG 없이 모델 지식 + 구청 안내. 폴더별 region 꼬리표 구조는 확장용으로 유지
+- 확인(11/24): 마이크(STT)·사진 질문 실제 화면 테스트 정상
+- 완료(11/24): 탭 아이콘, 환전 `/redeem` (`Server/redeem.py` + `pages/Redeem.tsx`, 금액 입력 → 확인 창 → 신청 완료 화면. `ComingSoon`은 쓰는 곳 없음)
+- **다음 작업:** 지도 `/api/bins` 연결(11/27~29), 디자인 정리, 발표 자료

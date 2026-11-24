@@ -35,3 +35,6 @@ lerna-debug.log*
 *.njsproj
 *.sln
 *.sw?
+
+# ===== RAG 벡터 DB (build_rag_db.py로 다시 만듦) =====
+Server/chroma_DB/

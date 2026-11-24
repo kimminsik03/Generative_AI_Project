@@ -10,7 +10,8 @@
 - 사진은 chat_messages.image에 data URL로 저장한다. (대화를 다시 열 때 보여주기용, 대화·회원 삭제 시 cascade로 같이 삭제)
   지난 사진은 OpenAI에 다시 보내지 않는다. (비용) 화면은 GET /api/chat/messages/{id}/image 로 불러온다.
 - 재활용과 관계없는 질문은 시스템 프롬프트로 거절한다.
-- 다음 단계(RAG): 분리배출 자료에서 찾은 내용을 build_messages()에서 시스템 메시지로 추가할 예정.
+- RAG(11/24): 질문마다 rag.py가 환경부 지침에서 비슷한 항목을 찾고, build_messages()가 [참고 자료]로 붙인다.
+  찾은 항목은 응답의 sources로 화면에 출처를 보여 준다. (사진 질문은 검색 안 함, 자판기 함수를 쓴 답은 출처 없음)
 """
 
 import base64
@@ -25,6 +26,7 @@ from fastapi import APIRouter, HTTPException, Request, Response
 from openai import OpenAIError
 from pydantic import BaseModel, Field
 
+import rag
 from ai import CHAT_MODEL, client
 from auth import copy_cookies, get_current_user, get_optional_user
 from bins import find_nearby_bins
@@ -76,10 +78,19 @@ SYSTEM_PROMPT = """너는 재활용 웹사이트 'ReBin(리빈)'의 분리배출
 - 찬 정도(fill_level)는 0~100%이고 "OO% 참"으로 말한다. 80% 이상이면 곧 가득 찬다고 알려 준다. 100%면 이용할 수 없다고 알려 준다.
 - 위치 정보가 없어 거리를 모르면, 위치 권한을 허용하면 가까운 순서로 알려 줄 수 있다고 안내한다.
 - 자판기 수거 시간은 아직 준비 중인 정보라고 안내한다.
-- 지역마다 배출 기준이 다를 수 있으면 "자세한 기준은 사는 지역 구청·주민센터 안내를 확인해 주세요."라고 덧붙인다.
+- [참고 자료]가 함께 오면 질문과 관련된 항목만 근거로 답하고, 관련 없는 항목은 무시한다. 자료에 없는 내용은 지어내지 않는다.
+- 자료에 없고 지역마다 기준이 다른 항목(음식물 쓰레기 배출 방식, 대형폐기물, 종량제 봉투 등)일 때만
+  "자세한 기준은 사는 지역 구청·주민센터 안내를 확인해 주세요."라고 덧붙인다.
 - 한국어로, 쉽고 짧게(5문장 이내) 답한다. 단계가 있으면 "1." 같은 번호 목록을 쓴다.
 - 화면이 마크다운을 지원하지 않으므로 **굵게**, # 제목, 표 같은 마크다운 기호는 쓰지 않는다.
 """
+
+# RAG로 찾은 자료 앞에 붙이는 설명 (build_messages에서 사용)
+REFERENCE_INTRO = (
+    "[참고 자료]\n"
+    "아래는 환경부 「재활용가능자원의 분리수거 등에 관한 지침」에서 질문과 비슷한 항목을 찾은 것이다. "
+    "질문과 관련된 항목만 근거로 답한다."
+)
 
 # ===== function calling: 모델에게 알려 주는 "함수 설명서" =====
 # OpenAI 모델은 우리 DB를 볼 수 없다. 그래서 "이런 함수가 있으니 필요하면 불러 달라고 말해"라고 알려 준다.
@@ -223,19 +234,23 @@ def recent_messages(conversation_id: int) -> list[dict]:
     return rows
 
 
-def build_messages(history: list[dict], message: str, image: str | None) -> list[dict]:
-    """OpenAI에 보낼 메시지: 시스템 프롬프트 + 이전 대화 + 이번 질문(+사진)
+def build_messages(history: list[dict], message: str, image: str | None, context: str = "") -> list[dict]:
+    """OpenAI에 보낼 메시지: 시스템 프롬프트 + (참고 자료) + 이전 대화 + 이번 질문(+사진)
 
     OpenAI는 대화를 role(역할)이 붙은 목록으로 받는다.
-      system    = 개발자가 정한 규칙 (SYSTEM_PROMPT)
+      system    = 개발자가 정한 규칙 (SYSTEM_PROMPT), RAG로 찾은 참고 자료
       user      = 사용자의 말
       assistant = 챗봇의 이전 답
     새 대화에서 "페트병 라벨은?"을 물으면 결과는:
       [{"role": "system", "content": "너는 ... 리빈봇이다 ..."},
+       {"role": "system", "content": "[참고 자료] ... 무색 PET병 ... 라벨 등을 제거한 후 ..."},
        {"role": "user",   "content": "페트병 라벨은?"}]
     """
     # 1) 맨 앞은 항상 규칙
     messages = [{"role": "system", "content": SYSTEM_PROMPT}]
+    # 1-2) RAG로 찾은 자료가 있으면 규칙 바로 뒤에 붙인다 (교안의 {context} 자리, stuff 방식)
+    if context:
+        messages.append({"role": "system", "content": f"{REFERENCE_INTRO}\n\n{context}"})
     # 2) 이전 대화가 있으면 순서대로 붙인다 (그래야 "그럼 뚜껑은?" 같은 이어지는 질문을 이해함)
     for row in history:
         content = row["content"]
@@ -347,6 +362,23 @@ def ask_model_safely(messages: list[dict], body: ChatBody) -> str:
         raise HTTPException(500, ERROR_MESSAGE)  # 500 = "서버 내부 오류"
 
 
+def answer(history: list[dict], message: str, image: str | None, body: ChatBody) -> tuple[str, list[dict]]:
+    """RAG 검색 → OpenAI 묶음 만들기 → 묻기. (답 글자, 화면에 보여줄 출처 목록)을 돌려준다.
+
+    로그인·비로그인 모두 이 함수로 답을 만든다.
+    """
+    # ① 지침에서 비슷한 항목 찾기 (rag.py). 사진 질문은 글자가 "사진 속 물건은..."뿐이라 검색하지 않는다
+    docs = [] if image else rag.search(history, message)
+    # ② [규칙 + 참고 자료 + 이전 대화 + 질문] 묶음 만들기
+    messages = build_messages(history, message, image, rag.format_context(docs))
+    # ③ OpenAI에 묻기 (자판기 질문이면 이 안에서 function calling)
+    reply = ask_model_safely(messages, body)
+    # ④ 자판기 함수를 썼으면(messages에 role "tool"이 붙어 있음) 지침과 관계없는 답이므로 출처를 뺀다
+    used_tool = any(m.get("role") == "tool" for m in messages)
+    sources = [] if used_tool else rag.source_list(docs)
+    return reply, sources
+
+
 def save_turn(user_id: str, conversation_id: int | None, message: str, image: str | None, reply: str) -> dict:
     """질문과 답변을 저장한다. 새 대화면 만들고, 10개가 넘으면 오래된 대화부터 지운다."""
     now = datetime.now(timezone.utc).isoformat()
@@ -409,7 +441,7 @@ def delete_old_conversations(user_id: str) -> None:
 # ===== 질문 받기: POST /api/chat =====
 # 화면(Chat.tsx의 send())이 보낸 질문이 서버에 도착하면 FastAPI가 이 함수를 실행한다.
 # 이 함수는 직접 일을 하기보다 아래 함수들을 순서대로 부르는 "지휘자"다.
-#   누구인지 확인 → (비로그인 / 사진 / 이전 대화 갈림길) → build_messages() → ask_model_safely() → 저장 → 응답
+#   누구인지 확인 → (비로그인 / 사진 / 이전 대화 갈림길) → answer() [RAG 검색 → build_messages() → ask_model_safely()] → 저장 → 응답
 # 매개변수:
 #   body     = 화면이 보낸 JSON. 이미 ChatBody 모양 검사를 통과한 값 (body.message, body.lat 처럼 꺼내 씀)
 #   request  = 요청 정보 (로그인 쿠키, IP 등)
@@ -440,11 +472,10 @@ def chat(body: ChatBody, request: Request, response: Response):
         #     화면이 보낸 값이라 조작될 수 있지만, 저장하지 않고 이 사람의 답에만 영향을 주므로 괜찮다
         #     ("system" 끼워 넣기, 너무 긴 대화는 ChatBody·ChatTurn 검사에서 이미 막힘)
         history = [{"role": t.role, "content": t.content, "has_image": False} for t in body.history]
-        # (4) 여기부터는 로그인과 똑같이 묻는다 (사진 없음 → None). 자판기 질문이면 function calling도 동작
-        messages = build_messages(history, message, None)
-        reply = ask_model_safely(messages, body)
+        # (4) 여기부터는 로그인과 똑같이 묻는다 (사진 없음 → None). RAG 검색, 자판기 function calling도 동작
+        reply, sources = answer(history, message, None, body)
         # (5) 저장 없이 바로 응답. conversation이 None이라 화면은 대화 번호를 기억하지 않는다
-        return {"reply": reply, "conversation": None, "photo": None}
+        return {"reply": reply, "conversation": None, "photo": None, "sources": sources}
 
     # ↓ 사진 검사 (5단계에서 설명)
     photo_cost = 0
@@ -458,10 +489,8 @@ def chat(body: ChatBody, request: Request, response: Response):
         get_own_conversation(user.id, body.conversation_id)
         history = recent_messages(body.conversation_id)
 
-    # (다) OpenAI에 보낼 묶음 만들기: [규칙(system) + 이전 대화 + 이번 질문]
-    messages = build_messages(history, message, body.image)
-    # (라) OpenAI에 물어보고 답 글자를 받기 (오류면 여기서 503/500으로 멈춤)
-    reply = ask_model_safely(messages, body)
+    # (다)(라) RAG 검색 → [규칙 + 참고 자료 + 이전 대화 + 이번 질문] → OpenAI에 묻기 (오류면 503/500으로 멈춤)
+    reply, sources = answer(history, message, body.image, body)
 
     # (마) 질문과 답을 DB에 저장 (3단계에서 설명)
     try:
@@ -474,11 +503,12 @@ def chat(body: ChatBody, request: Request, response: Response):
         raise HTTPException(500, ERROR_MESSAGE)
 
     # (바) 화면에 돌려주기. FastAPI가 이 dict를 JSON 글자로 바꿔서 보낸다
-    #   → 화면의 send()에서 res.reply, res.conversation, res.photo 로 받음
+    #   → 화면의 send()에서 res.reply, res.conversation, res.photo, res.sources 로 받음
     return {
         "reply": reply,
         "conversation": conversation,
         "photo": photo_info(user.id) if body.image else None,
+        "sources": sources,  # RAG 출처 (저장하지 않음 → 지난 대화를 다시 열면 출처는 안 보임)
     }
 
 

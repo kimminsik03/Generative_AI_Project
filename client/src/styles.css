@@ -1,8 +1,13 @@
-/* ===== 색 변수 (색은 여기 변수로만 사용. 디자인은 마지막 주에 일괄 정리) ===== */
+/* ===== 색 변수 (색은 여기 변수로만 사용) =====
+   11/24 디자인: "흰 카드 + 옅은 회색 점 무늬 바탕 + 초록은 포인트로만" (색 비교 미리보기에서 A-4 옅은 회색 선택) */
 :root {
-  --main: #2e7d32; /* 대표색: 상단 메뉴, 버튼, 링크 */
-  --bg: #f4f8f4; /* 배경색, 대표색 위 글자색 */
-  --text: #1f2d1f; /* 기본 글자색 */
+  --main: #077139; /* 대표색 = 로고 초록: 버튼, 링크, 내 말풍선, 선택된 메뉴 */
+  --bg: #ffffff; /* 흰색: 카드·메뉴 바·입력창 바탕, 대표색 위 글자색 */
+  --page: #f1f2f4; /* 페이지 바탕 (옅은 회색) */
+  --dot: #d4d7dc; /* 페이지 바탕의 점 무늬 */
+  --soft: #f1f3f5; /* 옅은 회색 칸: 봇 말풍선 */
+  --text: #1f2328; /* 기본 글자색 (초록빛 없는 검정) */
+  --shadow: 0 1px 2px rgb(16 24 40 / 5%), 0 4px 12px rgb(16 24 40 / 5%); /* 카드 그림자 */
   --error: #c62828; /* 오류 메시지 */
   --font: "EliceDigitalBaeum", "Malgun Gothic", sans-serif; /* 본문·사이트 전체. 못 받으면 맑은 고딕 */
   --font-title: "Jua", "EliceDigitalBaeum", sans-serif; /* 제목(h1, h2). index.html에서 구글 폰트로 불러옴 */
@@ -28,7 +33,10 @@
 body {
   margin: 0;
   font-family: var(--font);
-  background: var(--bg);
+  /* 옅은 회색 바탕 + 18px 간격 점 무늬 (빈 화면이 휑해 보이지 않게) */
+  background-color: var(--page);
+  background-image: radial-gradient(var(--dot) 1.1px, transparent 1.2px);
+  background-size: 18px 18px;
   color: var(--text);
 }
 
@@ -44,11 +52,13 @@ h2 {
   justify-content: space-between;
   align-items: center;
   padding: 14px 24px;
-  background: var(--main);
+  background: var(--bg);
+  border-bottom: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
 }
 
 .topbar a {
-  color: var(--bg);
+  color: var(--text);
+  font-weight: bold;
   text-decoration: none;
   margin-left: 18px;
 }
@@ -60,14 +70,16 @@ h2 {
   font-size: 18px;
 }
 
-/* 로고 이미지 (client/src/assets/logo.png, logo-white.png) */
+/* 로고 이미지 (상단 메뉴는 흰 바탕이라 초록 logo.png, 푸터는 logo-white.png) */
 .topbar .logo img {
   display: block;
   height: 40px;
 }
 
 .topbar a.active {
+  color: var(--main);
   text-decoration: underline;
+  text-underline-offset: 6px;
 }
 
 .page {
@@ -83,9 +95,15 @@ h2 {
 }
 
 .topbar .user-name {
-  color: var(--bg);
-  opacity: 0.85;
-  margin-left: 18px;
+  margin-left: 22px;
+  font-size: 15px;
+}
+
+/* 회원 이름은 메뉴 항목보다 크게 → 메뉴(링크)와 구별 */
+.topbar .user-name strong {
+  margin-right: 2px;
+  font-size: 19px;
+  color: var(--main);
 }
 
 .link-button {
@@ -93,9 +111,14 @@ h2 {
   padding: 0;
   border: none;
   background: none;
-  color: var(--bg);
+  color: var(--main);
   font: inherit;
   cursor: pointer;
+}
+
+.topbar .link-button {
+  color: var(--text);
+  font-weight: bold;
 }
 
 .link-button:hover {
@@ -202,8 +225,9 @@ h2 {
   margin-bottom: 16px;
   padding: 20px;
   border-radius: 10px;
-  background: color-mix(in srgb, var(--main) 6%, var(--bg));
-  border: 1px solid color-mix(in srgb, var(--main) 20%, transparent);
+  background: var(--bg);
+  border: 1px solid color-mix(in srgb, var(--text) 8%, transparent);
+  box-shadow: var(--shadow);
 }
 
 .card-title {
@@ -330,7 +354,8 @@ button.primary-button:disabled {
 
 /* ===== 인증 ===== */
 .recycle,
-.points {
+.points,
+.redeem {
   max-width: 560px;
   margin: 0 auto;
 }
@@ -520,6 +545,28 @@ button.primary-button:disabled {
   font-size: 14px;
 }
 
+/* ===== 환전 ===== */
+.redeem-form {
+  max-width: none;
+  margin: 16px 0 0;
+}
+
+.redeem-form .redeem-all {
+  align-self: flex-start;
+  padding: 0;
+  background: none;
+  color: var(--main);
+  font-size: 14px;
+  font-weight: normal;
+}
+
+.redeem-notes {
+  margin: 0;
+  padding-left: 18px;
+  color: color-mix(in srgb, var(--text) 60%, transparent);
+  font-size: 13px;
+}
+
 /* ===== 챗봇 ===== */
 .chat {
   display: grid;
@@ -541,8 +588,9 @@ button.primary-button:disabled {
   min-height: 0;
   padding: 14px;
   border-radius: 10px;
-  background: color-mix(in srgb, var(--main) 6%, var(--bg));
-  border: 1px solid color-mix(in srgb, var(--main) 20%, transparent);
+  background: var(--bg);
+  border: 1px solid color-mix(in srgb, var(--text) 8%, transparent);
+  box-shadow: var(--shadow);
 }
 
 .chat-new {
@@ -642,7 +690,9 @@ button.primary-button:disabled {
   min-height: 0;
   padding: 16px;
   border-radius: 10px;
-  border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+  background: var(--bg);
+  border: 1px solid color-mix(in srgb, var(--text) 8%, transparent);
+  box-shadow: var(--shadow);
   overflow-y: auto;
 }
 
@@ -661,7 +711,7 @@ button.primary-button:disabled {
 
 .chat-bubble.assistant {
   align-self: flex-start;
-  background: color-mix(in srgb, var(--main) 10%, var(--bg));
+  background: var(--soft);
 }
 
 .chat-bubble.user {
@@ -683,13 +733,18 @@ button.primary-button:disabled {
 }
 
 .chat-photo-label {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 4px;
   margin-bottom: 4px;
   font-size: 13px;
   opacity: 0.85;
 }
 
 .chat-listen {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   margin-top: 6px;
   padding: 0;
   border: none;
@@ -698,6 +753,27 @@ button.primary-button:disabled {
   font: inherit;
   font-size: 13px;
   cursor: pointer;
+}
+
+.chat-sources {
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.chat-sources summary {
+  color: var(--main);
+  cursor: pointer;
+}
+
+.chat-sources ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+
+.chat-source-meta {
+  display: block;
+  color: color-mix(in srgb, var(--text) 60%, transparent);
+  font-size: 12px;
 }
 
 .chat-examples {
@@ -753,19 +829,77 @@ button.primary-button:disabled {
   resize: vertical;
 }
 
+/* 녹음 중 소리 막대 (components/VoiceMeter.tsx). 입력창 자리에 같은 높이로 */
+.voice-meter {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  border: 1px solid var(--main);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.voice-bars {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 28px;
+}
+
+/* 막대 하나. 높이는 VoiceMeter가 transform: scaleY(0.08~1)로 바꾼다 (가운데 기준으로 위아래로 늘어남) */
+.voice-bars span {
+  width: 4px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--main);
+  transform: scaleY(0.08);
+  transition: transform 60ms linear;
+}
+
+.voice-label {
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.voice-time {
+  margin-left: auto;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--text) 60%, transparent);
+  white-space: nowrap;
+}
+
+/* 좁은 화면: 막대 개수가 많으면 넘치므로 글자 "듣고 있어요"는 숨김 */
+@media (max-width: 480px) {
+  .voice-label {
+    display: none;
+  }
+}
+
 .chat-form textarea:focus {
   outline: 2px solid var(--main);
   border-color: transparent;
 }
 
 .chat-icon-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 44px;
   height: 44px;
   border: 1px solid color-mix(in srgb, var(--text) 20%, transparent);
   border-radius: 8px;
   background: var(--bg);
-  font-size: 20px;
+  color: var(--main); /* 아이콘(Icon.tsx)이 이 색을 따라감 */
   cursor: pointer;
+}
+
+.chat-icon-button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--main) 8%, var(--bg));
 }
 
 .chat-icon-button:disabled {
