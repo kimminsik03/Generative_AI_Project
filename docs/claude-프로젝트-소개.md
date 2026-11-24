@@ -12,7 +12,7 @@
 - 나는 2인 팀 웹 프로젝트 **ReBin(리빈)** 의 **팀원 석민**이다. React와 TypeScript는 처음이다.
 - 코드를 줄 때는 **어느 파일의 어디에** 넣는지 같이 알려주고, 처음 나오는 문법은 짧게 설명해 달라.
 - 내가 보여주지 않은 파일의 내용을 추측해서 고치지 말고, 필요하면 그 파일을 보여 달라고 말해 달라.
-- 마감: 발표 2026-12-11. 팀장 **민식**이 서버와 핵심 기능, 내가(석민) 지도·자판기 자료·메뉴 페이지를 맡는다.
+- 마감: 제출 2026-12-15(화), 시연은 로컬(팀장 노트북). 팀장 **민식**이 서버와 핵심 기능, 내가(석민) 지도·자판기 자료·메뉴 페이지를 맡는다.
 
 ## 프로젝트 개요
 
@@ -24,14 +24,14 @@
 | 화면 (`client/`) | React 19, TypeScript, Vite 8, react-router-dom | http://localhost:5173 |
 | 서버 (`Server/`) | Python 3.12, FastAPI | http://127.0.0.1:8000 |
 | DB · 로그인 | Supabase (PostgreSQL + Auth). **서버에서만** 사용 | |
-| 챗봇 | OpenAI API (채팅·사진·음성, 팀장 담당) | |
+| 챗봇 | OpenAI API (채팅·사진·음성) + RAG(LangChain·Chroma로 환경부 지침 검색), 팀장 담당 | |
 | 지도 | 네이버 지도 Web Dynamic Map | |
 
 - `npm run dev` 한 번으로 서버와 화면이 같이 켜진다. Vite가 `/api` 요청을 8000번 서버로 넘겨준다.
 - 환경변수는 최상위 `.env` 하나를 서버와 화면이 같이 쓴다. 화면에서는 `VITE_`로 시작하는 값만 보인다.
 - 개발 환경은 Windows, VS Code.
 
-## 진행 상황 (2026-11-20 기준)
+## 진행 상황 (2026-11-24 기준)
 
 | 기능 | 상태 | 담당 |
 |---|:-:|:-:|
@@ -44,8 +44,10 @@
 | 햄버거 메뉴, 자주하는 질문 `/faq`, 약관 `/terms`, 공지사항 `/notice`(옵션) | ⬜ | **나(석민)** |
 | 지도 `/map` | ⬜ (빈 틀만 있음) | **나(석민)** |
 | 회원 탈퇴 (`DELETE /api/auth/me`) | ⬜ | **나(석민)** |
-| 챗봇 `/chat` (대화 기록 10개, 사진 질문, 🎤 음성 입력, 🔊 듣기) | ✅ | 민식 |
-| 환전 `/redeem` (옵션) | ⬜ ("준비 중" 화면) | 민식 |
+| 챗봇 `/chat` (대화 기록 10개, 사진 질문, 음성 입력·듣기, 환경부 지침 기반 답변 RAG) | ✅ | 민식 |
+| 환전 `/redeem` (1,000P 이상, 즉시 차감) | ✅ | 민식 |
+| 디자인 (흰 카드 + 회색 점 무늬 바탕, 초록은 포인트로만) | ✅ 11/24 | 민식 |
+| 지도 데이터를 서버 `/api/bins`로 연결 | ⬜ (지도 마커 완성 후) | 민식 |
 
 ## 파일 구조
 
@@ -64,21 +66,27 @@ Generative_AI_Project/
 │       ├── chatApi.ts     챗봇 전용: 음성(STT·TTS) 요청, 사진 줄이기
 │       ├── format.ts      숫자·날짜 표시 형식
 │       ├── components/FillBar.tsx   찬 정도 막대
+│       ├── components/Icon.tsx      선 아이콘 (mic·stop·camera·speaker). 이모지 대신 사용
+│       ├── components/VoiceMeter.tsx 녹음 중 소리 막대 (챗봇)
 │       ├── components/Footer.tsx    모든 페이지 아래 푸터 (자주하는 질문·약관·공지사항 링크 포함)
-│       ├── styles.css     모든 스타일. 맨 위에 색 변수
+│       ├── styles.css     모든 스타일. 맨 위에 색 변수 (.card = 흰 카드 + 그림자)
 │       └── pages/         Home, Login, Register, MyPage, Account, Recycle, Points,
-│                          ComingSoon("준비 중" 화면), Chat(챗봇), MapPage(빈 틀)
+│                          Redeem(환전), Chat(챗봇), MapPage(빈 틀), ComingSoon("준비 중" 화면, 지금은 안 씀)
 └── Server/
-    ├── main.py            라우터 등록 (auth, points, bins, recycle, chat, voice)
+    ├── main.py            라우터 등록 (auth, points, bins, recycle, redeem, chat, voice)
     ├── db.py              Supabase 연결 (supabase 관리자 클라이언트)
     ├── auth.py            /api/auth/* 가입·로그인·내 정보, get_current_user, get_optional_user
     ├── points.py          /api/points
     ├── bins.py            /api/bins/nearby
     ├── recycle.py         /api/recycle
+    ├── redeem.py          /api/redemptions 환전
     ├── ai.py              OpenAI 연결, 모델 이름
     ├── chat.py            /api/chat/* 챗봇 질문·사진·대화 기록
     ├── voice.py           /api/chat/stt, /api/chat/tts 음성
     ├── guest_limit.py     비로그인 사용자 하루 횟수 제한
+    ├── rag.py             챗봇 RAG 검색 (환경부 지침)
+    ├── build_rag_db.py    RAG용 벡터 DB 만들기 (팀장이 실행)
+    ├── rag_data/          RAG 자료 (환경부 분리배출 지침을 품목별로 정리)
     └── seed_dev.py        개발용 테스트 데이터 넣기/지우기
 ```
 
@@ -87,7 +95,8 @@ Generative_AI_Project/
 1. **화면(client)에서 Supabase를 직접 쓰지 않는다.** supabase-js를 설치하지 않는다. 데이터는 항상 서버 `/api/...`로 요청한다.
 2. **비밀 키를 화면 코드에 넣지 않는다.** 비밀 키 이름에 `VITE_`를 붙이지 않는다.
 3. **서버에서 로그인 사용자는 `get_current_user(request, response)`로 가져온다.** user_id를 요청 값(body, 주소)으로 받지 않는다.
-4. **색은 `styles.css` 맨 위 변수만 쓴다:** `var(--main)`(초록), `var(--bg)`, `var(--text)`, `var(--error)`. `#2e7d32` 같은 색 코드를 직접 쓰지 않는다.
+4. **색은 `styles.css` 맨 위 변수만 쓴다:** `var(--main)`(로고 초록), `var(--bg)`(흰색: 카드·메뉴 바), `var(--page)`(회색 바탕), `var(--soft)`(옅은 회색 칸), `var(--text)`, `var(--error)`. `#077139` 같은 색 코드를 직접 쓰지 않는다. 디자인은 "흰 카드 + 회색 점 무늬 바탕, 초록은 버튼·링크에만"이다. 카드는 기존 `.card` class를 쓴다.
+   아이콘은 이모지 대신 `components/Icon.tsx`(`<Icon name="mic" />`)를 쓴다.
 5. **한 줄에 한 문장.** `if (!x) return;` 처럼 한 줄로 쓰지 않고 중괄호와 줄바꿈으로 쓴다.
 6. **모든 API 주소는 `/api`로 시작한다.**
 7. **서버 오류 응답에는 DB 오류 원문을 넣지 않고** 한국어 안내 문구만 보낸다 (`HTTPException(400, "…")`).
@@ -158,7 +167,9 @@ def delete_me(request: Request, response: Response):
 | GET | `/api/bins/nearby?lat=&lng=&limit=3` | 가까운 자판기 (`distance_km` 포함) |
 | GET | `/api/recycle/info` | 인증 화면용 정보 |
 | POST | `/api/recycle` | 인증 후 포인트 적립 `{ bin_id, item_type, quantity }` |
-| POST | `/api/chat` | 챗봇 질문 `{ message, conversation_id?, history?, image?, lat?, lng? }` → `{ reply, conversation, photo }` (비로그인도 가능, 사진은 로그인만) |
+| GET | `/api/redemptions/info` | 환전 화면용 `{ balance, min_amount }` (로그인) |
+| POST | `/api/redemptions` | 환전 신청 `{ amount }` (1,000 이상, 잔액 이하) |
+| POST | `/api/chat` | 챗봇 질문 `{ message, conversation_id?, history?, image?, lat?, lng? }` → `{ reply, conversation, photo, sources }` (비로그인도 가능, 사진은 로그인만. sources = 참고한 지침 항목) |
 | GET | `/api/chat/photo-info` | 오늘 사진 질문 현황 (로그인) |
 | GET | `/api/chat/conversations` | 내 대화 목록 최대 10개 (로그인) |
 | GET · DELETE | `/api/chat/conversations/{id}` | 대화 내용 보기 · 삭제 (로그인) |
@@ -203,7 +214,8 @@ def delete_me(request: Request, response: Response):
 
 **햄버거 메뉴** `client/src/App.tsx`의 `<header className="topbar">` 안
 - 메뉴 항목: 내 정보 관리(`/account`, 이미 있음), 자주하는 질문(`/faq`), 약관 및 정책(`/terms`), 공지사항(`/notice`, 옵션)
-- 새 페이지 모양은 `pages/ComingSoon.tsx`를 참고한다.
+- `<header>`는 11/24에 바뀌었다(흰 바탕, 초록 로고 `logo.png`, 메뉴 굵게, 로그인 이름 크게). ☰ 버튼은 최신 `App.tsx` 위에 추가한다.
+- 새 페이지는 `<section>` 안에 `<h1>` 제목 + `.card` 카드를 쓰면 다른 페이지와 같은 모양이 된다 (`pages/Points.tsx` 참고).
 
 **회원 탈퇴**
 - 서버: `auth.py`에 `DELETE /api/auth/me` (본인 확인 → `delete_user` → `clear_session_cookies(response)`)
