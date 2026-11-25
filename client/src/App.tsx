@@ -1,3 +1,5 @@
+
+import { useState } from "react";
 import { NavLink, Route, Routes, useNavigate } from "react-router-dom";
 import { useAuth } from "./auth/AuthContext";
 import Home from "./pages/Home";
@@ -10,48 +12,79 @@ import Recycle from "./pages/Recycle";
 import Points from "./pages/Points";
 import Account from "./pages/Account";
 import Redeem from "./pages/Redeem";
+import Faq from "./pages/Faq";
+import Terms from "./pages/Terms";
+import Notice from "./pages/Notice";
 import Footer from "./components/Footer";
-import logo from "./assets/logo.png"; // 상단 메뉴가 흰 바탕이라 초록 로고 (푸터는 흰 로고)
+import logo from "./assets/logo.png";
 
 export default function App() {
   const { user, loading, logout } = useAuth();
   const navigate = useNavigate();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  function closeMenu() {
+    setMenuOpen(false);
+  }
 
   async function handleLogout() {
     await logout();
+    closeMenu();
     navigate("/");
   }
 
   return (
     <>
       <header className="topbar">
-        <NavLink to="/" className="logo">
+        <NavLink to="/" className="logo" onClick={closeMenu}>
           <img src={logo} alt="ReBin" />
         </NavLink>
-        <nav>
-          <NavLink to="/chat">챗봇</NavLink>
-          <NavLink to="/map">지도</NavLink>
-          {/* 로그인 상태 확인 중에는 메뉴가 깜빡이지 않도록 아무것도 안 보여줌 */}
+
+        <button
+          type="button"
+          className="menu-toggle"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="메뉴 열기"
+          aria-expanded={menuOpen}
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav className={menuOpen ? "open" : ""}>
+          <NavLink to="/chat" onClick={closeMenu}>챗봇</NavLink>
+          <NavLink to="/map" onClick={closeMenu}>지도</NavLink>
+          <NavLink to="/faq" onClick={closeMenu}>자주 묻는 질문</NavLink>
+          <NavLink to="/notice" onClick={closeMenu}>공지사항</NavLink>
+          <NavLink to="/terms" onClick={closeMenu}>이용약관</NavLink>
+
           {!loading &&
             (user ? (
               <>
-                <NavLink to="/mypage">마이페이지</NavLink>
-                {/* 이름만 크게(strong) 해서 옆의 메뉴 링크와 구별 */}
+                <NavLink to="/mypage" onClick={closeMenu}>마이페이지</NavLink>
+
                 <span className="user-name">
                   <strong>{user.name}</strong>님
                 </span>
-                <button type="button" className="link-button" onClick={handleLogout}>
+
+                <button
+                  type="button"
+                  className="link-button"
+                  onClick={handleLogout}
+                >
                   로그아웃
                 </button>
               </>
             ) : (
               <>
-                <NavLink to="/login">로그인</NavLink>
-                <NavLink to="/register">회원가입</NavLink>
+                <NavLink to="/login" onClick={closeMenu}>로그인</NavLink>
+                <NavLink to="/register" onClick={closeMenu}>회원가입</NavLink>
               </>
             ))}
         </nav>
       </header>
+
       <main className="page">
         {loading ? (
           <p>불러오는 중...</p>
@@ -67,9 +100,13 @@ export default function App() {
             <Route path="/points" element={<Points />} />
             <Route path="/account" element={<Account />} />
             <Route path="/redeem" element={<Redeem />} />
+            <Route path="/faq" element={<Faq />} />
+            <Route path="/terms" element={<Terms />} />
+            <Route path="/notice" element={<Notice />} />
           </Routes>
         )}
       </main>
+
       <Footer />
     </>
   );
