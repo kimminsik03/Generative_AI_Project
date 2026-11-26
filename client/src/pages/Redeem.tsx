@@ -4,7 +4,7 @@
 // 실제 돈은 보내지 않고 계좌번호도 받지 않는다. 신청하면 포인트가 바로 차감되고 포인트 내역에 "환전 신청"으로 보인다.
 import { useEffect, useState, type SubmitEvent } from "react";
 import { Link, Navigate } from "react-router-dom";
-import { api } from "../api";
+import { api, errorMessage } from "../api";
 import { useAuth } from "../auth/AuthContext";
 import { formatPoints } from "../format";
 
@@ -33,7 +33,7 @@ export default function Redeem() {
     }
     api<RedeemInfo>("/redemptions/info")
       .then(setInfo)
-      .catch((err) => setError(err instanceof Error ? err.message : "정보를 불러오지 못했습니다."));
+      .catch((err) => setError(errorMessage(err, "정보를 불러오지 못했습니다.")));
   }, [user]);
 
   if (!user) {
@@ -65,7 +65,7 @@ export default function Redeem() {
       const res = await api<RedeemResponse>("/redemptions", { body: { amount: value } });
       setResult(res);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "환전 신청을 처리하지 못했습니다.");
+      setError(errorMessage(err, "환전 신청을 처리하지 못했습니다."));
     } finally {
       setSubmitting(false);
     }
@@ -135,6 +135,7 @@ export default function Redeem() {
               {submitting ? "신청 중..." : "환전 신청"}
             </button>
             <ul className="redeem-notes">
+              <li>1P = 1원으로 환전돼요.</li>
               <li>{formatPoints(info.min_amount)}P 이상부터 신청할 수 있어요.</li>
               <li>신청하면 포인트가 바로 차감돼요.</li>
               <li>시연용 기능이라 실제로 입금되지는 않아요.</li>

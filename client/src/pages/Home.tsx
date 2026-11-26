@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { api } from "../api";
+import { api, errorMessage } from "../api";
 import { useAuth } from "../auth/AuthContext";
 import { fetchNearbyBins, type NearbyBin } from "../bins";
 import FillBar from "../components/FillBar";
@@ -23,9 +23,8 @@ export default function Home() {
           로고는 상단 메뉴에 있으므로 본문에서는 빼고 제목부터 시작 */}
       <div className="home-hero">
         <div>
-          <span className="home-tag">AI 분리배출 가이드 &amp; 스마트 수거함</span>
           <h1>헷갈리면 묻고, 넣으면 쌓이고</h1>
-          <p>분리배출 방법은 리빈봇에게, 페트병·캔·유리병은 가까운 ReBin 자판기에.</p>
+          <p>분리배출 방법은 리빈봇에게, 페트병·캔은 가까운 ReBin 자판기에.</p>
         </div>
         <div className="home-hero-actions">
           <Link to="/chat" className="primary-button">
@@ -57,7 +56,7 @@ function PointBar({ name }: { name: string }) {
   useEffect(() => {
     api<PointsResponse>("/points")
       .then((res) => setBalance(res.balance))
-      .catch((err) => setError(err instanceof Error ? err.message : "포인트를 불러오지 못했습니다."));
+      .catch((err) => setError(errorMessage(err, "포인트를 불러오지 못했습니다.")));
   }, []);
 
   return (
@@ -123,7 +122,7 @@ function NearbyBins() {
   useEffect(() => {
     fetchNearbyBins(3)
       .then(setBins)
-      .catch((err) => setError(err instanceof Error ? err.message : "자판기 정보를 불러오지 못했습니다."));
+      .catch((err) => setError(errorMessage(err, "자판기 정보를 불러오지 못했습니다.")));
   }, []);
 
   return (
@@ -179,7 +178,6 @@ const STEPS = [
 const ITEM_POINTS = [
   { label: "페트병", points: 10 },
   { label: "캔", points: 15 },
-  { label: "유리병", points: 20 },
 ];
 
 function HowToUse() {

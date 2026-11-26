@@ -11,6 +11,39 @@
   --error: #c62828; /* 오류 메시지 */
   --font: "EliceDigitalBaeum", "Malgun Gothic", sans-serif; /* 본문·사이트 전체. 못 받으면 맑은 고딕 */
   --font-title: "Jua", "EliceDigitalBaeum", sans-serif; /* 제목(h1, h2). index.html에서 구글 폰트로 불러옴 */
+  --font-system: "Malgun Gothic", sans-serif; /* 비밀번호 칸: 엘리스 폰트는 가림 점(●)을 막대(-)처럼 그려서 기본 글꼴로 */
+  --footer-bg: #1f2328; /* 푸터 바탕 (짙은 색) */
+  --footer-text: #ffffff; /* 푸터 글자 */
+  --overlay: rgb(16 24 40 / 45%); /* 팝업 뒤 어두운 막 */
+}
+
+/* ===== 나이트 모드 (11/26, 마이페이지에서 선택 → <html data-theme="dark">, src/theme.ts) =====
+   위 변수 값만 바꾸면 사이트 전체가 바뀐다. 색을 추가하면 여기에도 나이트 모드 값을 같이 적을 것 */
+:root[data-theme="dark"] {
+  color-scheme: dark; /* 입력창·스크롤바 같은 브라우저 기본 부품도 어둡게 */
+  --main: #3fae74; /* 어두운 바탕에서 잘 보이게 밝힌 초록 */
+  --bg: #1b2027; /* 카드·메뉴 바 (초록 버튼 위 글자색으로도 쓰임) */
+  --page: #11151a; /* 페이지 바탕 */
+  --dot: #3a424c;
+  --soft: #252b33; /* 봇 말풍선 */
+  --text: #e6e8eb;
+  --shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 4px 12px rgb(0 0 0 / 30%);
+  --error: #ef6b6b;
+  --footer-bg: #0b0e12;
+  --footer-text: #e6e8eb;
+  --overlay: rgb(0 0 0 / 60%);
+}
+
+/* 나이트 모드: 입력창은 브라우저 기본 회색 대신 사이트 색으로 */
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] textarea {
+  background-color: var(--soft);
+  color: var(--text);
+}
+
+/* 나이트 모드: 상단 초록 로고는 어두운 바탕에서 잘 안 보여서 흰색으로 (이미지라 색 변수가 안 먹음 → filter) */
+:root[data-theme="dark"] .topbar .logo img {
+  filter: brightness(0) invert(1);
 }
 
 /* ===== 폰트 =====
@@ -122,7 +155,104 @@ h2 {
   text-decoration: underline;
 }
 
+/* ===== 상단 메뉴: 기타 (자주 묻는 질문·공지사항·이용약관 펼침 목록) ===== */
+.nav-more {
+  position: relative;
+  margin-left: 18px;
+}
+
+.nav-more-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.nav-more-button.active {
+  color: var(--main);
+}
+
+.nav-more-list {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  min-width: 150px;
+  padding: 6px;
+  border: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+  border-radius: 10px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+}
+
+.topbar .nav-more-list a {
+  margin-left: 0;
+  padding: 8px 12px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.topbar .nav-more-list a:hover {
+  background: var(--soft);
+}
+
+/* 펼침 목록 안에서는 밑줄 대신 옅은 초록 바탕으로 선택 표시 */
+.topbar .nav-more-list a.active {
+  text-decoration: none;
+  background: color-mix(in srgb, var(--main) 8%, transparent);
+}
+
+/* ===== 상단 메뉴: 로그인 / 회원가입 (하나로 합친 테두리 버튼) ===== */
+.topbar a.nav-auth {
+  padding: 6px 14px;
+  border: 1.5px solid var(--main);
+  border-radius: 999px;
+  color: var(--main);
+}
+
+.topbar a.nav-auth:hover,
+.topbar a.nav-auth.active {
+  text-decoration: none;
+  background: var(--main);
+  color: var(--bg);
+}
+
 /* ===== 로그인 / 회원가입 폼 ===== */
+/* 폼 맨 위 탭 [로그인 | 회원가입]: 회색 칸 안에서 선택된 쪽만 흰 칸 + 초록 글자 */
+.auth-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 8px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--soft);
+}
+
+.auth-tabs a {
+  flex: 1;
+  padding: 10px 0;
+  border-radius: 9px;
+  color: color-mix(in srgb, var(--text) 60%, transparent);
+  font-family: var(--font-title);
+  font-size: 18px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.auth-tabs a.active {
+  background: var(--bg);
+  color: var(--main);
+  box-shadow: var(--shadow);
+}
+
 .auth-form {
   max-width: 360px;
   margin: 0 auto;
@@ -150,6 +280,12 @@ h2 {
   border-color: transparent;
 }
 
+/* 비밀번호 가림 표시를 ------ 대신 ●●●● 로 (11/26) */
+.auth-form input[type="password"] {
+  font-family: var(--font-system);
+  letter-spacing: 2px;
+}
+
 .auth-form button {
   padding: 11px;
   border: none;
@@ -164,6 +300,34 @@ h2 {
 .auth-form button:disabled {
   opacity: 0.6;
   cursor: default;
+}
+
+/* 회원 탈퇴 (내 정보 관리 맨 아래, 11/26): 되돌릴 수 없는 동작이라 빨간 버튼 */
+.auth-form .danger-button {
+  background: var(--error);
+}
+
+.withdraw-notes {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: color-mix(in srgb, var(--text) 75%, transparent);
+}
+
+.auth-form .withdraw-agree {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.auth-form .withdraw-agree input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--error);
 }
 
 .form-error {
@@ -257,29 +421,8 @@ h2 {
   margin: 8px 0 24px;
 }
 
-.home-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--main) 10%, transparent);
-  color: var(--main);
-  font-size: 12px;
-  font-weight: bold;
-}
-
-/* 태그 앞 작은 초록 점 */
-.home-tag::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--main);
-}
-
 .home-hero h1 {
-  margin: 12px 0 0;
+  margin: 0;
   font-size: 32px;
   color: var(--text);
 }
@@ -290,10 +433,13 @@ h2 {
   opacity: 0.75;
 }
 
+/* 오른쪽 버튼 2개를 아래 포인트 줄의 버튼 2개와 세로로 맞춤 (11/26):
+   아래 줄 안쪽 여백 24px + 테두리 1px = 25px 만큼 안으로 들임 (.home-bar 여백을 바꾸면 같이 바꿀 것) */
 .home-hero-actions {
   display: flex;
   flex: none;
   gap: 10px;
+  margin-right: 25px;
 }
 
 /* 포인트 줄 / 로그인 안내 줄 (가로로 긴 흰 막대) */
@@ -303,7 +449,7 @@ h2 {
   align-items: center;
   gap: 16px;
   margin-bottom: 20px;
-  padding: 14px 20px;
+  padding: 14px 24px; /* 좌우 24px: 위 소개 버튼과 줄 맞춤 (.home-hero-actions의 margin-right) */
   border-radius: 14px;
   background: var(--bg);
   border: 1px solid color-mix(in srgb, var(--text) 8%, transparent);
@@ -539,7 +685,7 @@ h2 {
 
 .home-rates-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 8px;
   text-align: center;
 }
@@ -571,6 +717,11 @@ h2 {
 
   .home-grid {
     grid-template-columns: 1fr;
+  }
+
+  /* 버튼이 제목 아래 왼쪽으로 내려가므로 줄 맞춤 들여쓰기는 필요 없음 */
+  .home-hero-actions {
+    margin-right: 0;
   }
 }
 
@@ -645,6 +796,27 @@ h2 {
 .bin-distance {
   opacity: 0.7;
   font-size: 14px;
+}
+
+/* 자판기 운영 정보 한 줄: [운영 중] 평일 09:00~18:00 · 페트병 · 1인당 하루 100개 */
+.bin-meta {
+  margin: 0 0 8px;
+  color: color-mix(in srgb, var(--text) 65%, transparent);
+  font-size: 13px;
+}
+
+.bin-open,
+.bin-closed {
+  margin-right: 6px;
+  font-weight: bold;
+}
+
+.bin-open {
+  color: var(--main);
+}
+
+.bin-closed {
+  color: var(--error);
 }
 
 .fill {
@@ -872,6 +1044,55 @@ button.primary-button:disabled {
 
 .mypage .profile {
   margin: 0 0 16px;
+}
+
+/* 화면 모드 [데이 | 나이트] 기본 모양 (지금은 푸터에서만 씀, 아래 .footer .theme-toggle이 덮어씀) */
+.theme-toggle {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--soft);
+}
+
+.theme-toggle button {
+  flex: 1;
+  padding: 10px 0;
+  border: none;
+  border-radius: 9px;
+  background: none;
+  color: color-mix(in srgb, var(--text) 60%, transparent);
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.theme-toggle button.active {
+  background: var(--bg);
+  color: var(--main);
+  box-shadow: var(--shadow);
+}
+
+/* 푸터 안의 화면 모드 버튼: 작게, 푸터 색(짙은 바탕 + 밝은 글자)에 맞춤 */
+.footer .theme-toggle {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--footer-text) 12%, transparent);
+}
+
+.footer .theme-toggle button {
+  flex: none;
+  padding: 4px 12px;
+  border-radius: 999px;
+  color: color-mix(in srgb, var(--footer-text) 65%, transparent);
+  font-size: 13px;
+}
+
+.footer .theme-toggle button.active {
+  background: color-mix(in srgb, var(--footer-text) 22%, transparent);
+  color: var(--footer-text);
+  box-shadow: none;
 }
 
 .account-form {
@@ -1211,6 +1432,73 @@ button.primary-button:disabled {
   font-size: 12px;
 }
 
+/* 챗봇이 안내한 자판기: 누르면 지도에서 그 위치로 이동 */
+.chat-bins {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chat-bin {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px;
+  border: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.chat-bin:hover {
+  border-color: var(--main);
+}
+
+.chat-bin-name {
+  font-weight: bold;
+}
+
+.chat-bin-address,
+.chat-bin-meta {
+  color: color-mix(in srgb, var(--text) 60%, transparent);
+  font-size: 12px;
+}
+
+.chat-bin-go {
+  margin-left: 8px;
+  color: var(--main);
+  font-weight: bold;
+}
+
+/* 답 아래 이동 버튼 ([인증하러 가기], [포인트 내역 보기] 등) */
+.chat-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.chat-link {
+  padding: 5px 12px;
+  border: 1.5px solid var(--main);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--main);
+  font-size: 13px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.chat-link:hover {
+  background: var(--main);
+  color: var(--bg);
+}
+
 .chat-examples {
   display: flex;
   flex-wrap: wrap;
@@ -1402,8 +1690,8 @@ button.primary-button:disabled {
 
 .footer {
   margin-top: 48px;
-  background: var(--text);
-  color: color-mix(in srgb, var(--bg) 85%, transparent);
+  background: var(--footer-bg);
+  color: color-mix(in srgb, var(--footer-text) 85%, transparent);
   font-size: 14px;
 }
 
@@ -1426,7 +1714,7 @@ button.primary-button:disabled {
 }
 
 .footer a:hover {
-  color: var(--bg);
+  color: var(--footer-text);
   text-decoration: underline;
 }
 
@@ -1434,7 +1722,25 @@ button.primary-button:disabled {
   display: inline-block;
   font-size: 22px;
   font-weight: bold;
-  color: var(--bg);
+  color: var(--footer-text);
+}
+
+/* GitHub 아이콘 + 화면 모드 버튼 한 줄 */
+.footer-tools {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+/* GitHub 아이콘 링크 */
+.footer .footer-github {
+  display: inline-flex;
+  opacity: 0.8;
+}
+
+.footer .footer-github:hover {
+  opacity: 1;
 }
 
 .footer-brand img {
@@ -1454,7 +1760,7 @@ button.primary-button:disabled {
 
 .footer-title {
   margin: 0 0 12px;
-  color: var(--bg);
+  color: var(--footer-text);
   font-weight: bold;
 }
 
@@ -1475,7 +1781,7 @@ button.primary-button:disabled {
   align-items: center;
   gap: 8px 24px;
   padding: 16px 0 24px;
-  border-top: 1px solid color-mix(in srgb, var(--bg) 20%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--footer-text) 20%, transparent);
   font-size: 13px;
 }
 
@@ -1495,7 +1801,7 @@ button.primary-button:disabled {
 
 .footer .footer-strong {
   font-weight: bold;
-  color: var(--bg);
+  color: var(--footer-text);
 }
 
 /* 좁은 화면(휴대폰): 소개는 한 줄 전체, 메뉴 묶음은 2칸씩 */
@@ -1678,6 +1984,28 @@ button.primary-button:disabled {
   .topbar nav .user-name {
     padding: 10px 12px;
   }
+
+  /* 모바일: 기타 목록은 떠 있지 않고 메뉴 안에서 들여 써서 펼침 */
+  .nav-more {
+    margin-left: 0;
+  }
+
+  .nav-more-button {
+    width: 100%;
+    padding: 10px 12px;
+  }
+
+  .nav-more-list {
+    position: static;
+    padding: 0 0 0 12px;
+    border: none;
+    box-shadow: none;
+  }
+
+  .topbar a.nav-auth {
+    margin: 4px 12px 0;
+    text-align: center;
+  }
 }
 
 
@@ -1846,4 +2174,61 @@ button.primary-button:disabled {
     flex-direction: column;
     gap: 10px;
   }
+}
+
+
+/* ===== 접속 팝업 "리빈 v1 오픈" (11/26, components/OpenPopup.tsx) ===== */
+.popup-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: var(--overlay);
+}
+
+.popup {
+  width: 100%;
+  max-width: 400px;
+  padding: 28px 24px 20px;
+  border-radius: 16px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+}
+
+.popup-tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--main) 12%, transparent);
+  color: var(--main);
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.popup h2 {
+  margin: 10px 0 8px;
+  color: var(--main);
+  font-size: 26px;
+}
+
+.popup p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.popup-list {
+  margin: 14px 0 20px;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: color-mix(in srgb, var(--text) 80%, transparent);
+}
+
+.popup-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
 }

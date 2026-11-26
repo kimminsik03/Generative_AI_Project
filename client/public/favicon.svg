@@ -1,6 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- ReBin 탭 아이콘: 로고와 같은 초록 정사각형 + 흰 R. 로고가 가로로 길어서 작은 탭 칸용으로 따로 만듦 -->
-  <!-- 이미지라 CSS 변수(--main)가 적용되지 않음. 사이트 색을 바꾸면 fill 값도 같이 바꿀 것 -->
+  <!-- ReBin 탭 아이콘: 로고처럼 순환 화살표 두 개가 R을 감싼 모양 (초록 바탕 + 흰색). 로고가 가로로 길어서 작은 탭 칸용으로 따로 만듦 -->
+  <!-- 이미지라 CSS 색 변수(main)가 적용되지 않음. 주석 안에 하이픈 두 개를 쓰면 SVG가 깨지므로 주의. 사이트 색을 바꾸면 fill 값도 같이 바꿀 것 -->
   <rect width="64" height="64" rx="14" fill="#077139" />
-  <text x="32" y="47" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="900" fill="#ffffff">R</text>
+  <g fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round">
+    <path d="M 13 25 A 20 20 0 0 1 47 18" />
+    <path d="M 51 39 A 20 20 0 0 1 17 46" />
+  </g>
+  <g fill="#ffffff">
+    <polygon points="53,24 51,12 41,21" />
+    <polygon points="11,40 13,52 23,43" />
+  </g>
+  <text x="32" y="42" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="900" fill="#ffffff">R</text>
 </svg>

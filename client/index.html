@@ -2,9 +2,17 @@
 <html lang="ko">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ReBin</title>
+    <!-- 나이트 모드: 페이지를 그리기 전에 저장된 선택을 먼저 적용 (흰 화면 깜빡임 방지). 바꾸는 곳은 src/theme.ts -->
+    <script>
+      try {
+        if (localStorage.getItem("rebin-theme") === "dark") {
+          document.documentElement.dataset.theme = "dark";
+        }
+      } catch (e) {}
+    </script>
     <!-- 제목 폰트 주아(Jua). 본문 폰트(엘리스 디지털배움체)는 styles.css의 @font-face -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
