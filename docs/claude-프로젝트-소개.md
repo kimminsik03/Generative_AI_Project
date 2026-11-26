@@ -40,14 +40,14 @@
 | 자판기 인증 → 포인트 적립 `/recycle` | ✅ | 민식 |
 | 포인트 내역 `/points` | ✅ | 민식 |
 | 내 정보 관리 `/account` (이름·전화번호·비밀번호) | ✅ | 민식 |
-| 자판기 자료 `client/src/data/bins.json` | ⬜ | **나(석민)** |
+| 자판기 자료 (인천 58곳, `data_collection/incheon_bins.json`) | ✅ | **나(석민)** |
 | 햄버거 메뉴, 자주하는 질문 `/faq`, 약관 `/terms`, 공지사항 `/notice`(옵션) | ⬜ | **나(석민)** |
-| 지도 `/map` | ⬜ (빈 틀만 있음) | **나(석민)** |
-| 회원 탈퇴 (`DELETE /api/auth/me`) | ⬜ | **나(석민)** |
+| 지도 `/map` | ✅ | **나(석민)** |
+| 회원 탈퇴 (`DELETE /api/auth/me`) | ✅ (11/26 팀장이 구현) | 민식 |
 | 챗봇 `/chat` (대화 기록 10개, 사진 질문, 음성 입력·듣기, 환경부 지침 기반 답변 RAG) | ✅ | 민식 |
 | 환전 `/redeem` (1,000P 이상, 즉시 차감) | ✅ | 민식 |
 | 디자인 (흰 카드 + 회색 점 무늬 바탕, 초록은 포인트로만) | ✅ 11/24 | 민식 |
-| 지도 데이터를 서버 `/api/bins`로 연결 | ⬜ (지도 마커 완성 후) | 민식 |
+| 지도 데이터를 서버 `/api/bins`로 연결 | ✅ (11/26, DB에 58곳 넣음) | 민식 |
 
 ## 파일 구조
 
@@ -71,13 +71,13 @@ Generative_AI_Project/
 │       ├── components/Footer.tsx    모든 페이지 아래 푸터 (자주하는 질문·약관·공지사항 링크 포함)
 │       ├── styles.css     모든 스타일. 맨 위에 색 변수 (.card = 흰 카드 + 그림자)
 │       └── pages/         Home, Login, Register, MyPage, Account, Recycle, Points,
-│                          Redeem(환전), Chat(챗봇), MapPage(빈 틀), ComingSoon("준비 중" 화면, 지금은 안 씀)
+│                          Redeem(환전), Chat(챗봇), MapPage(지도)
 └── Server/
     ├── main.py            라우터 등록 (auth, points, bins, recycle, redeem, chat, voice)
     ├── db.py              Supabase 연결 (supabase 관리자 클라이언트)
     ├── auth.py            /api/auth/* 가입·로그인·내 정보, get_current_user, get_optional_user
     ├── points.py          /api/points
-    ├── bins.py            /api/bins/nearby
+    ├── bins.py            /api/bins (지도 전체, 찬 정도 시뮬레이션), /api/bins/nearby
     ├── recycle.py         /api/recycle
     ├── redeem.py          /api/redemptions 환전
     ├── ai.py              OpenAI 연결, 모델 이름
@@ -87,7 +87,8 @@ Generative_AI_Project/
     ├── rag.py             챗봇 RAG 검색 (환경부 지침)
     ├── build_rag_db.py    RAG용 벡터 DB 만들기 (팀장이 실행)
     ├── rag_data/          RAG 자료 (환경부 분리배출 지침을 품목별로 정리)
-    └── seed_dev.py        개발용 테스트 데이터 넣기/지우기
+    ├── load_bins.py       인천 자판기 58곳을 DB에 넣기 (한 번만)
+    └── seed_dev.py        테스트 회원 넣기/지우기
 ```
 
 ## 꼭 지킬 규칙
@@ -185,39 +186,34 @@ def delete_me(request: Request, response: Response):
 |---|---|
 | `profiles` | user_id, name, phone |
 | `bins` | id, name, lat, lng, fill_level(찬 정도 0~100%) |
-| `recycle_logs` | id, user_id, bin_id, item_type(`pet`/`can`/`glass`), quantity, points, created_at |
+| `recycle_logs` | id, user_id, bin_id, item_type(`pet`/`can`), quantity, points, created_at |
 | `redemptions` | id, user_id, amount, status, created_at |
 | `chat_conversations` | id, user_id, title, created_at, updated_at (챗봇 대화, 사용자당 최대 10개) |
 | `chat_messages` | id, conversation_id, role(`user`/`assistant`), content, has_image, image(올린 사진), created_at |
 | `photo_uploads` | id, user_id, cost(무료 0 · 추가 20), created_at (챗봇 사진 질문 기록) |
 
 - 보유 포인트는 저장하지 않고 계산한다: 적립 합계 − 환전 합계 − 사진 추가 사용 합계.
-- 포인트: 페트병 10, 캔 15, 유리병 20 (1개당). 하루 인증 5회.
+- 포인트: 페트병 10, 캔 15 (1개당). 하루 인증 5회. 유리병은 받지 않음(11/26 제외).
 - profiles·recycle_logs·redemptions·chat_conversations(+chat_messages)·photo_uploads는 회원을 지우면 **자동으로 같이 지워진다** (on delete cascade). 회원 탈퇴는 `supabase.auth.admin.delete_user(user.id)` 한 번이면 된다.
 
 ## 내 작업 메모
 
-**자판기 자료** `client/src/data/bins.json`
-```json
-[
-  { "name": "강남역 11번 출구", "lat": 37.4985, "lng": 127.0281, "fill_level": 35 }
-]
-```
-칸 이름(`name`, `lat`, `lng`, `fill_level`)은 DB와 같아야 한다. 바꾸지 않는다. 수거 시간은 모든 자판기 공통(월·수·금·일 오전 10시, 서버 상수)이라 칸을 추가하지 않는다.
+**자판기 자료** `data_collection/incheon_bins.json` (수퍼빈 공개 자료를 한 번 수집한 원본, 인천 58곳)
+- 팀장이 `Server/load_bins.py`로 DB `bins`에 넣는다(이름·주소·좌표). 화면용 `client/src/data/bins.json`은 11/26에 지웠다.
+- 찬 정도는 DB에 없고 서버가 수거 시간 기준으로 계산한다. 수거 시간은 모든 자판기 공통(월·수·금·일 오전 10시, 서버 상수).
 
 **지도** `client/src/pages/MapPage.tsx`
 - 네이버 지도 스크립트는 `client/index.html`에서 이미 불러온다(`ncpKeyId` 방식). **스크립트를 다시 넣지 않는다.**
 - 코드에서 바로 `new naver.maps.Map(div, {...})`를 쓴다. 타입(`@types/navermaps`) 설치되어 있다.
 - `useRef`로 지도 `<div>`를 잡고, `useEffect` 안에서 지도를 만들고, 정리 함수에서 `map.destroy()`.
 - 지도 `<div>`에 높이가 없으면 안 보인다 (`styles.css`에 `.map { height: 500px; }`).
-- 처음에는 `bins.json`을 쓰고, 11/27~29에 팀장이 서버 `/api/bins`로 바꾼다.
+- 11/26부터 서버 `GET /api/bins`(DB)에서 받아온다. `/map?bin=번호`로 오면 그 자판기로 이동한다(챗봇 링크). 자판기를 바꾸려면 `data_collection/incheon_bins.json`을 고친 뒤 팀장이 `load_bins.py`를 실행한다.
 
 **햄버거 메뉴** `client/src/App.tsx`의 `<header className="topbar">` 안
 - 메뉴 항목: 내 정보 관리(`/account`, 이미 있음), 자주하는 질문(`/faq`), 약관 및 정책(`/terms`), 공지사항(`/notice`, 옵션)
 - `<header>`는 11/24에 바뀌었다(흰 바탕, 초록 로고 `logo.png`, 메뉴 굵게, 로그인 이름 크게). ☰ 버튼은 최신 `App.tsx` 위에 추가한다.
 - 새 페이지는 `<section>` 안에 `<h1>` 제목 + `.card` 카드를 쓰면 다른 페이지와 같은 모양이 된다 (`pages/Points.tsx` 참고).
 
-**회원 탈퇴**
-- 서버: `auth.py`에 `DELETE /api/auth/me` (본인 확인 → `delete_user` → `clear_session_cookies(response)`)
-- 화면: `Account.tsx` 아래에 버튼, `confirm("정말 탈퇴할까요?")` 후 `api("/auth/me", { method: "DELETE" })`
-  → 성공하면 `useAuth()`의 `logout()`을 불러 화면의 로그인 상태를 비우고 → `navigate("/")`로 홈 이동.
+**회원 탈퇴** (11/26 팀장이 구현 완료, 내가 할 일 없음)
+- 서버: `auth.py`의 `DELETE /api/auth/me` `{ password }` (비밀번호 확인 → `delete_user` → 쿠키 삭제)
+- 화면: `Account.tsx`의 `WithdrawForm` (비밀번호 + "확인했어요" 체크 + 확인 창), `useAuth()`의 `deleteAccount()`
