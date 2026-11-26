@@ -1,6 +1,15 @@
 import { api } from "./api";
 
-export type NearbyBin = {
+// 자판기 운영 정보 (11/26, 서버 bins.py의 add_status). 자판기마다 다르다
+export type BinStatus = {
+  address?: string | null;
+  accepts: string[]; // 받는 품목 item_type (예: ["pet"], ["pet", "can"])
+  hours: string; // 운영 시간 문구 (예: "평일 09:00~18:00", "24시간")
+  open_now: boolean; // 지금 운영 중인지
+  daily_limit: number; // 이 자판기에 1인당 하루 넣을 수 있는 개수
+};
+
+export type NearbyBin = BinStatus & {
   id: number;
   name: string;
   fill_level: number; // 찬 정도(%)

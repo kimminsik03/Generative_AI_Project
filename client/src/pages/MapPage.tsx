@@ -1,6 +1,18 @@
 
-import { useEffect, useRef } from "react";
-import bins from "../data/bins.json";
+import { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { api } from "../api";
+import type { BinStatus } from "../bins";
+import { ITEM_LABELS } from "../format";
+
+// 서버 GET /api/bins 가 주는 자판기 (DB bins 테이블 + 운영 정보)
+type MapBin = BinStatus & {
+  id: number;
+  name: string;
+  lat: number;
+  lng: number;
+  fill_level: number;
+};
 
 function escapeHtml(value: string) {
   return value.replace(/[&<>"']/g, (char) => {
@@ -18,6 +30,10 @@ function escapeHtml(value: string) {
 
 export default function MapPage() {
   const mapRef = useRef<HTMLDivElement | null>(null);
+  const [error, setError] = useState("");
+  // /map?bin=번호 로 들어오면(챗봇의 자판기 링크) 그 자판기로 이동해서 정보창을 연다
+  const [searchParams] = useSearchParams();
+  const selectedId = Number(searchParams.get("bin")) || null;
 
   useEffect(() => {
     if (!mapRef.current) {
@@ -32,73 +48,113 @@ export default function MapPage() {
     const infoWindow = new naver.maps.InfoWindow({
       content: "",
       borderWidth: 1,
-      borderColor: "#cccccc",
-      backgroundColor: "#ffffff",
+      // 색 변수 → 나이트 모드에서도 정보창 글자가 보이게 (11/26)
+      borderColor: "var(--dot)",
+      backgroundColor: "var(--bg)",
     });
 
-    for (const bin of bins) {
-      let markerColor = "#22C55E";
+    // 지도를 떠난 뒤에 응답이 오면 마커를 그리지 않는다
+    let cancelled = false;
 
-      if (bin.fill_level >= 80) {
-        markerColor = "#EF4444";
-      } else if (bin.fill_level >= 50) {
-        markerColor = "#EAB308";
-      }
-
-      const marker = new naver.maps.Marker({
-        position: new naver.maps.LatLng(bin.lat, bin.lng),
-        map: map,
-        title: bin.name,
-        icon: {
-          content: `
-            <div style="
-              width: 16px;
-              height: 16px;
-              background: ${markerColor};
-              border: 2px solid white;
-              border-radius: 50%;
-              box-shadow: 0 1px 4px rgba(0,0,0,0.4);
-            "></div>
-          `,
-          anchor: new naver.maps.Point(10, 10),
-        },
-      });
-
-      naver.maps.Event.addListener(marker, "click", () => {
-        const name = escapeHtml(bin.name);
-
-        let status = "여유";
+    // 자판기 목록을 받아서 마커를 그린다
+    function drawMarkers(bins: MapBin[]) {
+      for (const bin of bins) {
+        let markerColor = "#22C55E";
 
         if (bin.fill_level >= 80) {
-          status = "가득 참";
+          markerColor = "#EF4444";
         } else if (bin.fill_level >= 50) {
-          status = "보통";
+          markerColor = "#EAB308";
         }
 
-        infoWindow.setContent(`
-          <div style="padding: 12px; min-width: 150px;">
-            <strong>${name}</strong>
-            <p style="margin: 8px 0;">
-              찬 정도: ${bin.fill_level}%
-            </p>
-            <p style="margin: 0;">
-              상태: ${status}
-            </p>
-          </div>
-        `);
+        const marker = new naver.maps.Marker({
+          position: new naver.maps.LatLng(bin.lat, bin.lng),
+          map: map,
+          title: bin.name,
+          icon: {
+            content: `
+              <div style="
+                width: 16px;
+                height: 16px;
+                background: ${markerColor};
+                border: 2px solid white;
+                border-radius: 50%;
+                box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+              "></div>
+            `,
+            anchor: new naver.maps.Point(10, 10),
+          },
+        });
 
-        infoWindow.open(map, marker);
-      });
+        naver.maps.Event.addListener(marker, "click", () => {
+          const name = escapeHtml(bin.name);
+
+          let status = "여유";
+
+          if (bin.fill_level >= 80) {
+            status = "가득 참";
+          } else if (bin.fill_level >= 50) {
+            status = "보통";
+          }
+
+          infoWindow.setContent(`
+            <div style="padding: 12px; min-width: 150px;">
+              <strong>${name}</strong>
+              ${bin.address ? `<p style="margin: 6px 0 0; font-size: 12px; color: var(--text); opacity: 0.6;">${escapeHtml(bin.address)}</p>` : ""}
+              <p style="margin: 8px 0;">
+                찬 정도: ${bin.fill_level}%
+              </p>
+              <p style="margin: 0;">
+                상태: ${status}
+              </p>
+              <p style="margin: 8px 0 0;">
+                투입 가능: ${bin.accepts.map((t) => ITEM_LABELS[t] ?? t).join(", ")}
+              </p>
+              <p style="margin: 4px 0 0;">
+                1인당 하루 ${bin.daily_limit}개까지
+              </p>
+              <p style="margin: 4px 0 0;">
+                운영: ${escapeHtml(bin.hours)}
+                <strong style="color: ${bin.open_now ? "var(--main)" : "var(--error)"};">
+                  ${bin.open_now ? "운영 중" : "운영 종료"}
+                </strong>
+              </p>
+            </div>
+          `);
+
+          infoWindow.open(map, marker);
+        });
+
+        // 챗봇에서 누른 자판기면: 지도 가운데로 옮기고 확대한 뒤, 클릭한 것처럼 정보창 열기
+        if (bin.id === selectedId) {
+          map.setCenter(marker.getPosition());
+          map.setZoom(16);
+          naver.maps.Event.trigger(marker, "click");
+        }
+      }
     }
+
+    api<{ bins: MapBin[] }>("/bins")
+      .then((res) => {
+        if (!cancelled) {
+          drawMarkers(res.bins);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setError("자판기 정보를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.");
+        }
+      });
 
     naver.maps.Event.addListener(map, "click", () => {
       infoWindow.close();
     });
 
     return () => {
+      cancelled = true;
       map.destroy();
     };
-  }, []);
+  }, [selectedId]);
 
   return (
     <div className="map-page">
@@ -129,6 +185,8 @@ export default function MapPage() {
           </div>
         </div>
       </section>
+
+      {error && <p className="form-error">{error}</p>}
 
       <div ref={mapRef} className="map" />
 

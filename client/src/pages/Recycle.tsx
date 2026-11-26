@@ -1,6 +1,6 @@
 import { useEffect, useState, type SubmitEvent } from "react";
 import { Link, Navigate } from "react-router-dom";
-import { api } from "../api";
+import { api, errorMessage } from "../api";
 import { useAuth } from "../auth/AuthContext";
 import { fetchNearbyBins, type NearbyBin } from "../bins";
 import FillBar from "../components/FillBar";
@@ -50,10 +50,10 @@ export default function Recycle() {
     }
     api<RecycleInfo>("/recycle/info")
       .then(setInfo)
-      .catch((err) => setError(err instanceof Error ? err.message : "정보를 불러오지 못했습니다."));
+      .catch((err) => setError(errorMessage(err, "정보를 불러오지 못했습니다.")));
     fetchNearbyBins(BIN_LIST_SIZE)
       .then(setBins)
-      .catch((err) => setError(err instanceof Error ? err.message : "자판기 정보를 불러오지 못했습니다."));
+      .catch((err) => setError(errorMessage(err, "자판기 정보를 불러오지 못했습니다.")));
   }, [user]);
 
   if (!user) {
@@ -64,6 +64,8 @@ export default function Recycle() {
 
   function selectBin(selected: NearbyBin) {
     setBin(selected);
+    // 그 자판기가 받는 품목 중 첫 번째를 기본 선택 (예: 페트병만 받는 곳이면 페트병)
+    setItemType(selected.accepts[0] ?? "pet");
     setError("");
     setStep("confirm");
   }
@@ -83,7 +85,7 @@ export default function Recycle() {
       setInfo((prev) => (prev ? { ...prev, today_count: res.today_count } : prev));
       setStep("done");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "인증에 실패했습니다.");
+      setError(errorMessage(err, "인증에 실패했습니다."));
     } finally {
       setSubmitting(false);
     }
@@ -133,12 +135,17 @@ export default function Recycle() {
                     type="button"
                     className="bin-select"
                     onClick={() => selectBin(b)}
-                    disabled={limitReached || b.fill_level >= 100}
+                    disabled={limitReached || b.fill_level >= 100 || !b.open_now}
                   >
                     <div className="bin-info">
                       <span className="bin-name">{b.name}</span>
                       {b.distance_km !== null && <span className="bin-distance">{formatDistance(b.distance_km)}</span>}
                     </div>
+                    {/* 운영 정보 (11/26): 운영 종료면 고를 수 없음. 서버도 같은 검사를 한다 */}
+                    <p className="bin-meta">
+                      <span className={b.open_now ? "bin-open" : "bin-closed"}>{b.open_now ? "운영 중" : "운영 종료"}</span>
+                      {b.hours} · {b.accepts.map((t) => ITEM_LABELS[t] ?? t).join("·")} · 1인당 하루 {b.daily_limit}개
+                    </p>
                     <FillBar level={b.fill_level} />
                   </button>
                 </li>
@@ -177,19 +184,22 @@ export default function Recycle() {
         <form className="card" onSubmit={handleDeposit}>
           <p className="card-title">무엇을 넣으셨나요?</p>
           <div className="item-options">
-            {Object.entries(info.points).map(([type, point]) => (
-              <label key={type} className={itemType === type ? "item-option selected" : "item-option"}>
-                <input
-                  type="radio"
-                  name="item_type"
-                  value={type}
-                  checked={itemType === type}
-                  onChange={() => setItemType(type)}
-                />
-                <span>{ITEM_LABELS[type] ?? type}</span>
-                <small>{point}P / 개</small>
-              </label>
-            ))}
+            {/* 이 자판기가 받는 품목만 보여 준다 (예: 페트병만 받는 곳이면 캔은 안 보임) */}
+            {Object.entries(info.points)
+              .filter(([type]) => bin.accepts.includes(type))
+              .map(([type, point]) => (
+                <label key={type} className={itemType === type ? "item-option selected" : "item-option"}>
+                  <input
+                    type="radio"
+                    name="item_type"
+                    value={type}
+                    checked={itemType === type}
+                    onChange={() => setItemType(type)}
+                  />
+                  <span>{ITEM_LABELS[type] ?? type}</span>
+                  <small>{point}P / 개</small>
+                </label>
+              ))}
           </div>
           <label className="quantity">
             개수
@@ -203,6 +213,7 @@ export default function Recycle() {
               required
             />
           </label>
+          <p className="bin-meta">이 자판기는 1인당 하루 {bin.daily_limit}개까지 넣을 수 있어요.</p>
           <p className="expected-points">
             적립 예정: <strong>{formatPoints((info.points[itemType] ?? 0) * (quantity > 0 ? quantity : 0))} P</strong>
           </p>

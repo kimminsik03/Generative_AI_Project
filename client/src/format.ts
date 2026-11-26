@@ -4,7 +4,6 @@
 export const ITEM_LABELS: Record<string, string> = {
   pet: "페트병",
   can: "캔",
-  glass: "유리병",
 };
 
 // 1480 → "1,480"
