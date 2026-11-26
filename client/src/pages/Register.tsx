@@ -1,6 +1,8 @@
 import { useState, type SubmitEvent } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
-import { useAuth } from "../auth/AuthContext";
+import { PASSWORD_MAX, PASSWORD_MIN, useAuth } from "../auth/AuthContext";
+import AuthTabs from "../components/AuthTabs";
+import { errorMessage } from "../api";
 
 export default function Register() {
   const { user, register } = useAuth();
@@ -29,7 +31,7 @@ export default function Register() {
       await register({ email: form.email, password: form.password, name: form.name, phone: form.phone });
       navigate("/");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "회원가입에 실패했습니다.");
+      setError(errorMessage(err, "회원가입에 실패했습니다."));
     } finally {
       setSubmitting(false);
     }
@@ -37,20 +39,20 @@ export default function Register() {
 
   return (
     <form className="auth-form" onSubmit={handleSubmit}>
-      <h1>회원가입</h1>
+      <AuthTabs />
       <label>
         이메일
         <input type="email" value={form.email} onChange={(e) => update("email", e.target.value)} autoComplete="email" required />
       </label>
       <label>
-        비밀번호 (6~72자)
+        비밀번호 (6자 이상)
         <input
           type="password"
           value={form.password}
           onChange={(e) => update("password", e.target.value)}
           autoComplete="new-password"
-          minLength={6}
-          maxLength={72}
+          minLength={PASSWORD_MIN}
+          maxLength={PASSWORD_MAX}
           required
         />
       </label>
@@ -61,6 +63,7 @@ export default function Register() {
           value={form.passwordConfirm}
           onChange={(e) => update("passwordConfirm", e.target.value)}
           autoComplete="new-password"
+          maxLength={PASSWORD_MAX}
           required
         />
       </label>

@@ -42,8 +42,16 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
     });
   }
 
+  // 회원 탈퇴: 서버가 비밀번호를 확인하고 계정을 지움 → 화면도 로그아웃 상태로
+  async function deleteAccount(password: string) {
+    await api("/auth/me", { method: "DELETE", body: { password } });
+    setUser(null);
+  }
+
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout, updateProfile, changePassword }}>
+    <AuthContext.Provider
+      value={{ user, loading, login, register, logout, updateProfile, changePassword, deleteAccount }}
+    >
       {children}
     </AuthContext.Provider>
   );

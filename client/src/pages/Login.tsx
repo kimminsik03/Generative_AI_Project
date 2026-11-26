@@ -1,6 +1,8 @@
 import { useState, type SubmitEvent } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
-import { useAuth } from "../auth/AuthContext";
+import { PASSWORD_MAX, useAuth } from "../auth/AuthContext";
+import AuthTabs from "../components/AuthTabs";
+import { errorMessage } from "../api";
 
 export default function Login() {
   const { user, login } = useAuth();
@@ -22,7 +24,7 @@ export default function Login() {
       await login(email, password);
       navigate("/");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "로그인에 실패했습니다.");
+      setError(errorMessage(err, "로그인에 실패했습니다."));
     } finally {
       setSubmitting(false);
     }
@@ -30,7 +32,7 @@ export default function Login() {
 
   return (
     <form className="auth-form" onSubmit={handleSubmit}>
-      <h1>로그인</h1>
+      <AuthTabs />
       <label>
         이메일
         <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required />
@@ -42,6 +44,7 @@ export default function Login() {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           autoComplete="current-password"
+          maxLength={PASSWORD_MAX}
           required
         />
       </label>

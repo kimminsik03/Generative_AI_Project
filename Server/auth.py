@@ -21,14 +21,17 @@ log = logging.getLogger("uvicorn.error")
 
 ACCESS_COOKIE = "access_token"
 REFRESH_COOKIE = "refresh_token"
-REFRESH_MAX_AGE = 60 * 60 * 24 * 30  # 30일
+# 세션 유지 시간(11/26): 마지막 요청 후 1시간 동안 아무것도 안 하면 로그아웃.
+# 로그인한 상태로 요청할 때마다 refresh 쿠키의 1시간을 다시 채운다(get_current_user) → 쓰는 동안에는 끊기지 않음
+SESSION_MAX_AGE = 60 * 60
+COOKIE_OPTIONS = {"httponly": True, "samesite": "lax", "secure": False, "path": "/"}  # 배포(https) 시 secure=True
 
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 PHONE_RE = re.compile(r"^010[0-9]{8}$")  # profiles.phone 의 DB 제약과 같게
 EMAIL_MAX = 254
 NAME_MAX = 20
 PASSWORD_MIN = 6
-PASSWORD_MAX = 72
+PASSWORD_MAX = 30  # 11/26: 72 → 30 (화면 입력칸도 30자에서 더 안 쳐짐)
 
 UNIQUE_VIOLATION = "23505"  # PostgreSQL: unique 제약 위반
 
@@ -54,6 +57,10 @@ class ProfileBody(BaseModel):
 class PasswordBody(BaseModel):
     current_password: str
     new_password: str
+
+
+class DeleteBody(BaseModel):
+    password: str  # 탈퇴 전 본인 확인용 현재 비밀번호
 
 
 # ---------- 공용 함수 ----------
@@ -107,9 +114,9 @@ def user_to_dict(user) -> dict:
 
 
 def set_session_cookies(response: Response, session) -> None:
-    common = {"httponly": True, "samesite": "lax", "secure": False, "path": "/"}  # 배포(https) 시 secure=True
-    response.set_cookie(ACCESS_COOKIE, session.access_token, max_age=session.expires_in, **common)
-    response.set_cookie(REFRESH_COOKIE, session.refresh_token, max_age=REFRESH_MAX_AGE, **common)
+    access_age = min(session.expires_in, SESSION_MAX_AGE)
+    response.set_cookie(ACCESS_COOKIE, session.access_token, max_age=access_age, **COOKIE_OPTIONS)
+    response.set_cookie(REFRESH_COOKIE, session.refresh_token, max_age=SESSION_MAX_AGE, **COOKIE_OPTIONS)
 
 
 def clear_session_cookies(response: Response) -> None:
@@ -118,6 +125,10 @@ def clear_session_cookies(response: Response) -> None:
 
 
 def sign_in(email: str, password: str):
+    # 화면 입력칸이 30자로 막아도 직접 요청은 길게 보낼 수 있다 → Supabase에 보내기 전에 서버에서 거절.
+    # 틀린 비밀번호와 같은 문구로 답한다 (길이 규칙을 따로 알려 주지 않음)
+    if len(email) > EMAIL_MAX or len(password) > PASSWORD_MAX:
+        raise HTTPException(401, "이메일 또는 비밀번호가 올바르지 않습니다.")
     try:
         return new_client().auth.sign_in_with_password({"email": email, "password": password})
     except AuthApiError:
@@ -128,6 +139,7 @@ def get_current_user(request: Request, response: Response):
     """쿠키로 로그인한 사용자를 찾는다. 다른 API에서도 user_id는 반드시 이 함수로 가져온다.
 
     access 토큰이 만료됐으면 refresh 토큰으로 갱신하고 새 쿠키를 내려준다.
+    access 토큰이 유효하면 refresh 쿠키의 유지 시간(1시간)만 다시 채운다.
     로그인하지 않았으면 401.
     """
     access = request.cookies.get(ACCESS_COOKIE)
@@ -137,6 +149,8 @@ def get_current_user(request: Request, response: Response):
         try:
             res = supabase.auth.get_user(access)
             if res and res.user:
+                if refresh:
+                    response.set_cookie(REFRESH_COOKIE, refresh, max_age=SESSION_MAX_AGE, **COOKIE_OPTIONS)
                 return res.user
         except AuthError:
             pass  # 만료 등 → refresh 시도
@@ -267,6 +281,9 @@ def change_password(body: PasswordBody, request: Request, response: Response):
     validate_password(body.new_password)
     if body.current_password == body.new_password:
         raise HTTPException(400, "새 비밀번호가 현재 비밀번호와 같습니다.")
+    # 현재 비밀번호도 30자가 넘으면 맞을 수 없으므로 Supabase에 보내지 않고 거절 (sign_in과 같은 이유)
+    if len(body.current_password) > PASSWORD_MAX:
+        raise HTTPException(400, "현재 비밀번호가 올바르지 않습니다.")
 
     try:
         new_client().auth.sign_in_with_password({"email": user.email, "password": body.current_password})
@@ -293,5 +310,31 @@ def logout(request: Request, response: Response):
             supabase.auth.admin.sign_out(access)  # 서버 쪽 refresh 토큰도 무효화
         except AuthError:
             pass
+    clear_session_cookies(response)
+    return {"ok": True}
+
+
+@router.delete("/me")
+def delete_me(body: DeleteBody, request: Request, response: Response):
+    """회원 탈퇴 (11/26). 현재 비밀번호로 본인을 한 번 더 확인한 뒤 Auth 계정을 지운다.
+
+    profiles·recycle_logs·redemptions·chat_conversations(+chat_messages)·photo_uploads는
+    모두 auth.users를 on delete cascade로 참조하므로, 계정 하나만 지우면 포인트·기록·대화가 같이 지워진다. (되돌릴 수 없음)
+    """
+    user = get_current_user(request, response)
+    # 30자가 넘으면 맞을 수 없으므로 Supabase에 보내지 않고 거절 (sign_in과 같은 이유)
+    if len(body.password) > PASSWORD_MAX:
+        raise HTTPException(400, "비밀번호가 올바르지 않습니다.")
+    try:
+        new_client().auth.sign_in_with_password({"email": user.email, "password": body.password})
+    except AuthApiError:
+        raise HTTPException(400, "비밀번호가 올바르지 않습니다.")
+
+    try:
+        supabase.auth.admin.delete_user(user.id)
+    except Exception:
+        log.exception("회원 탈퇴 실패")
+        raise HTTPException(500, "탈퇴를 처리하지 못했습니다. 잠시 후 다시 시도해 주세요.")
+
     clear_session_cookies(response)
     return {"ok": True}
