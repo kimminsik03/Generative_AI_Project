@@ -1,0 +1,3637 @@
+﻿[
+    {
+        "idx":  18,
+        "name":  "광진광장",
+        "address":  "서울특별시 광진구 군자동 346-42",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "광진광장",
+        "region_3":  null,
+        "latitude":  37.54795230650481,
+        "longitude":  127.07323280016352,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2403031",
+                        "NCAE1807001"
+                    ],
+        "display_devices":  [
+                                "SNBI2403031",
+                                "NCAE1807001"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  19,
+        "name":  "구의3동주민센터",
+        "address":  "서울특별시 광진구 구의동 587-29",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "구의3동주민센터",
+        "region_3":  null,
+        "latitude":  37.53786139791405,
+        "longitude":  127.09212975153837,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAE1807004"
+                    ],
+        "display_devices":  [
+                                "NCAE1807004"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  24,
+        "name":  "강동구청 성안별관",
+        "address":  "서울특별시 강동구 성내로3가길 19",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "강동구청 성안별관",
+        "region_3":  null,
+        "latitude":  37.530683282893,
+        "longitude":  127.123965277528,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAE1810007"
+                    ],
+        "display_devices":  [
+                                "NCAE1810007"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  25,
+        "name":  "성일초등학교",
+        "address":  "서울특별시 강동구 성내로15길 33",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "성일초등학교",
+        "region_3":  null,
+        "latitude":  37.5286373,
+        "longitude":  127.1284635,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAE1810008"
+                    ],
+        "display_devices":  [
+                                "NCAE1810008"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  47,
+        "name":  "낙성대동주민센터",
+        "address":  "서울특별시 관악구 낙성대로4가길 5",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "낙성대동주민센터",
+        "region_3":  null,
+        "latitude":  37.4762949,
+        "longitude":  126.9583967,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2510004",
+                        "NCAE1906019"
+                    ],
+        "display_devices":  [
+                                "SNBI2510004",
+                                "NCAE1906019"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  55,
+        "name":  "화곡6동주민센터",
+        "address":  "서울특별시 강서구 화곡동 1176-1",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "화곡6동주민센터",
+        "region_3":  null,
+        "latitude":  37.551340733795605,
+        "longitude":  126.85091647056475,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAG2606001"
+                    ],
+        "display_devices":  [
+                                "NCAG2606001"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  56,
+        "name":  "강서구민회관",
+        "address":  "서울특별시 강서구 내발산동 산 4-5",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "강서구민회관",
+        "region_3":  null,
+        "latitude":  37.55419855030437,
+        "longitude":  126.843492394761,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAG1909002"
+                    ],
+        "display_devices":  [
+                                "NCAG1909002"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  57,
+        "name":  "가양레포츠센터",
+        "address":  "서울특별시 강서구 가양동 1493",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "가양레포츠센터",
+        "region_3":  null,
+        "latitude":  37.5596943,
+        "longitude":  126.865198,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAG1909003",
+                        "NCAG1909004"
+                    ],
+        "display_devices":  [
+                                "NCAG1909003",
+                                "NCAG1909004"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  71,
+        "name":  "대학동주민센터",
+        "address":  "서울특별시 관악구 신림로 111",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "대학동주민센터",
+        "region_3":  null,
+        "latitude":  37.4706113,
+        "longitude":  126.9369739,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAG2001005"
+                    ],
+        "display_devices":  [
+                                "NCAG2001005"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  96,
+        "name":  "암사유적지",
+        "address":  "서울특별시 강동구 올림픽로 875",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "암사유적지",
+        "region_3":  null,
+        "latitude":  37.55940212017067,
+        "longitude":  127.130283538984,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAG2006009"
+                    ],
+        "display_devices":  [
+                                "NCAG2006009"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  97,
+        "name":  "다산동주민센터",
+        "address":  "서울특별시 중구 동호로15길 50",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "다산동주민센터",
+        "region_3":  null,
+        "latitude":  37.5542871,
+        "longitude":  127.0082443,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2303014",
+                        "NCAG2006012"
+                    ],
+        "display_devices":  [
+                                "SNBI2303014",
+                                "NCAG2006012"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  103,
+        "name":  "소리공원",
+        "address":  "서울특별시 송파구 법원로5길 3",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "소리공원",
+        "region_3":  null,
+        "latitude":  37.482558504171045,
+        "longitude":  127.1208830385275,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAG2006020"
+                    ],
+        "display_devices":  [
+                                "NCAG2006020"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  104,
+        "name":  "석촌호수수변무대",
+        "address":  "서울특별시 송파구 잠실동 47",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "석촌호수수변무대",
+        "region_3":  null,
+        "latitude":  37.50676071911722,
+        "longitude":  127.09819020139696,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAG2012001"
+                    ],
+        "display_devices":  [
+                                "NCAG2012001"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  108,
+        "name":  "목3동행정복지센터 관리실 옆",
+        "address":  "서울특별시 양천구 목동 642-1",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "목3동행정복지센터 관리실 옆",
+        "region_3":  null,
+        "latitude":  37.54486991306919,
+        "longitude":  126.864496914861,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAG2012007"
+                    ],
+        "display_devices":  [
+                                "NCAG2012007"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  110,
+        "name":  "강동구민회관",
+        "address":  "서울특별시 강동구 상암로 168",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "강동구민회관",
+        "region_3":  null,
+        "latitude":  37.54574669110065,
+        "longitude":  127.14118014203883,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAG2102002"
+                    ],
+        "display_devices":  [
+                                "NCAG2102002"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  114,
+        "name":  "노량진2동주민센터",
+        "address":  "서울특별시 동작구 장승배기로19길 48",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "노량진2동주민센터",
+        "region_3":  null,
+        "latitude":  37.5085057900719,
+        "longitude":  126.937359341221,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAG2103005"
+                    ],
+        "display_devices":  [
+                                "NCAG2103005"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  115,
+        "name":  "상도4동주민센터",
+        "address":  "서울특별시 동작구 양녕로27길 44",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "상도4동주민센터",
+        "region_3":  null,
+        "latitude":  37.49937527396049,
+        "longitude":  126.941401972639,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAG2103006"
+                    ],
+        "display_devices":  [
+                                "NCAG2103006"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  116,
+        "name":  "상도3동주민센터",
+        "address":  "서울특별시 동작구 성대로2길 11",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "상도3동주민센터",
+        "region_3":  null,
+        "latitude":  37.4992040702905,
+        "longitude":  126.931341762113,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAG2103007"
+                    ],
+        "display_devices":  [
+                                "NCAG2103007"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  140,
+        "name":  "창5동주민센터",
+        "address":  "서울특별시 도봉구 도봉로136나길 20",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "창5동주민센터",
+        "region_3":  null,
+        "latitude":  37.656304313928885,
+        "longitude":  127.04358528103484,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAG2106007"
+                    ],
+        "display_devices":  [
+                                "NCAG2106007"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  151,
+        "name":  "중앙동주민센터 새싹문고 앞",
+        "address":  "서울특별시 관악구 양녕로6다길 7",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "중앙동주민센터 새싹문고 앞",
+        "region_3":  null,
+        "latitude":  37.4841881538571,
+        "longitude":  126.949789748222,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAG2106028"
+                    ],
+        "display_devices":  [
+                                "NCAG2106028"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  185,
+        "name":  "송파구새활용센터",
+        "address":  "서울특별시 송파구 문정로 246",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "송파구새활용센터",
+        "region_3":  null,
+        "latitude":  37.49986394240441,
+        "longitude":  127.1420374414723,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBP2107053"
+                    ],
+        "display_devices":  [
+                                "SNBP2107053"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  186,
+        "name":  "이마트 명일점",
+        "address":  "서울특별시 강동구 고덕로 276",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "이마트 명일점",
+        "region_3":  null,
+        "latitude":  37.5546046874526,
+        "longitude":  127.155987297642,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAG2110004",
+                        "NCAG2110003"
+                    ],
+        "display_devices":  [
+                                "NCAG2110004",
+                                "NCAG2110003"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  249,
+        "name":  "자양종합사회복지관",
+        "address":  "서울특별시 광진구 자양번영로 35",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "자양종합사회복지관",
+        "region_3":  null,
+        "latitude":  37.5328975121375,
+        "longitude":  127.075364328876,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAG2202001"
+                    ],
+        "display_devices":  [
+                                "NCAG2202001"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  286,
+        "name":  "종로타워 1층",
+        "address":  "서울특별시 종로구 종로 51",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "종로타워 1층",
+        "region_3":  null,
+        "latitude":  37.570744325762846,
+        "longitude":  126.98360914667552,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBA2205007"
+                    ],
+        "display_devices":  [
+                                "SNBA2205007"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  289,
+        "name":  "유락종합사회복지관",
+        "address":  "서울특별시 중구 신당동 160-2",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "유락종합사회복지관",
+        "region_3":  null,
+        "latitude":  37.56515934176784,
+        "longitude":  127.02279607308958,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAG2205006"
+                    ],
+        "display_devices":  [
+                                "NCAG2205006"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  306,
+        "name":  "반포1동 주민센터",
+        "address":  "서울특별시 서초구 반포동 20-48",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "반포1동 주민센터",
+        "region_3":  null,
+        "latitude":  37.50515412697181,
+        "longitude":  127.01345010773294,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBP2207003"
+                    ],
+        "display_devices":  [
+                                "SNBP2207003"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  310,
+        "name":  "KB국민카드",
+        "address":  "서울특별시 종로구 새문안로3길 30",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "KB국민카드",
+        "region_3":  null,
+        "latitude":  37.5726236704147,
+        "longitude":  126.973072139908,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBA2207001"
+                    ],
+        "display_devices":  [
+                                "SNBA2207001"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  545,
+        "name":  "행운동 행정복지센터",
+        "address":  "서울특별시 관악구 봉천동 1670-7",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "행운동 행정복지센터",
+        "region_3":  null,
+        "latitude":  37.48062394863239,
+        "longitude":  126.95712183919466,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2404020",
+                        "SNBI2210005"
+                    ],
+        "display_devices":  [
+                                "SNBI2404020",
+                                "SNBI2210005"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  547,
+        "name":  "삼성동 자치회관",
+        "address":  "서울특별시 관악구 호암로 520",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "삼성동 자치회관",
+        "region_3":  null,
+        "latitude":  37.46412356610055,
+        "longitude":  126.93181130100886,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2210010"
+                    ],
+        "display_devices":  [
+                                "SNBI2210010"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  548,
+        "name":  "미성 경로당",
+        "address":  "서울특별시 관악구 난곡로58길 11",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "미성 경로당",
+        "region_3":  null,
+        "latitude":  37.480056565652966,
+        "longitude":  126.91572823937652,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2210009"
+                    ],
+        "display_devices":  [
+                                "SNBI2210009"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  549,
+        "name":  "신사동 행정복지센터",
+        "address":  "서울특별시 관악구 조원로 142",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "신사동 행정복지센터",
+        "region_3":  null,
+        "latitude":  37.48540342305692,
+        "longitude":  126.91803729273954,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2210008"
+                    ],
+        "display_devices":  [
+                                "SNBI2210008"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  551,
+        "name":  "은천동 행정복지센터",
+        "address":  "서울특별시 관악구 봉천로33나길 30",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "은천동 행정복지센터",
+        "region_3":  null,
+        "latitude":  37.48533455456917,
+        "longitude":  126.94257583993222,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2210006"
+                    ],
+        "display_devices":  [
+                                "SNBI2210006"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  556,
+        "name":  "북한산국립공원 정릉사무소",
+        "address":  "서울특별시 성북구 정릉동 822-66",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "북한산국립공원 정릉사무소",
+        "region_3":  null,
+        "latitude":  37.618031743819685,
+        "longitude":  126.99805745119264,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBA2210002"
+                    ],
+        "display_devices":  [
+                                "SNBA2210002"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  633,
+        "name":  "샘터어린이공원",
+        "address":  "서울특별시 중랑구 면목동 656",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "샘터어린이공원",
+        "region_3":  null,
+        "latitude":  37.57309691972189,
+        "longitude":  127.08334919802384,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2212035"
+                    ],
+        "display_devices":  [
+                                "SNBI2212035"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  634,
+        "name":  "면목2동 주민센터",
+        "address":  "서울특별시 중랑구 면목동 180-8",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "면목2동 주민센터",
+        "region_3":  null,
+        "latitude":  37.58967587857626,
+        "longitude":  127.07908777233123,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2212034"
+                    ],
+        "display_devices":  [
+                                "SNBI2212034"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  635,
+        "name":  "신내1동 주민센터",
+        "address":  "서울특별시 중랑구 신내동 448-1",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "신내1동 주민센터",
+        "region_3":  null,
+        "latitude":  37.60601346407447,
+        "longitude":  127.09944757820324,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2212033"
+                    ],
+        "display_devices":  [
+                                "SNBI2212033"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  641,
+        "name":  "컵밥거리",
+        "address":  "서울특별시 동작구 노량진로 170",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "컵밥거리",
+        "region_3":  null,
+        "latitude":  37.51341837343041,
+        "longitude":  126.9462106057886,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAG2301001"
+                    ],
+        "display_devices":  [
+                                "NCAG2301001"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  642,
+        "name":  "흑석동주민센터",
+        "address":  "서울특별시 동작구 흑석동 335-2",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "흑석동주민센터",
+        "region_3":  null,
+        "latitude":  37.505870985188494,
+        "longitude":  126.9666359497881,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAG2301002"
+                    ],
+        "display_devices":  [
+                                "NCAG2301002"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  643,
+        "name":  "사당2동주민센터",
+        "address":  "서울특별시 동작구 사당동 91-126",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "사당2동주민센터",
+        "region_3":  null,
+        "latitude":  37.4887637747126,
+        "longitude":  126.97933031416004,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAG2301003"
+                    ],
+        "display_devices":  [
+                                "NCAG2301003"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  645,
+        "name":  "남성역 2번 출구",
+        "address":  "서울특별시 동작구 사당동 250-2",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "남성역 2번 출구",
+        "region_3":  null,
+        "latitude":  37.48448903159469,
+        "longitude":  126.97115962975155,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAG2311001",
+                        "NCAG2301005"
+                    ],
+        "display_devices":  [
+                                "NCAG2311001",
+                                "NCAG2301005"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  646,
+        "name":  "상도1동주민센터",
+        "address":  "서울특별시 동작구 상도동 437",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "상도1동주민센터",
+        "region_3":  null,
+        "latitude":  37.498041094311375,
+        "longitude":  126.95295594781427,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAG2301006"
+                    ],
+        "display_devices":  [
+                                "NCAG2301006"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  647,
+        "name":  "신대방2동주민센터",
+        "address":  "서울특별시 동작구 신대방동 723",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "신대방2동주민센터",
+        "region_3":  null,
+        "latitude":  37.49841164906995,
+        "longitude":  126.92470935775606,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAG2311006",
+                        "NCAG2301007"
+                    ],
+        "display_devices":  [
+                                "NCAG2311006",
+                                "NCAG2301007"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  648,
+        "name":  "동작청소년문화의집",
+        "address":  "서울특별시 동작구 상도로15바길 5",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "동작청소년문화의집",
+        "region_3":  null,
+        "latitude":  37.50411579064342,
+        "longitude":  126.93350813850262,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAG2301008"
+                    ],
+        "display_devices":  [
+                                "NCAG2301008"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  649,
+        "name":  "대방동주민센터",
+        "address":  "서울특별시 동작구 여의대방로44길 20",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "대방동주민센터",
+        "region_3":  null,
+        "latitude":  37.5081142475191,
+        "longitude":  126.92633110794682,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAG2301009"
+                    ],
+        "display_devices":  [
+                                "NCAG2301009"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  650,
+        "name":  "사당종합체육관",
+        "address":  "서울특별시 동작구 사당로27길 232",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "사당종합체육관",
+        "region_3":  null,
+        "latitude":  37.49244691560986,
+        "longitude":  126.9700823270174,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAG2301011"
+                    ],
+        "display_devices":  [
+                                "NCAG2301011"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  680,
+        "name":  "양평2동행정복지센터",
+        "address":  "서울특별시 영등포구 양평동4가 96",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "양평2동행정복지센터",
+        "region_3":  null,
+        "latitude":  37.53618095206761,
+        "longitude":  126.89432612740916,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2303009"
+                    ],
+        "display_devices":  [
+                                "SNBI2303009"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  681,
+        "name":  "시립문래청소년센터",
+        "address":  "서울특별시 영등포구 문래동3가 73",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "시립문래청소년센터",
+        "region_3":  null,
+        "latitude":  37.51868557686548,
+        "longitude":  126.89412739680448,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2303010"
+                    ],
+        "display_devices":  [
+                                "SNBI2303010"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  682,
+        "name":  "신길4동주민센터",
+        "address":  "서울특별시 영등포구 신길동 209-102",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "신길4동주민센터",
+        "region_3":  null,
+        "latitude":  37.5083675665045,
+        "longitude":  126.91144095255513,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2303011"
+                    ],
+        "display_devices":  [
+                                "SNBI2303011"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  685,
+        "name":  "필동주민센터",
+        "address":  "서울특별시 중구 퇴계로36길 42",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "필동주민센터",
+        "region_3":  null,
+        "latitude":  37.56017669413463,
+        "longitude":  126.99551805172806,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2303012"
+                    ],
+        "display_devices":  [
+                                "SNBI2303012"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  686,
+        "name":  "쓰레기연구소 새롬",
+        "address":  "서울특별시 중구 퇴계로52길 12",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "쓰레기연구소 새롬",
+        "region_3":  null,
+        "latitude":  37.56277834993636,
+        "longitude":  127.00367849454618,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2303013"
+                    ],
+        "display_devices":  [
+                                "SNBI2303013"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  689,
+        "name":  "신월청소년문화센터",
+        "address":  "서울특별시 양천구 신월동 150-3",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "신월청소년문화센터",
+        "region_3":  null,
+        "latitude":  37.53533605680068,
+        "longitude":  126.82573445451187,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBA2302001",
+                        "SNBA2302002"
+                    ],
+        "display_devices":  [
+                                "SNBA2302001",
+                                "SNBA2302002"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  691,
+        "name":  "양서중학교 담벼락",
+        "address":  "서울특별시 양천구 신월동 790",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "양서중학교 담벼락",
+        "region_3":  null,
+        "latitude":  37.533632086348256,
+        "longitude":  126.8296247870845,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBA2302005",
+                        "SNBA2302004",
+                        "SNBA2302003"
+                    ],
+        "display_devices":  [
+                                "SNBA2302005",
+                                "SNBA2302004",
+                                "SNBA2302003"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  711,
+        "name":  "사당역 7번출구 앞",
+        "address":  "서울특별시 동작구 사당동 1043-14",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "사당역 7번출구 앞",
+        "region_3":  null,
+        "latitude":  37.4768684276705,
+        "longitude":  126.98063372044562,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAG2305001"
+                    ],
+        "display_devices":  [
+                                "NCAG2305001"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  722,
+        "name":  "강북구청",
+        "address":  "서울특별시 강북구 도봉로89길 13",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "강북구청",
+        "region_3":  null,
+        "latitude":  37.63958731640999,
+        "longitude":  127.0256853068392,
+        "input_wastes":  [
+
+                         ],
+        "devices":  [
+
+                    ],
+        "display_devices":  [
+
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  723,
+        "name":  "강북문화예술회관",
+        "address":  "서울특별시 강북구 삼각산로 85",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "강북문화예술회관",
+        "region_3":  null,
+        "latitude":  37.64052190696967,
+        "longitude":  127.01307508407244,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2305016"
+                    ],
+        "display_devices":  [
+                                "SNBI2305016"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  724,
+        "name":  "삼각산동주민센터",
+        "address":  "서울특별시 강북구 삼양로19길 25",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "삼각산동주민센터",
+        "region_3":  null,
+        "latitude":  37.6151805250552,
+        "longitude":  127.020948144694,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2305017"
+                    ],
+        "display_devices":  [
+                                "SNBI2305017"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  726,
+        "name":  "미아동주민센터",
+        "address":  "서울특별시 강북구 미아동 197-1",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "미아동주민센터",
+        "region_3":  null,
+        "latitude":  37.626907913569376,
+        "longitude":  127.0269468651311,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2305018"
+                    ],
+        "display_devices":  [
+                                "SNBI2305018"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  727,
+        "name":  "번2동주민센터",
+        "address":  "서울특별시 강북구 한천로 897",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "번2동주민센터",
+        "region_3":  null,
+        "latitude":  37.63229474601691,
+        "longitude":  127.03884707049576,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2305019"
+                    ],
+        "display_devices":  [
+                                "SNBI2305019"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  767,
+        "name":  "영등포다목적배드민턴체육관",
+        "address":  "서울특별시 영등포구 도림동 254",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "영등포다목적배드민턴체육관",
+        "region_3":  null,
+        "latitude":  37.506257731519206,
+        "longitude":  126.89840312794556,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2306027"
+                    ],
+        "display_devices":  [
+                                "SNBI2306027"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  768,
+        "name":  "대림어린이공원",
+        "address":  "서울특별시 영등포구 대림동 870",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "대림어린이공원",
+        "region_3":  null,
+        "latitude":  37.49124633359681,
+        "longitude":  126.9030030569184,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2306028"
+                    ],
+        "display_devices":  [
+                                "SNBI2306028"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  769,
+        "name":  "중화2동 제2공영주차장",
+        "address":  "서울특별시 중랑구 중화동 73-3",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "중화2동 제2공영주차장",
+        "region_3":  null,
+        "latitude":  37.5972466531889,
+        "longitude":  127.07535048382104,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2306032",
+                        "SNBI2306033"
+                    ],
+        "display_devices":  [
+                                "SNBI2306032",
+                                "SNBI2306033"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  771,
+        "name":  "난곡재생활력소",
+        "address":  "서울특별시 관악구 신림동 646-131",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "난곡재생활력소",
+        "region_3":  null,
+        "latitude":  37.46952011229598,
+        "longitude":  126.9236135597889,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2306004"
+                    ],
+        "display_devices":  [
+                                "SNBI2306004"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  772,
+        "name":  "성현동자치회관",
+        "address":  "서울특별시 관악구 봉천동 1703-6",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "성현동자치회관",
+        "region_3":  null,
+        "latitude":  37.48722597080704,
+        "longitude":  126.95679864234084,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2306003"
+                    ],
+        "display_devices":  [
+                                "SNBI2306003"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  791,
+        "name":  "올림픽기념국민생활관",
+        "address":  "서울특별시 종로구 성균관로 91",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "올림픽기념국민생활관",
+        "region_3":  null,
+        "latitude":  37.590303782598426,
+        "longitude":  126.99901493277574,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2307012"
+                    ],
+        "display_devices":  [
+                                "SNBI2307012"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  794,
+        "name":  "광진구민체육센터",
+        "address":  "서울특별시 광진구 광장동 313-3",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "광진구민체육센터",
+        "region_3":  null,
+        "latitude":  37.546068778378384,
+        "longitude":  127.10638941530132,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBC2306003",
+                        "SNBI2306042"
+                    ],
+        "display_devices":  [
+                                "SNBC2306003",
+                                "SNBI2306042"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  795,
+        "name":  "중곡문화체육센터",
+        "address":  "서울특별시 광진구 중곡동 168-8",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "중곡문화체육센터",
+        "region_3":  null,
+        "latitude":  37.567919813318,
+        "longitude":  127.08459986235918,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2306043"
+                    ],
+        "display_devices":  [
+                                "SNBI2306043"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  796,
+        "name":  "오금동주민센터",
+        "address":  "서울특별시 송파구 중대로25길 5",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "오금동주민센터",
+        "region_3":  null,
+        "latitude":  37.503008500506354,
+        "longitude":  127.12820916536158,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNCP2307001"
+                    ],
+        "display_devices":  [
+                                "SNCP2307001"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  797,
+        "name":  "거여2동주민센터",
+        "address":  "서울특별시 송파구 거여동 697-9",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "거여2동주민센터",
+        "region_3":  null,
+        "latitude":  37.49344704831605,
+        "longitude":  127.1471336616652,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNCP2307002"
+                    ],
+        "display_devices":  [
+                                "SNCP2307002"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  798,
+        "name":  "위례동주민센터",
+        "address":  "서울특별시 송파구 장지동 882",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "위례동주민센터",
+        "region_3":  null,
+        "latitude":  37.48104401767678,
+        "longitude":  127.14401712129649,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNCP2307003"
+                    ],
+        "display_devices":  [
+                                "SNCP2307003"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  818,
+        "name":  "신길6동주민센터",
+        "address":  "서울특별시 영등포구 대방천로 167",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "신길6동주민센터",
+        "region_3":  null,
+        "latitude":  37.49933152538133,
+        "longitude":  126.90984011281049,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2309005"
+                    ],
+        "display_devices":  [
+                                "SNBI2309005"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  826,
+        "name":  "부암동주민센터",
+        "address":  "서울특별시 종로구 부암동 265-21",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "부암동주민센터",
+        "region_3":  null,
+        "latitude":  37.592456211284656,
+        "longitude":  126.9641261027153,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2310010"
+                    ],
+        "display_devices":  [
+                                "SNBI2310010"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  847,
+        "name":  "영등포제1스포츠센터",
+        "address":  "서울특별시 영등포구 신길동 426-3",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "영등포제1스포츠센터",
+        "region_3":  null,
+        "latitude":  37.5003692811673,
+        "longitude":  126.90610971768376,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2311001"
+                    ],
+        "display_devices":  [
+                                "SNBI2311001"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  855,
+        "name":  "중랑구 환경교육센터",
+        "address":  "서울특별시 중랑구 신내동 353-2",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "중랑구 환경교육센터",
+        "region_3":  null,
+        "latitude":  37.61355819622565,
+        "longitude":  127.1006865098768,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2311005"
+                    ],
+        "display_devices":  [
+                                "SNBI2311005"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  856,
+        "name":  "면목5동주민센터",
+        "address":  "서울특별시 중랑구 면목동 175-18",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "면목5동주민센터",
+        "region_3":  null,
+        "latitude":  37.58570894813155,
+        "longitude":  127.07955060411322,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2311004"
+                    ],
+        "display_devices":  [
+                                "SNBI2311004"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  857,
+        "name":  "대방청소년센터",
+        "address":  "서울특별시 동작구 대방동 520",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "대방청소년센터",
+        "region_3":  null,
+        "latitude":  37.5069655129549,
+        "longitude":  126.9264057518713,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAG2311004"
+                    ],
+        "display_devices":  [
+                                "NCAG2311004"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  858,
+        "name":  "도림천산책길 ",
+        "address":  "서울특별시 동작구 신대방동 702-2",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "도림천산책길 ",
+        "region_3":  null,
+        "latitude":  37.48531857313488,
+        "longitude":  126.90406790173904,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAG2311005"
+                    ],
+        "display_devices":  [
+                                "NCAG2311005"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  859,
+        "name":  "사당5동주민센터 ",
+        "address":  "서울특별시 동작구 사당동 산 32-56",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "사당5동주민센터 ",
+        "region_3":  null,
+        "latitude":  37.48558491391103,
+        "longitude":  126.9669756967508,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAG2311002"
+                    ],
+        "display_devices":  [
+                                "NCAG2311002"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  860,
+        "name":  "상도1동 주민센터 정문 옆",
+        "address":  "서울특별시 동작구 상도동 437",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "상도1동 주민센터 정문 옆",
+        "region_3":  null,
+        "latitude":  37.49819887031303,
+        "longitude":  126.95320746717874,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAG2311003"
+                    ],
+        "display_devices":  [
+                                "NCAG2311003"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  861,
+        "name":  "절고개공원",
+        "address":  "서울특별시 동작구 상도1동 508-2",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "절고개공원",
+        "region_3":  null,
+        "latitude":  37.50712729312206,
+        "longitude":  126.95185600051563,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAG2311007"
+                    ],
+        "display_devices":  [
+                                "NCAG2311007"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  862,
+        "name":  "목동보건지소",
+        "address":  "서울특별시 양천구 목동 717-43",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "목동보건지소",
+        "region_3":  null,
+        "latitude":  37.54015607738499,
+        "longitude":  126.86704283823484,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAG2311008"
+                    ],
+        "display_devices":  [
+                                "NCAG2311008"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  863,
+        "name":  "신월1동주민센터",
+        "address":  "서울특별시 양천구 신월동 135-18",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "신월1동주민센터",
+        "region_3":  null,
+        "latitude":  37.53277419951312,
+        "longitude":  126.83141433420565,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNCP2311006"
+                    ],
+        "display_devices":  [
+                                "SNCP2311006"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  865,
+        "name":  "신월문화체육센터",
+        "address":  "서울특별시 양천구 신월동 987",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "신월문화체육센터",
+        "region_3":  null,
+        "latitude":  37.519987336886565,
+        "longitude":  126.83502617218068,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNCP2311005"
+                    ],
+        "display_devices":  [
+                                "SNCP2311005"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  866,
+        "name":  "신정3동주민센터",
+        "address":  "서울특별시 양천구 신정동 1263",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "신정3동주민센터",
+        "region_3":  null,
+        "latitude":  37.51520658775184,
+        "longitude":  126.8549105549589,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNCP2311008"
+                    ],
+        "display_devices":  [
+                                "SNCP2311008"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  868,
+        "name":  "목동근린공원",
+        "address":  "서울특별시 양천구 목동 560",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "목동근린공원",
+        "region_3":  null,
+        "latitude":  37.54695017114461,
+        "longitude":  126.87799601857948,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNCP2311009"
+                    ],
+        "display_devices":  [
+                                "SNCP2311009"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  869,
+        "name":  "상도3동 빙수골공원",
+        "address":  "서울특별시 동작구 상도동 292-56",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "상도3동 빙수골공원",
+        "region_3":  null,
+        "latitude":  37.4967312063293,
+        "longitude":  126.93203045004968,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAG2311009"
+                    ],
+        "display_devices":  [
+                                "NCAG2311009"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  870,
+        "name":  "마곡레포츠센터",
+        "address":  "서울특별시 강서구 양천로 251",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "마곡레포츠센터",
+        "region_3":  null,
+        "latitude":  37.57302821474351,
+        "longitude":  126.83121892586334,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2312003",
+                        "SNBC2312001"
+                    ],
+        "display_devices":  [
+                                "SNBI2312003",
+                                "SNBC2312001"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  871,
+        "name":  "곰달래문화복지센터",
+        "address":  "서울특별시 강서구 강서로5길 50",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "곰달래문화복지센터",
+        "region_3":  null,
+        "latitude":  37.52906336214981,
+        "longitude":  126.84901209687676,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2312004"
+                    ],
+        "display_devices":  [
+                                "SNBI2312004"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  872,
+        "name":  "화곡4동주민센터",
+        "address":  "서울특별시 강서구 곰달래로57가길 26",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "화곡4동주민센터",
+        "region_3":  null,
+        "latitude":  37.53470669016544,
+        "longitude":  126.86066848011164,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2312005"
+                    ],
+        "display_devices":  [
+                                "SNBI2312005"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  876,
+        "name":  "길동제2자치회관",
+        "address":  "서울특별시 강동구 명일로 229-1",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "길동제2자치회관",
+        "region_3":  null,
+        "latitude":  37.539237071751685,
+        "longitude":  127.14628162593294,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2312007"
+                    ],
+        "display_devices":  [
+                                "SNBI2312007"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  877,
+        "name":  "상일1동주민센터",
+        "address":  "서울특별시 강동구 상일동 513-2",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "상일1동주민센터",
+        "region_3":  null,
+        "latitude":  37.550575923629175,
+        "longitude":  127.1684163966396,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2312008"
+                    ],
+        "display_devices":  [
+                                "SNBI2312008"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  878,
+        "name":  "천호청소년문화의집",
+        "address":  "서울특별시 강동구 천호동 308-9",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "천호청소년문화의집",
+        "region_3":  null,
+        "latitude":  37.54518162925066,
+        "longitude":  127.12868306536748,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2312009"
+                    ],
+        "display_devices":  [
+                                "SNBI2312009"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  879,
+        "name":  "성내1동주민센터",
+        "address":  "서울특별시 강동구 성내로 13",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "성내1동주민센터",
+        "region_3":  null,
+        "latitude":  37.530389409387645,
+        "longitude":  127.12237863258537,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2312010"
+                    ],
+        "display_devices":  [
+                                "SNBI2312010"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  896,
+        "name":  "연희동주민센터",
+        "address":  "서울특별시 서대문구 연희로 189",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "연희동주민센터",
+        "region_3":  null,
+        "latitude":  37.57381587421904,
+        "longitude":  126.93526309578203,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2312022"
+                    ],
+        "display_devices":  [
+                                "SNBI2312022"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  897,
+        "name":  "충현동주민센터",
+        "address":  "서울특별시 서대문구 북아현로22길 38",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "충현동주민센터",
+        "region_3":  null,
+        "latitude":  37.56482401410726,
+        "longitude":  126.95476742953716,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2312021"
+                    ],
+        "display_devices":  [
+                                "SNBI2312021"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  898,
+        "name":  "중앙소공원",
+        "address":  "서울특별시 서대문구 홍은동 9-685",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "중앙소공원",
+        "region_3":  null,
+        "latitude":  37.598797468804136,
+        "longitude":  126.94749391430844,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2312025"
+                    ],
+        "display_devices":  [
+                                "SNBI2312025"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  899,
+        "name":  "홍제3동주민센터",
+        "address":  "서울특별시 서대문구 세검정로4길 32",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "홍제3동주민센터",
+        "region_3":  null,
+        "latitude":  37.59376191825137,
+        "longitude":  126.94977057171717,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2312024"
+                    ],
+        "display_devices":  [
+                                "SNBI2312024"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  900,
+        "name":  "남가좌2동주민센터",
+        "address":  "서울특별시 서대문구 남가좌동 319-23",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "남가좌2동주민센터",
+        "region_3":  null,
+        "latitude":  37.5785144830211,
+        "longitude":  126.92381367487594,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2312023"
+                    ],
+        "display_devices":  [
+                                "SNBI2312023"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  901,
+        "name":  "남가좌1동주민센터",
+        "address":  "서울특별시 서대문구 남가좌동 385-2",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "남가좌1동주민센터",
+        "region_3":  null,
+        "latitude":  37.57342337281443,
+        "longitude":  126.91967289219792,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2312030"
+                    ],
+        "display_devices":  [
+                                "SNBI2312030"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  902,
+        "name":  "서대문구 리앤업사이클플라자",
+        "address":  "서울특별시 서대문구 모래내로 369",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "서대문구 리앤업사이클플라자",
+        "region_3":  null,
+        "latitude":  37.58262391945621,
+        "longitude":  126.9367923559844,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2312031",
+                        "SNBI2312032"
+                    ],
+        "display_devices":  [
+                                "SNBI2312031",
+                                "SNBI2312032"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  913,
+        "name":  "난곡동주민센터",
+        "address":  "서울특별시 관악구 난곡로30길 40",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "난곡동주민센터",
+        "region_3":  null,
+        "latitude":  37.47096497329959,
+        "longitude":  126.92168748414323,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2402002"
+                    ],
+        "display_devices":  [
+                                "SNBI2402002"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  919,
+        "name":  "여의동주민센터",
+        "address":  "서울특별시 영등포구 여의도동 5-8",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "여의동주민센터",
+        "region_3":  null,
+        "latitude":  37.51757519386816,
+        "longitude":  126.934675433513,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2312006"
+                    ],
+        "display_devices":  [
+                                "SNBI2312006"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  957,
+        "name":  "자양문화체육센터",
+        "address":  "서울특별시 광진구 뚝섬로52길 66",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "자양문화체육센터",
+        "region_3":  null,
+        "latitude":  37.52917699312867,
+        "longitude":  127.07788685942712,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2403029",
+                        "SNBC2403001"
+                    ],
+        "display_devices":  [
+                                "SNBI2403029",
+                                "SNBC2403001"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  958,
+        "name":  "구의1동주민센터",
+        "address":  "서울특별시 광진구 광나루로36길 56",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "구의1동주민센터",
+        "region_3":  null,
+        "latitude":  37.54232617979952,
+        "longitude":  127.08571095601036,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2403030"
+                    ],
+        "display_devices":  [
+                                "SNBI2403030"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  959,
+        "name":  "중곡역 소공원",
+        "address":  "서울특별시 광진구 중곡동 30-79",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "중곡역 소공원",
+        "region_3":  null,
+        "latitude":  37.5660252725091,
+        "longitude":  127.08487503360828,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2403032"
+                    ],
+        "display_devices":  [
+                                "SNBI2403032"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  960,
+        "name":  "아차산 숲속놀이터",
+        "address":  "서울특별시 광진구 구의동 3-20",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "아차산 숲속놀이터",
+        "region_3":  null,
+        "latitude":  37.55344496203339,
+        "longitude":  127.09948519565172,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2403033"
+                    ],
+        "display_devices":  [
+                                "SNBI2403033"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  975,
+        "name":  "건국대학교 상허기념도서관 옆",
+        "address":  "서울특별시 광진구 능동로 120",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "건국대학교 상허기념도서관 옆",
+        "region_3":  null,
+        "latitude":  37.54205664001063,
+        "longitude":  127.07463861797216,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBC2404003",
+                        "SNBI2404012"
+                    ],
+        "display_devices":  [
+                                "SNBC2404003",
+                                "SNBI2404012"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1028,
+        "name":  "곰달래마을마당",
+        "address":  "서울특별시 양천구 신월동 227-4",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "곰달래마을마당",
+        "region_3":  null,
+        "latitude":  37.52987868218983,
+        "longitude":  126.8370832376428,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNCP2311007"
+                    ],
+        "display_devices":  [
+                                "SNCP2311007"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1080,
+        "name":  "신림종합사회복지관",
+        "address":  "서울특별시 관악구 신림동 664",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "신림종합사회복지관",
+        "region_3":  null,
+        "latitude":  37.46495850515073,
+        "longitude":  126.91985124983684,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2406031"
+                    ],
+        "display_devices":  [
+                                "SNBI2406031"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1081,
+        "name":  "중앙동주민센터 새싹공원 앞",
+        "address":  "서울특별시 관악구 양녕로6다길 7",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "중앙동주민센터 새싹공원 앞",
+        "region_3":  null,
+        "latitude":  37.4842566235113,
+        "longitude":  126.94977330784953,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2406030"
+                    ],
+        "display_devices":  [
+                                "SNBI2406030"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1104,
+        "name":  "홍제견인차량보관소",
+        "address":  "서울특별시 서대문구 홍은동 217-27",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "홍제견인차량보관소",
+        "region_3":  null,
+        "latitude":  37.59065152177387,
+        "longitude":  126.94066357967274,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2407012"
+                    ],
+        "display_devices":  [
+                                "SNBI2407012"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1105,
+        "name":  "카페폭포",
+        "address":  "서울특별시 서대문구 홍은동 429",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "카페폭포",
+        "region_3":  null,
+        "latitude":  37.58142349745392,
+        "longitude":  126.93707640248012,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2407013"
+                    ],
+        "display_devices":  [
+                                "SNBI2407013"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1106,
+        "name":  "북아현문화체육센터",
+        "address":  "서울특별시 서대문구 북아현로 51",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "북아현문화체육센터",
+        "region_3":  null,
+        "latitude":  37.56197712235662,
+        "longitude":  126.95544259093498,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2407014"
+                    ],
+        "display_devices":  [
+                                "SNBI2407014"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1107,
+        "name":  "옥천골목관리소",
+        "address":  "서울특별시 서대문구 옥천동 45-6",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "옥천골목관리소",
+        "region_3":  null,
+        "latitude":  37.569693996030495,
+        "longitude":  126.96139204625332,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2407015"
+                    ],
+        "display_devices":  [
+                                "SNBI2407015"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1109,
+        "name":  "하나로마트 양재점",
+        "address":  "서울특별시 서초구 청계산로 10",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "하나로마트 양재점",
+        "region_3":  null,
+        "latitude":  37.46285547058488,
+        "longitude":  127.044377011287,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2407018"
+                    ],
+        "display_devices":  [
+                                "SNBI2407018"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1115,
+        "name":  "북가좌1동주민센터",
+        "address":  "서울특별시 서대문구 북가좌동 477",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "북가좌1동주민센터",
+        "region_3":  null,
+        "latitude":  37.574182469853646,
+        "longitude":  126.91030180838123,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2408005"
+                    ],
+        "display_devices":  [
+                                "SNBI2408005"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1154,
+        "name":  "서울도봉우체국",
+        "address":  "서울특별시 도봉구 쌍문동 380-28",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "서울도봉우체국",
+        "region_3":  null,
+        "latitude":  37.64773170373012,
+        "longitude":  127.02792604770907,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBP2408002"
+                    ],
+        "display_devices":  [
+                                "SNBP2408002"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1155,
+        "name":  "창골축구장",
+        "address":  "서울특별시 도봉구 창동 677",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "창골축구장",
+        "region_3":  null,
+        "latitude":  37.64773232344958,
+        "longitude":  127.04118936216442,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBP2408003"
+                    ],
+        "display_devices":  [
+                                "SNBP2408003"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1156,
+        "name":  "도봉구민회관",
+        "address":  "서울특별시 도봉구 도봉로 552",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "도봉구민회관",
+        "region_3":  null,
+        "latitude":  37.654296860685,
+        "longitude":  127.03859788648744,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBP2408004"
+                    ],
+        "display_devices":  [
+                                "SNBP2408004"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1157,
+        "name":  "창동문화체육센터",
+        "address":  "서울특별시 도봉구 노해로69길 132",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "창동문화체육센터",
+        "region_3":  null,
+        "latitude":  37.65815749690415,
+        "longitude":  127.0506920972596,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBP2408005"
+                    ],
+        "display_devices":  [
+                                "SNBP2408005"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1159,
+        "name":  "도봉동실내스포츠센터",
+        "address":  "서울특별시 도봉구 마들로 805",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "도봉동실내스포츠센터",
+        "region_3":  null,
+        "latitude":  37.6813015962941,
+        "longitude":  127.05028556016671,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBP2408007"
+                    ],
+        "display_devices":  [
+                                "SNBP2408007"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1160,
+        "name":  "다락원체육공원",
+        "address":  "서울특별시 도봉구 창포원로 45",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "다락원체육공원",
+        "region_3":  null,
+        "latitude":  37.69197066701278,
+        "longitude":  127.04664191136992,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBP2408008"
+                    ],
+        "display_devices":  [
+                                "SNBP2408008"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1210,
+        "name":  "면목본동주민센터",
+        "address":  "서울특별시 중랑구 면목로 397",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "면목본동주민센터",
+        "region_3":  null,
+        "latitude":  37.5873250338953,
+        "longitude":  127.08760237791364,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAG2410003"
+                    ],
+        "display_devices":  [
+                                "NCAG2410003"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1226,
+        "name":  "비안어린이공원",
+        "address":  "서울특별시 관악구 봉천동 1530-14",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "비안어린이공원",
+        "region_3":  null,
+        "latitude":  37.480765313558535,
+        "longitude":  126.94030116547864,
+        "input_wastes":  [
+
+                         ],
+        "devices":  [
+
+                    ],
+        "display_devices":  [
+
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1227,
+        "name":  "굴참마을주민쉼터",
+        "address":  "서울특별시 관악구 난곡로35길 49",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "굴참마을주민쉼터",
+        "region_3":  null,
+        "latitude":  37.47112226716409,
+        "longitude":  126.91780701363167,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2410006"
+                    ],
+        "display_devices":  [
+                                "SNBI2410006"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1235,
+        "name":  "강서구평생학습관",
+        "address":  "서울특별시 강서구 염창동 281-25",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "강서구평생학습관",
+        "region_3":  null,
+        "latitude":  37.547353223780576,
+        "longitude":  126.87357642261516,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBP2410003"
+                    ],
+        "display_devices":  [
+                                "SNBP2410003"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1250,
+        "name":  "나라키움저동빌딩",
+        "address":  "서울특별시 중구 삼일대로 340",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "나라키움저동빌딩",
+        "region_3":  null,
+        "latitude":  37.56487035242646,
+        "longitude":  126.98791156299396,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2411001"
+                    ],
+        "display_devices":  [
+                                "SNBI2411001"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1260,
+        "name":  "목4동주민센터 옆 소공원",
+        "address":  "서울특별시 양천구 목동 904-5",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "목4동주민센터 옆 소공원",
+        "region_3":  null,
+        "latitude":  37.53264358206993,
+        "longitude":  126.86869103138328,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNCP2311010"
+                    ],
+        "display_devices":  [
+                                "SNCP2311010"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1261,
+        "name":  "상도 어울마당",
+        "address":  "서울특별시 동작구 성대로 180",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "상도 어울마당",
+        "region_3":  null,
+        "latitude":  37.499215746331146,
+        "longitude":  126.94040239564036,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNCP2411001",
+                        "NCAG2301010"
+                    ],
+        "display_devices":  [
+                                "SNCP2411001",
+                                "NCAG2301010"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1264,
+        "name":  "일선어린이공원",
+        "address":  "서울특별시 관악구 봉천동 1587-7",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "일선어린이공원",
+        "region_3":  null,
+        "latitude":  37.47792022711265,
+        "longitude":  126.9496531870066,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2412002"
+                    ],
+        "display_devices":  [
+                                "SNBI2412002"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1271,
+        "name":  "도봉구청 남문",
+        "address":  "서울특별시 도봉구 방학동 720",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "도봉구청 남문",
+        "region_3":  null,
+        "latitude":  37.66826796959275,
+        "longitude":  127.0471597928567,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2412007"
+                    ],
+        "display_devices":  [
+                                "SNBI2412007"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1272,
+        "name":  "도봉문화정보도서관",
+        "address":  "서울특별시 도봉구 덕릉로 315",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "도봉문화정보도서관",
+        "region_3":  null,
+        "latitude":  37.6444021324551,
+        "longitude":  127.04411087413496,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2412006"
+                    ],
+        "display_devices":  [
+                                "SNBI2412006"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1276,
+        "name":  "대청공원",
+        "address":  "서울특별시 강남구 일원동 621",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "대청공원",
+        "region_3":  null,
+        "latitude":  37.49203001628252,
+        "longitude":  127.08241943110464,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBP2412003"
+                    ],
+        "display_devices":  [
+                                "SNBP2412003"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1277,
+        "name":  "논현2동주민센터",
+        "address":  "서울특별시 강남구 논현동 114-24",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "논현2동주민센터",
+        "region_3":  null,
+        "latitude":  37.51746349048114,
+        "longitude":  127.03726888360512,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBP2412004"
+                    ],
+        "display_devices":  [
+                                "SNBP2412004"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1279,
+        "name":  "공항동 마을관리사무소",
+        "address":  "서울특별시 강서구 송정로6길 13",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "공항동 마을관리사무소",
+        "region_3":  null,
+        "latitude":  37.56002303132024,
+        "longitude":  126.81086169452853,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2412010",
+                        "SNIC2412003"
+                    ],
+        "display_devices":  [
+                                "SNBI2412010",
+                                "SNIC2412003"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1280,
+        "name":  "서울난향초등학교",
+        "address":  "서울특별시 관악구 신림동 1735-5",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "서울난향초등학교",
+        "region_3":  null,
+        "latitude":  37.461705025675776,
+        "longitude":  126.91863962977756,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2501001"
+                    ],
+        "display_devices":  [
+                                "SNBI2501001"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1281,
+        "name":  "호박골어린이공원",
+        "address":  "서울특별시 관악구 신림동 1642-21",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "호박골어린이공원",
+        "region_3":  null,
+        "latitude":  37.48203764631346,
+        "longitude":  126.9240134967974,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2501002",
+                        "SNBI2511001"
+                    ],
+        "display_devices":  [
+                                "SNBI2501002",
+                                "SNBI2511001"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1308,
+        "name":  "서대문문화체육회관",
+        "address":  "서울특별시 서대문구 홍은동 산 26-157",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "서대문문화체육회관",
+        "region_3":  null,
+        "latitude":  37.579958394074936,
+        "longitude":  126.93126427990804,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2503009"
+                    ],
+        "display_devices":  [
+                                "SNBI2503009"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1325,
+        "name":  "중화제3공영주차장",
+        "address":  "서울특별시 중랑구 중화동 73-2",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "중화제3공영주차장",
+        "region_3":  null,
+        "latitude":  37.59615911652247,
+        "longitude":  127.0781830921216,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAG2504001"
+                    ],
+        "display_devices":  [
+                                "NCAG2504001"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1331,
+        "name":  "도림보도교",
+        "address":  "서울특별시 관악구 신림동 1472-2",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "도림보도교",
+        "region_3":  null,
+        "latitude":  37.48834357405415,
+        "longitude":  126.92227710798444,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2504007"
+                    ],
+        "display_devices":  [
+                                "SNBI2504007"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1345,
+        "name":  "캠코양재타워",
+        "address":  "서울특별시 강남구 강남대로 262",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "캠코양재타워",
+        "region_3":  null,
+        "latitude":  37.48684842640032,
+        "longitude":  127.0335619409294,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2504027"
+                    ],
+        "display_devices":  [
+                                "SNBI2504027"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1371,
+        "name":  "미도어린이공원",
+        "address":  "서울특별시 관악구 신림동 675-200",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "미도어린이공원",
+        "region_3":  null,
+        "latitude":  37.46290783969327,
+        "longitude":  126.91538013004444,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2506003"
+                    ],
+        "display_devices":  [
+                                "SNBI2506003"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1421,
+        "name":  "예촌어린이공원",
+        "address":  "서울특별시 관악구 남현동 1083-1",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "예촌어린이공원",
+        "region_3":  null,
+        "latitude":  37.4746152256956,
+        "longitude":  126.97686686529045,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2509015"
+                    ],
+        "display_devices":  [
+                                "SNBI2509015"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1422,
+        "name":  "관악산 으뜸공원",
+        "address":  "서울특별시 관악구 신림동 812-27",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "관악산 으뜸공원",
+        "region_3":  null,
+        "latitude":  37.46827269398649,
+        "longitude":  126.94468864475472,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2606006",
+                        "SNBI2509016"
+                    ],
+        "display_devices":  [
+                                "SNBI2606006",
+                                "SNBI2509016"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1423,
+        "name":  "충효어린이공원",
+        "address":  "서울특별시 관악구 봉천동 1526-1",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "충효어린이공원",
+        "region_3":  null,
+        "latitude":  37.48090751517028,
+        "longitude":  126.94088331559408,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBP2509001"
+                    ],
+        "display_devices":  [
+                                "SNBP2509001"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1438,
+        "name":  "교남동 주민센터",
+        "address":  "서울특별시 종로구 송월길 154",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "교남동 주민센터",
+        "region_3":  null,
+        "latitude":  37.571861066595126,
+        "longitude":  126.96193710885711,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBA2510005"
+                    ],
+        "display_devices":  [
+                                "SNBA2510005"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1440,
+        "name":  "서리풀문화광장",
+        "address":  "서울특별시 서초구 서초동 1498-7",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "서리풀문화광장",
+        "region_3":  null,
+        "latitude":  37.49052244164925,
+        "longitude":  127.00500923717271,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2510010"
+                    ],
+        "display_devices":  [
+                                "SNBI2510010"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1441,
+        "name":  "양재공영주차장",
+        "address":  "서울특별시 서초구 양재천로 125-10",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "양재공영주차장",
+        "region_3":  null,
+        "latitude":  37.47865128889025,
+        "longitude":  127.04133379968788,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2510011"
+                    ],
+        "display_devices":  [
+                                "SNBI2510011"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1442,
+        "name":  "서림동주민센터",
+        "address":  "서울특별시 관악구 신림동 1694-7",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "서림동주민센터",
+        "region_3":  null,
+        "latitude":  37.47516945122178,
+        "longitude":  126.93491020156932,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAG2511001"
+                    ],
+        "display_devices":  [
+                                "NCAG2511001"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1523,
+        "name":  "북아현동주민센터",
+        "address":  "서울특별시 서대문구 북아현로 24",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "북아현동주민센터",
+        "region_3":  null,
+        "latitude":  37.55954043449033,
+        "longitude":  126.95681068496248,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2511010"
+                    ],
+        "display_devices":  [
+                                "SNBI2511010"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1530,
+        "name":  "상봉2동주민센터",
+        "address":  "서울특별시 중랑구 상봉동 126",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "상봉2동주민센터",
+        "region_3":  null,
+        "latitude":  37.59291142506417,
+        "longitude":  127.0809566611511,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2511013"
+                    ],
+        "display_devices":  [
+                                "SNBI2511013"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1542,
+        "name":  "방화2동주민센터",
+        "address":  "서울특별시 강서구 개화동로21길 52",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "방화2동주민센터",
+        "region_3":  null,
+        "latitude":  37.57173913421454,
+        "longitude":  126.80587683421044,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBP2512001"
+                    ],
+        "display_devices":  [
+                                "SNBP2512001"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1545,
+        "name":  "수유1동주민센터",
+        "address":  "서울특별시 강북구 수유동 605-411",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "수유1동주민센터",
+        "region_3":  null,
+        "latitude":  37.630187025126034,
+        "longitude":  127.01753959732842,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2512009"
+                    ],
+        "display_devices":  [
+                                "SNBI2512009"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1561,
+        "name":  "홍제커뮤니티센터 앞 공원",
+        "address":  "서울특별시 서대문구 홍제동 194-1",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "홍제커뮤니티센터 앞 공원",
+        "region_3":  null,
+        "latitude":  37.58782327529581,
+        "longitude":  126.94723838206616,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2601008"
+                    ],
+        "display_devices":  [
+                                "SNBI2601008"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1562,
+        "name":  "북가좌2동주민센터",
+        "address":  "서울특별시 서대문구 북가좌동 334-5",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "북가좌2동주민센터",
+        "region_3":  null,
+        "latitude":  37.584139082611465,
+        "longitude":  126.91418168891605,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2601009"
+                    ],
+        "display_devices":  [
+                                "SNBI2601009"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1563,
+        "name":  "연희동자치회관",
+        "address":  "서울특별시 서대문구 증가로 13-10",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "연희동자치회관",
+        "region_3":  null,
+        "latitude":  37.569267932787525,
+        "longitude":  126.93098828964854,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2601010"
+                    ],
+        "display_devices":  [
+                                "SNBI2601010"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1565,
+        "name":  "숭인2동주민센터 주차장",
+        "address":  "서울특별시 종로구 종로65길 10",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "숭인2동주민센터 주차장",
+        "region_3":  null,
+        "latitude":  37.5748775396985,
+        "longitude":  127.01996896628,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2602003"
+                    ],
+        "display_devices":  [
+                                "SNBI2602003"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1598,
+        "name":  "신촌 청년푸드스토어",
+        "address":  "서울특별시 서대문구 대현동 60-11",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "신촌 청년푸드스토어",
+        "region_3":  null,
+        "latitude":  37.55906392400103,
+        "longitude":  126.94324930819536,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2603012"
+                    ],
+        "display_devices":  [
+                                "SNBI2603012"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1599,
+        "name":  "서대문관광안내소",
+        "address":  "서울특별시 서대문구 통일로 251",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "서대문관광안내소",
+        "region_3":  null,
+        "latitude":  37.57200872645333,
+        "longitude":  126.95894010585953,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2603013"
+                    ],
+        "display_devices":  [
+                                "SNBI2603013"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1628,
+        "name":  "목3동행정복지센터 정문 옆",
+        "address":  "서울특별시 양천구 목동 642-1",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "목3동행정복지센터 정문 옆",
+        "region_3":  null,
+        "latitude":  37.54477314678698,
+        "longitude":  126.86457630000332,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAG2012008"
+                    ],
+        "display_devices":  [
+                                "NCAG2012008"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1661,
+        "name":  "청운효자동주민센터",
+        "address":  "서울특별시 종로구 궁정동 12-1",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "청운효자동주민센터",
+        "region_3":  null,
+        "latitude":  37.58403370942485,
+        "longitude":  126.97055518773084,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2604020"
+                    ],
+        "display_devices":  [
+                                "SNBI2604020"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1662,
+        "name":  "가회동주민센터",
+        "address":  "서울특별시 종로구 북촌로 35",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "가회동주민센터",
+        "region_3":  null,
+        "latitude":  37.58003599813674,
+        "longitude":  126.9848495959287,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2604019"
+                    ],
+        "display_devices":  [
+                                "SNBI2604019"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1664,
+        "name":  "방화역 1번 출구",
+        "address":  "서울특별시 강서구 방화동 830-10",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "방화역 1번 출구",
+        "region_3":  null,
+        "latitude":  37.57680550822989,
+        "longitude":  126.81319090947429,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2604022"
+                    ],
+        "display_devices":  [
+                                "SNBI2604022"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1665,
+        "name":  "화곡2동주민센터",
+        "address":  "서울특별시 강서구 화곡동 860-4",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "화곡2동주민센터",
+        "region_3":  null,
+        "latitude":  37.53191740498796,
+        "longitude":  126.85449352194888,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBP2604002"
+                    ],
+        "display_devices":  [
+                                "SNBP2604002"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1666,
+        "name":  "강서구민올림픽체육센터",
+        "address":  "서울특별시 강서구 등촌동 707-3",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "강서구민올림픽체육센터",
+        "region_3":  null,
+        "latitude":  37.55991091496559,
+        "longitude":  126.85048063031944,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2604023"
+                    ],
+        "display_devices":  [
+                                "SNBI2604023"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1667,
+        "name":  "종로노인종합복지관",
+        "address":  "서울특별시 종로구 율곡로19길 17-8",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "종로노인종합복지관",
+        "region_3":  null,
+        "latitude":  37.57660403561248,
+        "longitude":  127.00589233955176,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2604021"
+                    ],
+        "display_devices":  [
+                                "SNBI2604021"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1722,
+        "name":  "대림2동주민센터",
+        "address":  "서울특별시 영등포구 대림동 705-10",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "대림2동주민센터",
+        "region_3":  null,
+        "latitude":  37.49272463723848,
+        "longitude":  126.8984186346842,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2606016"
+                    ],
+        "display_devices":  [
+                                "SNBI2606016"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1723,
+        "name":  "영등포본동주민센터",
+        "address":  "서울특별시 영등포구 영등포동 582-3",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "영등포본동주민센터",
+        "region_3":  null,
+        "latitude":  37.51461694487886,
+        "longitude":  126.90967468263864,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2606015"
+                    ],
+        "display_devices":  [
+                                "SNBI2606015"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1745,
+        "name":  "한국중소벤처기업유통원",
+        "address":  "서울특별시 양천구 목동 917-6",
+        "address_detail":  null,
+        "region_1":  "서울특별시",
+        "region_2":  "한국중소벤처기업유통원",
+        "region_3":  null,
+        "latitude":  37.528725264906775,
+        "longitude":  126.87589880940013,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2607013"
+                    ],
+        "display_devices":  [
+                                "SNBI2607013"
+                            ],
+        "image_url":  null
+    }
+]

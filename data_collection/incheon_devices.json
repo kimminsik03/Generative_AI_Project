@@ -1,0 +1,1193 @@
+[
+  {
+    "idx": 5,
+    "id": "NCAB1711007",
+    "name": "업사이클에코센터",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 307,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 3,
+    "address": "인천광역시 미추홀구 매소홀로290번길 7",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 594,
+    "id": "NCAG2205002",
+    "name": "용현5동 행정복지센터 2",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 307,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 283,
+    "address": "인천광역시 미추홀구 토금북로 60",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 595,
+    "id": "NCAG2205003",
+    "name": "시민협력플랫폼",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 307,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 284,
+    "address": "인천광역시 미추홀구 주안동 1556-14",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 2661,
+    "id": "SNBF2609001",
+    "name": "용현5동 행정복지센터 1",
+    "device_type_code": "NEP0007",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Barrier Free",
+    "output_destination_type": "SP0",
+    "client_idx": 307,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 283,
+    "address": "인천광역시 미추홀구 토금북로 60",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1105,
+    "id": "SNBI2211015",
+    "name": "인천서해구국민체육센터 1",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 125,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 577,
+    "address": "인천광역시 서해구 검암동 496",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1106,
+    "id": "SNBI2211016",
+    "name": "인천서해구국민체육센터 2",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 125,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 577,
+    "address": "인천광역시 서해구 검암동 496",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1107,
+    "id": "SNBI2211017",
+    "name": "검암경서동행정복지센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 125,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 578,
+    "address": "인천광역시 서해구 승학로 480",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1108,
+    "id": "SNBI2211018",
+    "name": "인천서해구청 1",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 125,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 579,
+    "address": "인천광역시 서해구 서곶로 307",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1109,
+    "id": "SNBI2211019",
+    "name": "인천서해구청 2",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 125,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 579,
+    "address": "인천광역시 서해구 서곶로 307",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1110,
+    "id": "SNBI2211020",
+    "name": "연희동행정복지센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 125,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 580,
+    "address": "인천광역시 서해구 연희동 723",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1111,
+    "id": "SNBI2211021",
+    "name": "석남2동행정복지센터 2",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 125,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 581,
+    "address": "인천광역시 서해구 거북로 116",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1112,
+    "id": "SNBI2211022",
+    "name": "석남2동행정복지센터 1",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 125,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 581,
+    "address": "인천광역시 서해구 거북로 116",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1113,
+    "id": "SNBI2211023",
+    "name": "신현원창동행정복지센터 제2청사 (일요일 이용 불가)",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 125,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 583,
+    "address": "인천광역시 서해구 신현동 294",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1116,
+    "id": "SNBI2211026",
+    "name": "청라문화센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 125,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 585,
+    "address": "인천광역시 서해구 청라동 106-2",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1117,
+    "id": "SNBI2211027",
+    "name": "청라3동행정복지센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 125,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 586,
+    "address": "인천광역시 서해구 청라한내로 89",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1118,
+    "id": "SNBI2211028",
+    "name": "청라1동행정복지센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 125,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 587,
+    "address": "인천광역시 서해구 청라동 165-5",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1212,
+    "id": "SNBI2302015",
+    "name": "이마트 계양점 1",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 139,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 671,
+    "address": "인천광역시 계양구 작전동 941",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1213,
+    "id": "SNBI2302016",
+    "name": "이마트 계양점 2",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 139,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 671,
+    "address": "인천광역시 계양구 작전동 941",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1471,
+    "id": "SNBI2310007",
+    "name": "방축공영주차장",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 139,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 830,
+    "address": "인천광역시 계양구 방축동 113",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1472,
+    "id": "SNBI2310008",
+    "name": "계산3동행정복지센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 139,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 831,
+    "address": "인천광역시 계양구 계산동 480-7",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1473,
+    "id": "SNBI2310009",
+    "name": "거여목체육공원",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 139,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 832,
+    "address": "인천광역시 계양구 서운동 215",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1484,
+    "id": "SNBI2310018",
+    "name": "녹청자박물관 앞",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 125,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 845,
+    "address": "인천광역시 서해구 경서동 737-9",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1485,
+    "id": "SNBI2310019",
+    "name": "가정1동행정복지센터 2",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 125,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 844,
+    "address": "인천광역시 서해구 가정로406번길 25",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1621,
+    "id": "SNBI2403022",
+    "name": "구월3동행정복지센터 1",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 191,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 935,
+    "address": "인천광역시 남동구 문화서로 84",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1622,
+    "id": "SNBI2403023",
+    "name": "구월2동행정복지센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 191,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 934,
+    "address": "인천광역시 남동구 구월동 23-1",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1623,
+    "id": "SNBI2403024",
+    "name": "간석4동행정복지센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 191,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 933,
+    "address": "인천광역시 남동구 벽돌말로19번길 7",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1624,
+    "id": "SNBI2403025",
+    "name": "만수2동행정복지센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 191,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 938,
+    "address": "인천광역시 남동구 만수서로 46",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1625,
+    "id": "SNBI2403026",
+    "name": "만수6동행정복지센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 191,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1373,
+    "address": "인천광역시 남동구 만수동 1020",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1626,
+    "id": "SNBI2403027",
+    "name": "남동구 논현2동행정복지센터 1",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 191,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1516,
+    "address": "인천광역시 남동구 논현고잔로 248",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1627,
+    "id": "SNBI2403028",
+    "name": "남촌도림동행정복지센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 191,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 937,
+    "address": "인천광역시 남동구 남촌동로 32",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1676,
+    "id": "SNBI2404017",
+    "name": "청라2동행정복지센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 125,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 990,
+    "address": "인천광역시 서해구 청라동 155-14",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1677,
+    "id": "SNBI2404018",
+    "name": "가좌4동행정복지센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 125,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 991,
+    "address": "인천광역시 서해구 가좌동 339",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1678,
+    "id": "SNBI2404019",
+    "name": "가좌청소년센터 (일요일 이용 불가)",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 125,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1255,
+    "address": "인천광역시 서해구 원적로7번길 12",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1731,
+    "id": "SNBI2405033",
+    "name": "부평구청소년수련관",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 206,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1019,
+    "address": "인천광역시 부평구 삼산동 458-2",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1733,
+    "id": "SNBI2405034",
+    "name": "중부동경로당",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 206,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1020,
+    "address": "인천광역시 부평구 부평동 104-10",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1734,
+    "id": "SNBI2405035",
+    "name": "부평구청",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 206,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1021,
+    "address": "인천광역시 부평구 부평대로 168",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1735,
+    "id": "SNBI2405036",
+    "name": "청천2동행정복지센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 206,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1023,
+    "address": "인천광역시 부평구 마장로410번길 5",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1736,
+    "id": "SNBI2405037",
+    "name": "산곡4동행정복지센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 206,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1022,
+    "address": "인천광역시 부평구 부흥로173번길 68",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1737,
+    "id": "SNBI2405038",
+    "name": "일신동행정복지센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 206,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1024,
+    "address": "인천광역시 부평구 일신동 103",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1738,
+    "id": "SNBI2405039",
+    "name": "부평6동행정복지센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 206,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1025,
+    "address": "인천광역시 부평구 부평동 663-23",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1739,
+    "id": "SNBI2405040",
+    "name": "백운역북광장",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 206,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1026,
+    "address": "인천광역시 부평구 십정동 539",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1740,
+    "id": "SNBI2405041",
+    "name": "십정2동행정복지센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 206,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1027,
+    "address": "인천광역시 부평구 동암산로33번길 6-7",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1746,
+    "id": "SNBI2405046",
+    "name": "롯데마트 영종도점 5층",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 208,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1033,
+    "address": "인천광역시 영종구 흰바위로 51",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1747,
+    "id": "SNBI2405047",
+    "name": "영종동행정복지센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 208,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1034,
+    "address": "인천광역시 영종구 운남서로 100",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1748,
+    "id": "SNBI2405048",
+    "name": "영종도하늘체육공원 2주차장",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 208,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1035,
+    "address": "인천광역시 영종구 중산동 1878-3",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1749,
+    "id": "SNBI2405049",
+    "name": "영종2동행정복지센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 208,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1036,
+    "address": "인천광역시 영종구 중산동 1912-4",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1753,
+    "id": "SNBI2405053",
+    "name": "부평구노인복지관",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 206,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1050,
+    "address": "인천광역시 부평구 삼산동 441-2",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1791,
+    "id": "SNBI2406016",
+    "name": "개항동행정복지센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 209,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1071,
+    "address": "인천광역시 제물포구 차이나타운로44번길 13-2",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1789,
+    "id": "SNBI2406017",
+    "name": "동인천동행정복지센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 209,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1072,
+    "address": "인천광역시 제물포구 전동 2-1",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1790,
+    "id": "SNBI2406018",
+    "name": "이마트 동인천점 4층",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 209,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1073,
+    "address": "인천광역시 제물포구 신생동 38",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1908,
+    "id": "SNBI2408029",
+    "name": "효성동재활용동네마당",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 139,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1140,
+    "address": "인천광역시 계양구 효성동 153-12",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1909,
+    "id": "SNBI2408030",
+    "name": "작전동재활용동네마당",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 139,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1141,
+    "address": "인천광역시 계양구 작전동 71-5",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1910,
+    "id": "SNBI2408031",
+    "name": "동양동재활용동네마당",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 139,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1142,
+    "address": "인천광역시 계양구 동양동 643",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1911,
+    "id": "SNBI2408032",
+    "name": "귤현동재활용동네마당",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 139,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1143,
+    "address": "인천광역시 계양구 귤현동 512",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 1912,
+    "id": "SNBI2408033",
+    "name": "장기동재활용동네마당",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 139,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1144,
+    "address": "인천광역시 계양구 장기동 176",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 2135,
+    "id": "SNBI2503013",
+    "name": "산곡3동행정복지센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 206,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1310,
+    "address": "인천광역시 부평구 경원대로 1269-2",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 2136,
+    "id": "SNBI2503014",
+    "name": "갈산2동행정복지센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 206,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1311,
+    "address": "인천광역시 부평구 주부토로 173",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 2233,
+    "id": "SNBI2507011",
+    "name": "가정1동행정복지센터 1",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 125,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 844,
+    "address": "인천광역시 서해구 가정로406번길 25",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 2234,
+    "id": "SNBI2507012",
+    "name": "월남촌 사랑마을",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 209,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1394,
+    "address": "인천광역시 제물포구 도원서길 94",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 2235,
+    "id": "SNBI2507013",
+    "name": "연안동행정복지센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 209,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1393,
+    "address": "인천광역시 제물포구 항동7가 58-84",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 2260,
+    "id": "SNBI2508012",
+    "name": "눈돌공원",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 208,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1408,
+    "address": "인천광역시 영종구 운서동 2905",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 2261,
+    "id": "SNBI2508013",
+    "name": "영종복합문화센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 208,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1409,
+    "address": "인천광역시 영종구 찬들로 151",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 2603,
+    "id": "SNBI2607001",
+    "name": "K-water 아라뱃길지사",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 72,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1731,
+    "address": "인천광역시 서해구 정서진1로 41",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 2700,
+    "id": "SNBI2611003",
+    "name": "구월3동행정복지센터 2",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 191,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 935,
+    "address": "인천광역시 남동구 문화서로 84",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 2039,
+    "id": "SNBL2412001",
+    "name": "롯데마트 연수점 1층",
+    "device_type_code": "NEP0002",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Basic",
+    "output_destination_type": "SP0",
+    "client_idx": 84,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 217,
+    "address": "인천광역시 연수구 청능대로 87",
+    "region_1": "인천광역시"
+  },
+  {
+    "idx": 2137,
+    "id": "SNIC2503001",
+    "name": "남동구 논현2동행정복지센터 2",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "C",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 191,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔"
+    ],
+    "location_idx": 1516,
+    "address": "인천광역시 남동구 논현고잔로 248",
+    "region_1": "인천광역시"
+  }
+]

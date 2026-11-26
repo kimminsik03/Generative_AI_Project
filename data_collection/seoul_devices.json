@@ -1,0 +1,3436 @@
+[
+  {
+    "idx": 30,
+    "id": "NCAE1807001",
+    "name": "광진광장 2",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 20,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 18,
+    "address": "서울특별시 광진구 군자동 346-42",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 33,
+    "id": "NCAE1807004",
+    "name": "구의3동주민센터",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 20,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 19,
+    "address": "서울특별시 광진구 구의동 587-29",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 43,
+    "id": "NCAE1810007",
+    "name": "강동구청 성안별관",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 31,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 24,
+    "address": "서울특별시 강동구 성내로3가길 19",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 44,
+    "id": "NCAE1810008",
+    "name": "성일초등학교",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 31,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 25,
+    "address": "서울특별시 강동구 성내로15길 33",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 83,
+    "id": "NCAE1906019",
+    "name": "낙성대동주민센터 1",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 33,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 47,
+    "address": "서울특별시 관악구 낙성대로4가길 5",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 103,
+    "id": "NCAG1909002",
+    "name": "강서구민회관",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 37,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 56,
+    "address": "서울특별시 강서구 내발산동 산 4-5",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 104,
+    "id": "NCAG1909003",
+    "name": "가양레포츠센터 1",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 37,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 57,
+    "address": "서울특별시 강서구 가양동 1493",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 105,
+    "id": "NCAG1909004",
+    "name": "가양레포츠센터 2",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 37,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 57,
+    "address": "서울특별시 강서구 가양동 1493",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 126,
+    "id": "NCAG2001005",
+    "name": "대학동주민센터",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 33,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 71,
+    "address": "서울특별시 관악구 신림로 111",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 161,
+    "id": "NCAG2006009",
+    "name": "암사유적지",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 31,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 96,
+    "address": "서울특별시 강동구 올림픽로 875",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 164,
+    "id": "NCAG2006012",
+    "name": "다산동주민센터 2",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 142,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 97,
+    "address": "서울특별시 중구 동호로15길 50",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 172,
+    "id": "NCAG2006020",
+    "name": "소리공원",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 55,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 103,
+    "address": "서울특별시 송파구 법원로5길 3",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 176,
+    "id": "NCAG2012001",
+    "name": "석촌호수수변무대",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 55,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 104,
+    "address": "서울특별시 송파구 잠실동 47",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 182,
+    "id": "NCAG2012007",
+    "name": "목3동행정복지센터 관리실 옆",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 57,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 108,
+    "address": "서울특별시 양천구 목동 642-1",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 183,
+    "id": "NCAG2012008",
+    "name": "목3동행정복지센터 정문 옆",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 57,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 1628,
+    "address": "서울특별시 양천구 목동 642-1",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 198,
+    "id": "NCAG2102002",
+    "name": "강동구민회관",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 31,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 110,
+    "address": "서울특별시 강동구 상암로 168",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 203,
+    "id": "NCAG2103005",
+    "name": "노량진2동주민센터",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 63,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 114,
+    "address": "서울특별시 동작구 장승배기로19길 48",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 204,
+    "id": "NCAG2103006",
+    "name": "상도4동주민센터",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 63,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 115,
+    "address": "서울특별시 동작구 양녕로27길 44",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 205,
+    "id": "NCAG2103007",
+    "name": "상도3동주민센터",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 63,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 116,
+    "address": "서울특별시 동작구 성대로2길 11",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 249,
+    "id": "NCAG2106007",
+    "name": "창5동주민센터",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 69,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 140,
+    "address": "서울특별시 도봉구 도봉로136나길 20",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 271,
+    "id": "NCAG2106028",
+    "name": "중앙동주민센터 새싹문고 앞",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 33,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 151,
+    "address": "서울특별시 관악구 양녕로6다길 7",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 382,
+    "id": "NCAG2110003",
+    "name": "이마트 명일점 1",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 31,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 186,
+    "address": "서울특별시 강동구 고덕로 276",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 383,
+    "id": "NCAG2110004",
+    "name": "이마트 명일점 2",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 31,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 186,
+    "address": "서울특별시 강동구 고덕로 276",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 491,
+    "id": "NCAG2202001",
+    "name": "자양종합사회복지관",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 20,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 249,
+    "address": "서울특별시 광진구 자양번영로 35",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 603,
+    "id": "NCAG2205006",
+    "name": "유락종합사회복지관",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 142,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 289,
+    "address": "서울특별시 중구 신당동 160-2",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1178,
+    "id": "NCAG2301001",
+    "name": "컵밥거리",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 63,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 641,
+    "address": "서울특별시 동작구 노량진로 170",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1179,
+    "id": "NCAG2301002",
+    "name": "흑석동주민센터",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 63,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 642,
+    "address": "서울특별시 동작구 흑석동 335-2",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1180,
+    "id": "NCAG2301003",
+    "name": "사당2동주민센터",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 63,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 643,
+    "address": "서울특별시 동작구 사당동 91-126",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1182,
+    "id": "NCAG2301005",
+    "name": "남성역 2번 출구 2",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 63,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 645,
+    "address": "서울특별시 동작구 사당동 250-2",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1183,
+    "id": "NCAG2301006",
+    "name": "상도1동주민센터 주차장 옆",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 63,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 646,
+    "address": "서울특별시 동작구 상도동 437",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1184,
+    "id": "NCAG2301007",
+    "name": "신대방2동주민센터 2",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 63,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 647,
+    "address": "서울특별시 동작구 신대방동 723",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1185,
+    "id": "NCAG2301008",
+    "name": "동작청소년문화의집",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 63,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 648,
+    "address": "서울특별시 동작구 상도로15바길 5",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1186,
+    "id": "NCAG2301009",
+    "name": "대방동주민센터",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 63,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 649,
+    "address": "서울특별시 동작구 여의대방로44길 20",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1188,
+    "id": "NCAG2301010",
+    "name": "상도 어울마당 1",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 63,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 1261,
+    "address": "서울특별시 동작구 성대로 180",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1187,
+    "id": "NCAG2301011",
+    "name": "사당종합체육관",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 63,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 650,
+    "address": "서울특별시 동작구 사당로27길 232",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1297,
+    "id": "NCAG2305001",
+    "name": "사당역7번출구 앞",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 63,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 711,
+    "address": "서울특별시 동작구 사당동 1043-14",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1520,
+    "id": "NCAG2311001",
+    "name": "남성역 2번 출구 1",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 63,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 645,
+    "address": "서울특별시 동작구 사당동 250-2",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1521,
+    "id": "NCAG2311002",
+    "name": "사당5동주민센터",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 63,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 859,
+    "address": "서울특별시 동작구 사당동 산 32-56",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1522,
+    "id": "NCAG2311003",
+    "name": "상도1동주민센터 정문 옆",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 63,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 860,
+    "address": "서울특별시 동작구 상도동 437",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1523,
+    "id": "NCAG2311004",
+    "name": "대방청소년센터",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 63,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 857,
+    "address": "서울특별시 동작구 대방동 520",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1524,
+    "id": "NCAG2311005",
+    "name": "도림천산책길",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 63,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 858,
+    "address": "서울특별시 동작구 신대방동 702-2",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1525,
+    "id": "NCAG2311006",
+    "name": "신대방2동주민센터 1",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 63,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 647,
+    "address": "서울특별시 동작구 신대방동 723",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1526,
+    "id": "NCAG2311007",
+    "name": "절고개공원",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 63,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 861,
+    "address": "서울특별시 동작구 상도1동 508-2",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1527,
+    "id": "NCAG2311008",
+    "name": "목동보건지소",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 57,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 862,
+    "address": "서울특별시 양천구 목동 717-43",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1528,
+    "id": "NCAG2311009",
+    "name": "상도3동 빙수골공원",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 63,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 869,
+    "address": "서울특별시 동작구 상도동 292-56",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1983,
+    "id": "NCAG2410003",
+    "name": "면목본동주민센터",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 89,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 1210,
+    "address": "서울특별시 중랑구 면목로 397",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2148,
+    "id": "NCAG2504001",
+    "name": "중화제3공영주차장",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 89,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 1325,
+    "address": "서울특별시 중랑구 중화동 73-2",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2315,
+    "id": "NCAG2511001",
+    "name": "서림동주민센터",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 33,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 1442,
+    "address": "서울특별시 관악구 신림동 1694-7",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2576,
+    "id": "NCAG2606001",
+    "name": "화곡6동주민센터",
+    "device_type_code": "NEP0001",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Original",
+    "output_destination_type": "SP0",
+    "client_idx": 37,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 55,
+    "address": "서울특별시 강서구 화곡동 1176-1",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 600,
+    "id": "SNBA2205007",
+    "name": "종로타워 1층",
+    "device_type_code": "NEP0002",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Basic",
+    "output_destination_type": "SP0",
+    "client_idx": 96,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 286,
+    "address": "서울특별시 종로구 종로 51",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 659,
+    "id": "SNBA2207001",
+    "name": "KB국민카드",
+    "device_type_code": "NEP0002",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Basic",
+    "output_destination_type": "SP0",
+    "client_idx": 108,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 310,
+    "address": "서울특별시 종로구 새문안로3길 30",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1071,
+    "id": "SNBA2210002",
+    "name": "북한산국립공원 정릉사무소",
+    "device_type_code": "NEP0002",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Basic",
+    "output_destination_type": "SP0",
+    "client_idx": 119,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 556,
+    "address": "서울특별시 성북구 정릉동 822-66",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1238,
+    "id": "SNBA2302001",
+    "name": "신월청소년문화센터 1",
+    "device_type_code": "NEP0002",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Basic",
+    "output_destination_type": "SP0",
+    "client_idx": 57,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 689,
+    "address": "서울특별시 양천구 신월동 150-3",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1239,
+    "id": "SNBA2302002",
+    "name": "신월청소년문화센터 2",
+    "device_type_code": "NEP0002",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Basic",
+    "output_destination_type": "SP0",
+    "client_idx": 57,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 689,
+    "address": "서울특별시 양천구 신월동 150-3",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1240,
+    "id": "SNBA2302003",
+    "name": "양서중학교 담벼락 3",
+    "device_type_code": "NEP0002",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Basic",
+    "output_destination_type": "SP0",
+    "client_idx": 57,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 691,
+    "address": "서울특별시 양천구 신월동 790",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1241,
+    "id": "SNBA2302004",
+    "name": "양서중학교 담벼락 1",
+    "device_type_code": "NEP0002",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Basic",
+    "output_destination_type": "SP0",
+    "client_idx": 57,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 691,
+    "address": "서울특별시 양천구 신월동 790",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1242,
+    "id": "SNBA2302005",
+    "name": "양서중학교 담벼락 2",
+    "device_type_code": "NEP0002",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Basic",
+    "output_destination_type": "SP0",
+    "client_idx": 57,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 691,
+    "address": "서울특별시 양천구 신월동 790",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2305,
+    "id": "SNBA2510005",
+    "name": "교남동주민센터",
+    "device_type_code": "NEP0002",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Basic",
+    "output_destination_type": "SP0",
+    "client_idx": 186,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 1438,
+    "address": "서울특별시 종로구 송월길 154",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1385,
+    "id": "SNBC2306003",
+    "name": "광진구민체육센터 1",
+    "device_type_code": "NEP0002",
+    "device_gubun_code": "C",
+    "device_type_name": "Nephron Basic",
+    "output_destination_type": "SP0",
+    "client_idx": 20,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔"
+    ],
+    "location_idx": 794,
+    "address": "서울특별시 광진구 광장동 313-3",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1531,
+    "id": "SNBC2312001",
+    "name": "마곡레포츠센터 1",
+    "device_type_code": "NEP0002",
+    "device_gubun_code": "C",
+    "device_type_name": "Nephron Basic",
+    "output_destination_type": "SP0",
+    "client_idx": 37,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔"
+    ],
+    "location_idx": 870,
+    "address": "서울특별시 강서구 양천로 251",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1628,
+    "id": "SNBC2403001",
+    "name": "자양문화체육센터 1",
+    "device_type_code": "NEP0002",
+    "device_gubun_code": "C",
+    "device_type_name": "Nephron Basic",
+    "output_destination_type": "SP0",
+    "client_idx": 20,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔"
+    ],
+    "location_idx": 957,
+    "address": "서울특별시 광진구 뚝섬로52길 66",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1670,
+    "id": "SNBC2404003",
+    "name": "건국대학교 상허기념도서관 옆 1",
+    "device_type_code": "NEP0002",
+    "device_gubun_code": "C",
+    "device_type_name": "Nephron Basic",
+    "output_destination_type": "SP0",
+    "client_idx": 20,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔"
+    ],
+    "location_idx": 975,
+    "address": "서울특별시 광진구 능동로 120",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1083,
+    "id": "SNBI2210005",
+    "name": "행운동주민센터 1",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 33,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 545,
+    "address": "서울특별시 관악구 봉천동 1670-7",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1082,
+    "id": "SNBI2210006",
+    "name": "은천동행정복지센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 33,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 551,
+    "address": "서울특별시 관악구 봉천로33나길 30",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1080,
+    "id": "SNBI2210008",
+    "name": "신사동행정복지센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 33,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 549,
+    "address": "서울특별시 관악구 조원로 142",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1079,
+    "id": "SNBI2210009",
+    "name": "미성경로당",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 33,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 548,
+    "address": "서울특별시 관악구 난곡로58길 11",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1078,
+    "id": "SNBI2210010",
+    "name": "삼성동 자치회관",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 33,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 547,
+    "address": "서울특별시 관악구 호암로 520",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1169,
+    "id": "SNBI2212033",
+    "name": "신내1동 주민센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 89,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 635,
+    "address": "서울특별시 중랑구 신내동 448-1",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1168,
+    "id": "SNBI2212034",
+    "name": "면목2동 주민센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 89,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 634,
+    "address": "서울특별시 중랑구 면목동 180-8",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1167,
+    "id": "SNBI2212035",
+    "name": "샘터어린이공원",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 89,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 633,
+    "address": "서울특별시 중랑구 면목동 656",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1229,
+    "id": "SNBI2303009",
+    "name": "양평2동주민센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 95,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 680,
+    "address": "서울특별시 영등포구 양평동4가 96",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1230,
+    "id": "SNBI2303010",
+    "name": "시립문래청소년센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 95,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 681,
+    "address": "서울특별시 영등포구 문래동3가 73",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1231,
+    "id": "SNBI2303011",
+    "name": "신길4동주민센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 95,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 682,
+    "address": "서울특별시 영등포구 신길동 209-102",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1233,
+    "id": "SNBI2303012",
+    "name": "필동주민센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 142,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 685,
+    "address": "서울특별시 중구 퇴계로36길 42",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1234,
+    "id": "SNBI2303013",
+    "name": "쓰레기연구소 새롬(주말 및 공휴일 이용불가)",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 142,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 686,
+    "address": "서울특별시 중구 퇴계로52길 12",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1235,
+    "id": "SNBI2303014",
+    "name": "다산동주민센터 1",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 142,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 97,
+    "address": "서울특별시 중구 동호로15길 50",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1317,
+    "id": "SNBI2305016",
+    "name": "강북문화예술회관",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 151,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 723,
+    "address": "서울특별시 강북구 삼각산로 85",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1318,
+    "id": "SNBI2305017",
+    "name": "삼각산동주민센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 151,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 724,
+    "address": "서울특별시 강북구 삼양로19길 25",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1319,
+    "id": "SNBI2305018",
+    "name": "미아동주민센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 151,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 726,
+    "address": "서울특별시 강북구 미아동 197-1",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1320,
+    "id": "SNBI2305019",
+    "name": "번2동주민센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 151,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 727,
+    "address": "서울특별시 강북구 한천로 897",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1335,
+    "id": "SNBI2306003",
+    "name": "성현동자치회관",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 33,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 772,
+    "address": "서울특별시 관악구 봉천동 1703-6",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1336,
+    "id": "SNBI2306004",
+    "name": "난곡재생활력소",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 33,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 771,
+    "address": "서울특별시 관악구 신림동 646-131",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1359,
+    "id": "SNBI2306027",
+    "name": "영등포다목적배드민턴체육관",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 95,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 767,
+    "address": "서울특별시 영등포구 도림동 254",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1361,
+    "id": "SNBI2306028",
+    "name": "대림어린이공원",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 95,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 768,
+    "address": "서울특별시 영등포구 대림동 870",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1368,
+    "id": "SNBI2306032",
+    "name": "중화2동 제2공영주차장 1",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 89,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 769,
+    "address": "서울특별시 중랑구 중화동 73-3",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1369,
+    "id": "SNBI2306033",
+    "name": "중화2동 제2공영주차장 2",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 89,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 769,
+    "address": "서울특별시 중랑구 중화동 73-3",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1386,
+    "id": "SNBI2306042",
+    "name": "광진구민체육센터 2",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 20,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 794,
+    "address": "서울특별시 광진구 광장동 313-3",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1387,
+    "id": "SNBI2306043",
+    "name": "중곡문화체육센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 20,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 795,
+    "address": "서울특별시 광진구 중곡동 168-8",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1412,
+    "id": "SNBI2307012",
+    "name": "올림픽기념국민생활관",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 103,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 791,
+    "address": "서울특별시 종로구 성균관로 91",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1455,
+    "id": "SNBI2309005",
+    "name": "신길6동주민센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 95,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 818,
+    "address": "서울특별시 영등포구 대방천로 167",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1474,
+    "id": "SNBI2310010",
+    "name": "부암동주민센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 103,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 826,
+    "address": "서울특별시 종로구 부암동 265-21",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1495,
+    "id": "SNBI2311001",
+    "name": "영등포제1스포츠센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 95,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 847,
+    "address": "서울특별시 영등포구 신길동 426-3",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1498,
+    "id": "SNBI2311004",
+    "name": "면목5동주민센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 89,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 856,
+    "address": "서울특별시 중랑구 면목동 175-18",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1499,
+    "id": "SNBI2311005",
+    "name": "중랑구 환경교육센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 89,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 855,
+    "address": "서울특별시 중랑구 신내동 353-2",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1532,
+    "id": "SNBI2312003",
+    "name": "마곡레포츠센터 2",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 37,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 870,
+    "address": "서울특별시 강서구 양천로 251",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1533,
+    "id": "SNBI2312004",
+    "name": "곰달래문화복지센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 37,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 871,
+    "address": "서울특별시 강서구 강서로5길 50",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1534,
+    "id": "SNBI2312005",
+    "name": "화곡4동주민센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 37,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 872,
+    "address": "서울특별시 강서구 곰달래로57가길 26",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1535,
+    "id": "SNBI2312006",
+    "name": "여의동주민센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 95,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 919,
+    "address": "서울특별시 영등포구 여의도동 5-8",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1536,
+    "id": "SNBI2312007",
+    "name": "길동제2자치회관",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 31,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 876,
+    "address": "서울특별시 강동구 명일로 229-1",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1537,
+    "id": "SNBI2312008",
+    "name": "상일1동주민센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 31,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 877,
+    "address": "서울특별시 강동구 상일동 513-2",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1538,
+    "id": "SNBI2312009",
+    "name": "천호청소년문화의집",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 31,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 878,
+    "address": "서울특별시 강동구 천호동 308-9",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1539,
+    "id": "SNBI2312010",
+    "name": "성내1동주민센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 31,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 879,
+    "address": "서울특별시 강동구 성내로 13",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1551,
+    "id": "SNBI2312021",
+    "name": "충현동주민센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 176,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 897,
+    "address": "서울특별시 서대문구 북아현로22길 38",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1552,
+    "id": "SNBI2312022",
+    "name": "연희동주민센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 176,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 896,
+    "address": "서울특별시 서대문구 연희로 189",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1553,
+    "id": "SNBI2312023",
+    "name": "남가좌2동주민센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 176,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 900,
+    "address": "서울특별시 서대문구 남가좌동 319-23",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1554,
+    "id": "SNBI2312024",
+    "name": "홍제3동주민센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 176,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 899,
+    "address": "서울특별시 서대문구 세검정로4길 32",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1555,
+    "id": "SNBI2312025",
+    "name": "중앙소공원",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 176,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 898,
+    "address": "서울특별시 서대문구 홍은동 9-685",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1560,
+    "id": "SNBI2312030",
+    "name": "남가좌1동주민센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 176,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 901,
+    "address": "서울특별시 서대문구 남가좌동 385-2",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1561,
+    "id": "SNBI2312031",
+    "name": "서대문구 리앤업사이클플라자 1",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 176,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 902,
+    "address": "서울특별시 서대문구 모래내로 369",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1562,
+    "id": "SNBI2312032",
+    "name": "서대문구 리앤업사이클플라자 2",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 176,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 902,
+    "address": "서울특별시 서대문구 모래내로 369",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1589,
+    "id": "SNBI2402002",
+    "name": "난곡동주민센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 33,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 913,
+    "address": "서울특별시 관악구 난곡로30길 40",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1629,
+    "id": "SNBI2403029",
+    "name": "자양문화체육센터 2",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 20,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 957,
+    "address": "서울특별시 광진구 뚝섬로52길 66",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1631,
+    "id": "SNBI2403030",
+    "name": "구의1동주민센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 20,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 958,
+    "address": "서울특별시 광진구 광나루로36길 56",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1632,
+    "id": "SNBI2403031",
+    "name": "광진광장 1",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 20,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 18,
+    "address": "서울특별시 광진구 군자동 346-42",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1633,
+    "id": "SNBI2403032",
+    "name": "중곡역 소공원",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 20,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 959,
+    "address": "서울특별시 광진구 중곡동 30-79",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1634,
+    "id": "SNBI2403033",
+    "name": "아차산 숲속놀이터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 20,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 960,
+    "address": "서울특별시 광진구 구의동 3-20",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1671,
+    "id": "SNBI2404012",
+    "name": "건국대학교 상허기념도서관 옆 2",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 20,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 975,
+    "address": "서울특별시 광진구 능동로 120",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1679,
+    "id": "SNBI2404020",
+    "name": "행운동주민센터 2",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 33,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 545,
+    "address": "서울특별시 관악구 봉천동 1670-7",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1803,
+    "id": "SNBI2406030",
+    "name": "중앙동주민센터 새싹공원 앞",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 33,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1081,
+    "address": "서울특별시 관악구 양녕로6다길 7",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1804,
+    "id": "SNBI2406031",
+    "name": "신림종합사회복지관",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 33,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1080,
+    "address": "서울특별시 관악구 신림동 664",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1829,
+    "id": "SNBI2407012",
+    "name": "홍제견인차량보관소",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 176,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1104,
+    "address": "서울특별시 서대문구 홍은동 217-27",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1830,
+    "id": "SNBI2407013",
+    "name": "카페폭포",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 176,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1105,
+    "address": "서울특별시 서대문구 홍은동 429",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1831,
+    "id": "SNBI2407014",
+    "name": "북아현문화체육센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 176,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1106,
+    "address": "서울특별시 서대문구 북아현로 51",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1832,
+    "id": "SNBI2407015",
+    "name": "옥천골목관리소",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 176,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1107,
+    "address": "서울특별시 서대문구 옥천동 45-6",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1835,
+    "id": "SNBI2407018",
+    "name": "하나로마트양재점",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 102,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1109,
+    "address": "서울특별시 서초구 청계산로 10",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1844,
+    "id": "SNBI2408005",
+    "name": "북가좌1동주민센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 176,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1115,
+    "address": "서울특별시 서대문구 북가좌동 477",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1981,
+    "id": "SNBI2410006",
+    "name": "굴참마을주민쉼터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 33,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1227,
+    "address": "서울특별시 관악구 난곡로35길 49",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2023,
+    "id": "SNBI2411001",
+    "name": "나라키움저동빌딩",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 265,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1250,
+    "address": "서울특별시 중구 삼일대로 340",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2042,
+    "id": "SNBI2412002",
+    "name": "일선어린이공원",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 33,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1264,
+    "address": "서울특별시 관악구 봉천동 1587-7",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2048,
+    "id": "SNBI2412006",
+    "name": "도봉문화정보도서관",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 255,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1272,
+    "address": "서울특별시 도봉구 덕릉로 315",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2049,
+    "id": "SNBI2412007",
+    "name": "도봉구청 남문",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 255,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1271,
+    "address": "서울특별시 도봉구 방학동 720",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2056,
+    "id": "SNBI2412010",
+    "name": "공항동 마을관리사무소 2",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 274,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1279,
+    "address": "서울특별시 강서구 송정로6길 13",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2064,
+    "id": "SNBI2501001",
+    "name": "서울난향초등학교",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 33,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1280,
+    "address": "서울특별시 관악구 신림동 1735-5",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2065,
+    "id": "SNBI2501002",
+    "name": "호박골어린이공원 2",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 33,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1281,
+    "address": "서울특별시 관악구 신림동 1642-21",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2131,
+    "id": "SNBI2503009",
+    "name": "서대문문화체육회관",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 176,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1308,
+    "address": "서울특별시 서대문구 홍은동 산 26-157",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2158,
+    "id": "SNBI2504007",
+    "name": "도림보도교",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 33,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1331,
+    "address": "서울특별시 관악구 신림동 1472-2",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2180,
+    "id": "SNBI2504027",
+    "name": "캠코양재타워",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 265,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1345,
+    "address": "서울특별시 강남구 강남대로 262",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2214,
+    "id": "SNBI2506003",
+    "name": "미도어린이공원",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 33,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1371,
+    "address": "서울특별시 관악구 신림동 675-200",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2286,
+    "id": "SNBI2509015",
+    "name": "예촌어린이공원",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 33,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1421,
+    "address": "서울특별시 관악구 남현동 1083-1",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2287,
+    "id": "SNBI2509016",
+    "name": "관악산으뜸공원 1",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 33,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1422,
+    "address": "서울특별시 관악구 신림동 812-27",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2301,
+    "id": "SNBI2510004",
+    "name": "낙성대동주민센터 2",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 33,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 47,
+    "address": "서울특별시 관악구 낙성대로4가길 5",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2312,
+    "id": "SNBI2510010",
+    "name": "서리풀문화광장",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 102,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1440,
+    "address": "서울특별시 서초구 서초동 1498-7",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2313,
+    "id": "SNBI2510011",
+    "name": "양재공영주차장",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 102,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1441,
+    "address": "서울특별시 서초구 양재천로 125-10",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2314,
+    "id": "SNBI2511001",
+    "name": "호박골어린이공원 1",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 33,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1281,
+    "address": "서울특별시 관악구 신림동 1642-21",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2329,
+    "id": "SNBI2511010",
+    "name": "북아현동주민센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 176,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1523,
+    "address": "서울특별시 서대문구 북아현로 24",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2332,
+    "id": "SNBI2511013",
+    "name": "상봉2동주민센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 89,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1530,
+    "address": "서울특별시 중랑구 상봉동 126",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2357,
+    "id": "SNBI2512009",
+    "name": "수유1동주민센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 151,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1545,
+    "address": "서울특별시 강북구 수유동 605-411",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2381,
+    "id": "SNBI2601008",
+    "name": "홍제커뮤니티센터 앞 공원",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 176,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1561,
+    "address": "서울특별시 서대문구 홍제동 194-1",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2382,
+    "id": "SNBI2601009",
+    "name": "북가좌2동주민센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 176,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1562,
+    "address": "서울특별시 서대문구 북가좌동 334-5",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2383,
+    "id": "SNBI2601010",
+    "name": "연희동자치회관",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 176,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1563,
+    "address": "서울특별시 서대문구 증가로 13-10",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2391,
+    "id": "SNBI2602003",
+    "name": "숭인2동주민센터 주차장",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 103,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1565,
+    "address": "서울특별시 종로구 종로65길 10",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2428,
+    "id": "SNBI2603012",
+    "name": "신촌 청년푸드스토어",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 176,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1598,
+    "address": "서울특별시 서대문구 대현동 60-11",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2429,
+    "id": "SNBI2603013",
+    "name": "서대문관광안내소",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 176,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1599,
+    "address": "서울특별시 서대문구 통일로 251",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2503,
+    "id": "SNBI2604019",
+    "name": "가회동주민센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 103,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1662,
+    "address": "서울특별시 종로구 북촌로 35",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2504,
+    "id": "SNBI2604020",
+    "name": "청운효자동주민센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 103,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1661,
+    "address": "서울특별시 종로구 궁정동 12-1",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2505,
+    "id": "SNBI2604021",
+    "name": "종로노인종합복지관",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 103,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1667,
+    "address": "서울특별시 종로구 율곡로19길 17-8",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2506,
+    "id": "SNBI2604022",
+    "name": "방화역 1번 출구",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 37,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1664,
+    "address": "서울특별시 강서구 방화동 830-10",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2507,
+    "id": "SNBI2604023",
+    "name": "강서구민올림픽체육센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 37,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1666,
+    "address": "서울특별시 강서구 등촌동 707-3",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2577,
+    "id": "SNBI2606006",
+    "name": "관악산으뜸공원 2",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 33,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1422,
+    "address": "서울특별시 관악구 신림동 812-27",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2592,
+    "id": "SNBI2606015",
+    "name": "영등포본동주민센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 95,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1723,
+    "address": "서울특별시 영등포구 영등포동 582-3",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2593,
+    "id": "SNBI2606016",
+    "name": "대림2동주민센터",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 95,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1722,
+    "address": "서울특별시 영등포구 대림동 705-10",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2627,
+    "id": "SNBI2607013",
+    "name": "한국중소벤처기업유통원",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 378,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1745,
+    "address": "서울특별시 양천구 목동 917-6",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 371,
+    "id": "SNBP2107053",
+    "name": "송파구새활용센터",
+    "device_type_code": "NEP0002",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Basic",
+    "output_destination_type": "SP0",
+    "client_idx": 55,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 185,
+    "address": "서울특별시 송파구 문정로 246",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 646,
+    "id": "SNBP2207003",
+    "name": "반포1동 주민센터",
+    "device_type_code": "NEP0002",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Basic",
+    "output_destination_type": "SP0",
+    "client_idx": 102,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 306,
+    "address": "서울특별시 서초구 반포동 20-48",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1900,
+    "id": "SNBP2408002",
+    "name": "서울도봉우체국",
+    "device_type_code": "NEP0002",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Basic",
+    "output_destination_type": "SP0",
+    "client_idx": 255,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1154,
+    "address": "서울특별시 도봉구 쌍문동 380-28",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1901,
+    "id": "SNBP2408003",
+    "name": "창골축구장",
+    "device_type_code": "NEP0002",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Basic",
+    "output_destination_type": "SP0",
+    "client_idx": 255,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1155,
+    "address": "서울특별시 도봉구 창동 677",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1902,
+    "id": "SNBP2408004",
+    "name": "도봉구민회관",
+    "device_type_code": "NEP0002",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Basic",
+    "output_destination_type": "SP0",
+    "client_idx": 255,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1156,
+    "address": "서울특별시 도봉구 도봉로 552",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1903,
+    "id": "SNBP2408005",
+    "name": "창동문화체육센터",
+    "device_type_code": "NEP0002",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Basic",
+    "output_destination_type": "SP0",
+    "client_idx": 255,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1157,
+    "address": "서울특별시 도봉구 노해로69길 132",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1905,
+    "id": "SNBP2408007",
+    "name": "도봉동실내스포츠센터",
+    "device_type_code": "NEP0002",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Basic",
+    "output_destination_type": "SP0",
+    "client_idx": 255,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1159,
+    "address": "서울특별시 도봉구 마들로 805",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1906,
+    "id": "SNBP2408008",
+    "name": "다락원체육공원",
+    "device_type_code": "NEP0002",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Basic",
+    "output_destination_type": "SP0",
+    "client_idx": 255,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1160,
+    "address": "서울특별시 도봉구 창포원로 45",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2006,
+    "id": "SNBP2410003",
+    "name": "강서구평생학습관",
+    "device_type_code": "NEP0002",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Basic",
+    "output_destination_type": "SP0",
+    "client_idx": 37,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1235,
+    "address": "서울특별시 강서구 염창동 281-25",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2062,
+    "id": "SNBP2412003",
+    "name": "대청공원",
+    "device_type_code": "NEP0002",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Basic",
+    "output_destination_type": "SP0",
+    "client_idx": 276,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1276,
+    "address": "서울특별시 강남구 일원동 621",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2063,
+    "id": "SNBP2412004",
+    "name": "논현2동주민센터",
+    "device_type_code": "NEP0002",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Basic",
+    "output_destination_type": "SP0",
+    "client_idx": 276,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1277,
+    "address": "서울특별시 강남구 논현동 114-24",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2282,
+    "id": "SNBP2509001",
+    "name": "충효어린이공원",
+    "device_type_code": "NEP0002",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Basic",
+    "output_destination_type": "SP0",
+    "client_idx": 33,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1423,
+    "address": "서울특별시 관악구 봉천동 1526-1",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2352,
+    "id": "SNBP2512001",
+    "name": "방화2동주민센터",
+    "device_type_code": "NEP0002",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Basic",
+    "output_destination_type": "SP0",
+    "client_idx": 37,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1542,
+    "address": "서울특별시 강서구 개화동로21길 52",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2508,
+    "id": "SNBP2604002",
+    "name": "화곡2동주민센터",
+    "device_type_code": "NEP0002",
+    "device_gubun_code": "P",
+    "device_type_name": "Nephron Basic",
+    "output_destination_type": "SP0",
+    "client_idx": 37,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "투명 페트"
+    ],
+    "location_idx": 1665,
+    "address": "서울특별시 강서구 화곡동 860-4",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1417,
+    "id": "SNCP2307001",
+    "name": "오금동주민센터",
+    "device_type_code": "NEP0002",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Basic",
+    "output_destination_type": "SP0",
+    "client_idx": 55,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 796,
+    "address": "서울특별시 송파구 중대로25길 5",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1418,
+    "id": "SNCP2307002",
+    "name": "거여2동주민센터",
+    "device_type_code": "NEP0002",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Basic",
+    "output_destination_type": "SP0",
+    "client_idx": 55,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 797,
+    "address": "서울특별시 송파구 거여동 697-9",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1419,
+    "id": "SNCP2307003",
+    "name": "위례동주민센터",
+    "device_type_code": "NEP0002",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Basic",
+    "output_destination_type": "SP0",
+    "client_idx": 55,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 798,
+    "address": "서울특별시 송파구 장지동 882",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1514,
+    "id": "SNCP2311005",
+    "name": "신월문화체육센터",
+    "device_type_code": "NEP0002",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Basic",
+    "output_destination_type": "SP0",
+    "client_idx": 57,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 865,
+    "address": "서울특별시 양천구 신월동 987",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1515,
+    "id": "SNCP2311006",
+    "name": "신월1동주민센터",
+    "device_type_code": "NEP0002",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Basic",
+    "output_destination_type": "SP0",
+    "client_idx": 57,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 863,
+    "address": "서울특별시 양천구 신월동 135-18",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1516,
+    "id": "SNCP2311007",
+    "name": "곰달래마을마당",
+    "device_type_code": "NEP0002",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Basic",
+    "output_destination_type": "SP0",
+    "client_idx": 57,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 1028,
+    "address": "서울특별시 양천구 신월동 227-4",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1517,
+    "id": "SNCP2311008",
+    "name": "신정3동주민센터",
+    "device_type_code": "NEP0002",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Basic",
+    "output_destination_type": "SP0",
+    "client_idx": 57,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 866,
+    "address": "서울특별시 양천구 신정동 1263",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1518,
+    "id": "SNCP2311009",
+    "name": "목동근린공원",
+    "device_type_code": "NEP0002",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Basic",
+    "output_destination_type": "SP0",
+    "client_idx": 57,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 868,
+    "address": "서울특별시 양천구 목동 560",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 1519,
+    "id": "SNCP2311010",
+    "name": "목4동주민센터 옆 소공원 ",
+    "device_type_code": "NEP0002",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Basic",
+    "output_destination_type": "SP0",
+    "client_idx": 57,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 1260,
+    "address": "서울특별시 양천구 목동 904-5",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2034,
+    "id": "SNCP2411001",
+    "name": "상도 어울마당 2",
+    "device_type_code": "NEP0002",
+    "device_gubun_code": "CP",
+    "device_type_name": "Nephron Basic",
+    "output_destination_type": "SP0",
+    "client_idx": 63,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔",
+      "투명 페트"
+    ],
+    "location_idx": 1261,
+    "address": "서울특별시 동작구 성대로 180",
+    "region_1": "서울특별시"
+  },
+  {
+    "idx": 2055,
+    "id": "SNIC2412003",
+    "name": "공항동 마을관리사무소 1",
+    "device_type_code": "NEP0004",
+    "device_gubun_code": "C",
+    "device_type_name": "Nephron Innovation",
+    "output_destination_type": "SP0",
+    "client_idx": 274,
+    "open_time": null,
+    "close_time": null,
+    "input_wastes": [
+      "캔"
+    ],
+    "location_idx": 1279,
+    "address": "서울특별시 강서구 송정로6길 13",
+    "region_1": "서울특별시"
+  }
+]
