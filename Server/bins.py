@@ -2,6 +2,7 @@
 
 - fill_level = 찬 정도(0~100%). 화면에도 그대로 보여준다.
 - 거리 계산은 서버에서 한다. (챗봇의 "가까운 자판기 3곳"에서도 find_nearby_bins 재사용)
+- 수거 시간은 모든 자판기 공통(시뮬레이션)이라 DB 칸 없이 아래 상수로 둔다.
 """
 
 import math
@@ -13,6 +14,9 @@ from db import supabase
 router = APIRouter(prefix="/api/bins", tags=["bins"])
 
 EARTH_RADIUS_KM = 6371.0
+
+# 수거 시간 (모든 자판기 공통)
+COLLECT_TIME = "월·수·금·일 오전 10시"
 
 
 def distance_km(lat1: float, lng1: float, lat2: float, lng2: float) -> float:

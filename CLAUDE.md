@@ -72,7 +72,7 @@ Generative_AI_Project/
 |---|---|---|
 | (Supabase Auth) | id(uuid), email, password | 이메일·비밀번호는 Auth가 관리 |
 | `profiles` | user_id(uuid, PK, auth.users 참조, cascade), name, phone(unique, `^010[0-9]{8}$`) | |
-| `bins` | id, name, lat, lng, fill_level(int, 기본 0, **찬 정도 0~100%**, 화면에도 그대로 "OO% 참"으로 표시) | 수거 시간 칸(`collect_time` 등) 추가 예정 |
+| `bins` | id, name, lat, lng, fill_level(int, 기본 0, **찬 정도 0~100%**, 화면에도 그대로 "OO% 참"으로 표시) | 수거 시간은 칸 없이 모든 자판기 공통 상수(`bins.py`의 `COLLECT_TIME` = "월·수·금·일 오전 10시", 11/26 결정) |
 | `recycle_logs` | id, user_id, bin_id, item_type, quantity(>0), points, created_at | 적립 기록 |
 | `redemptions` | id, user_id, amount(>0), status(기본 '신청됨'), created_at | 환전 신청 (`Server/redeem.py`, 11/24 구현) |
 | `chat_conversations` | id, user_id(cascade), title(첫 질문 앞 30자), created_at, updated_at | 로그인 사용자 대화. 사용자당 최대 10개, 넘으면 updated_at 오래된 것부터 서버가 삭제 |
@@ -122,7 +122,7 @@ Generative_AI_Project/
   - 분리배출 안내(재활용품, 음식물 쓰레기, 위험 물품)
   - 현재 위치 기준 가장 가까운 자판기 3곳의 찬 정도·수거 시간 안내 (거리 계산은 서버)
   - 재활용과 관계없는 질문(날씨, 수학 등)은 답하지 않고 안내 문구로 응답 (시스템 프롬프트로 제한)
-  - 자판기 정보는 function calling(`get_nearby_bins`)으로 필요할 때만 조회. 위치는 모델이 아니라 요청의 lat/lng를 쓴다. 수거 시간은 "준비 중"으로 안내
+  - 자판기 정보는 function calling(`get_nearby_bins`)으로 필요할 때만 조회. 위치는 모델이 아니라 요청의 lat/lng를 쓴다. 수거 시간은 `collect_time`(공통)과 오늘 요일(`today`)을 함께 넘겨 다음 수거일을 안내
   - **로그인**: 대화 DB 저장(최대 10개, 왼쪽 목록), 사진 가능. **비로그인**: 대화 하나(저장 안 함, 화면이 history 전송), 사진 불가,
     질문·STT·TTS 각각 IP당 하루 20번(`guest_limit.py`, 서버 메모리라 재시작 시 초기화)
   - 사진 질문: **하루 3장 무료, 이후 1장 20P, 하루 최대 10장** (`chat.py` 상수. 11/20 변경: 사진 1장 비용 약 4~5원, 1P≈1원 기준).

@@ -29,7 +29,7 @@ from pydantic import BaseModel, Field
 import rag
 from ai import CHAT_MODEL, client
 from auth import copy_cookies, get_current_user, get_optional_user
-from bins import find_nearby_bins
+from bins import COLLECT_TIME, find_nearby_bins
 from db import supabase
 from guest_limit import check_guest_limit
 from points import get_balance
@@ -43,6 +43,7 @@ CONTEXT_MESSAGES = 10  # OpenAI에 같이 보내는 이전 메시지 개수
 CONVERSATION_MAX = 10  # 사용자당 보관하는 대화 개수 (넘으면 오래된 것부터 삭제)
 TITLE_MAX = 30  # 대화 제목 = 첫 질문 앞 30자
 NEARBY_LIMIT = 3  # 챗봇이 안내하는 가까운 자판기 개수
+WEEKDAYS = "월화수목금토일"  # datetime.weekday(): 월=0 ... 일=6
 MAX_TOOL_ROUNDS = 3  # 함수 호출 반복 최대 횟수 (무한 반복 방지)
 
 # 사진 질문 규칙 (사진 1장 비용 약 4~5원, 1P ≈ 1원 기준)
@@ -77,7 +78,7 @@ SYSTEM_PROMPT = """너는 재활용 웹사이트 'ReBin(리빈)'의 분리배출
 - 자판기 위치·찬 정도·가까운 자판기를 물으면 반드시 get_nearby_bins 함수를 호출해서 받은 정보로만 답한다. 자판기 정보를 지어내지 않는다.
 - 찬 정도(fill_level)는 0~100%이고 "OO% 참"으로 말한다. 80% 이상이면 곧 가득 찬다고 알려 준다. 100%면 이용할 수 없다고 알려 준다.
 - 위치 정보가 없어 거리를 모르면, 위치 권한을 허용하면 가까운 순서로 알려 줄 수 있다고 안내한다.
-- 자판기 수거 시간은 아직 준비 중인 정보라고 안내한다.
+- 자판기 수거 시간은 get_nearby_bins 결과의 collect_time(모든 자판기 공통)과 today(오늘 요일)를 보고 다음 수거가 언제인지 안내한다.
 - [참고 자료]가 함께 오면 질문과 관련된 항목만 근거로 답하고, 관련 없는 항목은 무시한다. 자료에 없는 내용은 지어내지 않는다.
 - 자료에 없고 지역마다 기준이 다른 항목(음식물 쓰레기 배출 방식, 대형폐기물, 종량제 봉투 등)일 때만
   "자세한 기준은 사는 지역 구청·주민센터 안내를 확인해 주세요."라고 덧붙인다.
@@ -274,6 +275,7 @@ def get_nearby_bins(lat: float | None, lng: float | None) -> str:
     """function calling으로 모델이 요청하면 실행. 결과는 JSON 문자열로 모델에게 돌려준다.
 
     결과 예: {"location_known": true,
+              "collect_time": "월·수·금·일 오전 10시", "today": "목요일",
               "bins": [{"name": "[테스트] 서울시청 광장", "fill_level": 55, "distance_km": 0.02}, ...]}
     """
     # 홈 화면 "가까운 자판기"와 같은 함수를 재사용 (bins.py). DB 조회 + 거리 계산 + 가까운 순 3곳
@@ -282,6 +284,9 @@ def get_nearby_bins(lat: float | None, lng: float | None) -> str:
         # 위치를 알았는지. false면 모델이 "위치 권한을 허용하면 가까운 순으로 알려 줄 수 있어요"라고 안내
         # (시스템 프롬프트에 그렇게 하라는 규칙이 있다)
         "location_known": lat is not None and lng is not None,
+        # 수거 시간(모든 자판기 공통)과 오늘 요일. 모델은 날짜를 모르므로 요일을 같이 알려 준다
+        "collect_time": COLLECT_TIME,
+        "today": WEEKDAYS[datetime.now().weekday()] + "요일",
         # 모델이 답하는 데 필요한 칸만 고른다 (id, lat, lng는 빼서 보내는 글자·비용을 줄임)
         "bins": [
             {"name": b["name"], "fill_level": b["fill_level"], "distance_km": b["distance_km"]}

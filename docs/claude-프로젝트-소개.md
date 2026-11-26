@@ -203,7 +203,7 @@ def delete_me(request: Request, response: Response):
   { "name": "강남역 11번 출구", "lat": 37.4985, "lng": 127.0281, "fill_level": 35 }
 ]
 ```
-칸 이름(`name`, `lat`, `lng`, `fill_level`)은 DB와 같아야 한다. 바꾸지 않는다. 수거 시간 칸은 팀장과 형식을 정한 뒤 추가한다.
+칸 이름(`name`, `lat`, `lng`, `fill_level`)은 DB와 같아야 한다. 바꾸지 않는다. 수거 시간은 모든 자판기 공통(월·수·금·일 오전 10시, 서버 상수)이라 칸을 추가하지 않는다.
 
 **지도** `client/src/pages/MapPage.tsx`
 - 네이버 지도 스크립트는 `client/index.html`에서 이미 불러온다(`ncpKeyId` 방식). **스크립트를 다시 넣지 않는다.**
