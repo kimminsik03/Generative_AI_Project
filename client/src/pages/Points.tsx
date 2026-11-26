@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Navigate } from "react-router-dom";
-import { api } from "../api";
+import { api, errorMessage } from "../api";
 import { useAuth } from "../auth/AuthContext";
 import { formatPoints, ITEM_LABELS } from "../format";
 
@@ -73,7 +73,7 @@ export default function Points() {
     }
     api<PointsResponse>("/points")
       .then(setData)
-      .catch((err) => setError(err instanceof Error ? err.message : "포인트 내역을 불러오지 못했습니다."));
+      .catch((err) => setError(errorMessage(err, "포인트 내역을 불러오지 못했습니다.")));
   }, [user]);
 
   // 로그인하지 않았으면 로그인 페이지로 보냄

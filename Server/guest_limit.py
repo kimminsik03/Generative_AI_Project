@@ -10,12 +10,13 @@
 - 같은 와이파이(학교 등)를 쓰는 사람들은 IP가 같을 수 있다
 """
 
-from datetime import datetime, timedelta, timezone
+from datetime import datetime
 
 from fastapi import HTTPException, Request
 
+from kst import KST  # 한국 시간. 자정 기준을 한국 시간으로 맞추려고
+
 GUEST_DAILY_LIMIT = 20  # 기능별 하루 횟수
-KST = timezone(timedelta(hours=9))  # 한국 시간 (UTC+9). 자정 기준을 한국 시간으로 맞추려고
 
 # 기록장: {(기능, IP): (날짜, 횟수)}
 # 예: {("chat", "123.45.67.89"): ("2026-11-22", 3),

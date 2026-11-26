@@ -11,7 +11,6 @@ from fastapi import FastAPI
 from auth import router as auth_router
 from bins import router as bins_router
 from chat import router as chat_router
-from db import supabase
 from points import router as points_router
 from recycle import router as recycle_router
 from redeem import router as redeem_router
