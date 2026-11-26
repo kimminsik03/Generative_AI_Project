@@ -400,7 +400,26 @@ function ChatRoom({ loggedIn }: { loggedIn: boolean }) {
   const busy = sending || transcribing;
 
   return (
-    <section className={loggedIn ? "chat" : "chat chat-guest"}>
+    <section className="chat">
+      {/* 비로그인: 대화 목록 자리에 로그인 안내 (로그인 화면과 모양을 맞춤) */}
+      {!loggedIn && (
+        <aside className="chat-sidebar chat-guest-side">
+          <p className="chat-guest-title">대화 기록</p>
+          <p className="chat-guest-empty">로그인하면 대화가 여기에 저장돼요.</p>
+          <ul className="chat-guest-benefits">
+            <li>대화 최대 10개 저장</li>
+            <li>사진으로 묻기 (하루 3장 무료)</li>
+          </ul>
+          <p className="chat-sidebar-note">지금 대화는 새로고침하면 사라져요.</p>
+          <Link to="/login" className="primary-button chat-new">
+            로그인
+          </Link>
+          <Link to="/register" className="chat-guest-register">
+            회원가입
+          </Link>
+        </aside>
+      )}
+
       {loggedIn && (
         <aside className="chat-sidebar">
           <button type="button" className="primary-button chat-new" onClick={startNewChat} disabled={sending}>
@@ -440,13 +459,6 @@ function ChatRoom({ loggedIn }: { loggedIn: boolean }) {
           <p>분리배출 방법과 근처 자판기를 물어보세요.</p>
         </div>
 
-        {!loggedIn && (
-          <p className="chat-guest-note">
-            <Link to="/login">로그인</Link>하면 사진으로 묻기와 대화 저장(최대 10개)을 쓸 수 있어요. 지금 대화는
-            새로고침하면 사라져요.
-          </p>
-        )}
-
         <div className="chat-messages" ref={listRef}>
           <div className="chat-bubble assistant">
             안녕하세요! 리빈봇이에요. 버리기 헷갈리는 물건이나 근처 자판기를 물어보세요.
@@ -464,6 +476,8 @@ function ChatRoom({ loggedIn }: { loggedIn: boolean }) {
             <div key={m.key} className={`chat-bubble ${m.role}`}>
               {m.image && <img src={m.image} alt="올린 사진" className="chat-photo" />}
               {!m.image && m.hasImage && <SavedPhoto messageId={m.dbId} />}
+              {/* RAG 참고 자료가 있는 답이면 "환경부 지침 근거" 배지 */}
+              {m.sources && m.sources.length > 0 && <span className="chat-badge">환경부 지침 근거</span>}
               <p>{m.content}</p>
               {/* 참고 자료: 서버가 RAG로 찾은 지침 항목. <details>는 누르면 펼쳐지는 칸 (교안 46쪽 expander) */}
               {m.sources && m.sources.length > 0 && (
@@ -495,7 +509,17 @@ function ChatRoom({ loggedIn }: { loggedIn: boolean }) {
               )}
             </div>
           ))}
-          {sending && <div className="chat-bubble assistant chat-waiting">답변 작성 중...</div>}
+          {/* 기다리는 동안: 점 세 개가 차례로 켜짐 (styles.css의 chat-dot 애니메이션) */}
+          {sending && (
+            <div className="chat-bubble assistant chat-waiting">
+              답변 작성 중
+              <span className="chat-dots">
+                <span className="chat-dot" />
+                <span className="chat-dot" />
+                <span className="chat-dot" />
+              </span>
+            </div>
+          )}
         </div>
 
         {error && <p className="form-error chat-error">{error}</p>}
@@ -508,6 +532,9 @@ function ChatRoom({ loggedIn }: { loggedIn: boolean }) {
             </button>
           </div>
         )}
+
+        {/* 사진 남은 수: 입력창 바로 위 오른쪽에 작게 (로그인만) */}
+        {loggedIn && photoInfo && <p className="chat-photo-info">{photoInfoText(photoInfo)}</p>}
 
         <form className="chat-form" onSubmit={handleSubmit}>
           {loggedIn && (
@@ -560,8 +587,6 @@ function ChatRoom({ loggedIn }: { loggedIn: boolean }) {
             전송
           </button>
         </form>
-
-        {loggedIn && photoInfo && <p className="chat-photo-info">{photoInfoText(photoInfo)}</p>}
       </div>
     </section>
   );

@@ -142,13 +142,14 @@ Generative_AI_Project/
 - 푸터(11/20, `components/Footer.tsx`, App.tsx의 `<main>` 다음): 소개 + 서비스·내 계정·도움말 링크, 아래줄 개인정보 처리방침(`/terms#privacy`)·이용약관(`/terms`)·저작권.
   배경 `var(--text)`, 글자 `var(--bg)`. `#root`를 세로 flex로 해서 짧은 페이지에서도 맨 아래에 붙음
 - 로고(11/20): `client/src/assets/logo-original.png`(Nano Banana 생성, 흰 배경 원본)에서 흰 배경을 지워 만든 투명 PNG 2개.
-  `logo.png`(초록, 상단 메뉴 40px · 홈 72px) · `logo-white.png`(흰색, 푸터 52px). 상단 메뉴는 11/24부터 흰 바탕 + 메뉴 글자 굵게 + 로그인 이름 크게(초록). 이미지 색은 CSS 변수로 안 바뀌므로 사이트 색을 바꾸면 로고도 다시 만들 것.
+  `logo.png`(초록, 상단 메뉴 40px. 11/26부터 홈 본문에는 로고 없음) · `logo-white.png`(흰색, 푸터 52px). 상단 메뉴는 11/24부터 흰 바탕 + 메뉴 글자 굵게 + 로그인 이름 크게(초록). 이미지 색은 CSS 변수로 안 바뀌므로 사이트 색을 바꾸면 로고도 다시 만들 것.
   탭 아이콘(11/24): `client/public/favicon.svg` 초록(#077139) 정사각형 + 흰 R (로고가 가로로 길어 따로 만듦. 색 변수 적용 안 됨)
 - 폰트(11/20): 본문·사이트 전체 = **엘리스 디지털배움체**(`--font`, `styles.css`의 `@font-face` 400·700, jsdelivr noonnu woff),
   제목 h1·h2 = **주아 Jua**(`--font-title`, `client/index.html`에서 구글 폰트 link, 굵기 하나라 font-weight 400).
   못 받으면 맑은 고딕. 폰트를 바꿀 때는 변수와 `@font-face`/link만 고치면 됨
 - Windows에서 Vite가 같은 파일의 연속 수정 중 마지막을 놓쳐 옛 코드를 내보내는 일이 있음 → 쓰기 전에 정의 먼저, 이상하면 `touch 파일` 또는 client 재시작
-- 홈: 상단 ReBin 로고와 **인증** 버튼, 포인트 카드(보유 포인트, 환전하기, 포인트 내역), 가까운 자판기 요약
+- 홈(11/26 개편): 소개(제목 "헷갈리면 묻고, 넣으면 쌓이고" + [리빈봇에게 묻기] 채움·[자판기 찾기] 테두리), 포인트 카드(제목 줄 오른쪽 **인증** 버튼, 환전하기, 포인트 내역), 가까운 자판기 요약, 이용 방법 3단계.
+  카드는 2단(`home-grid`, 폭 960px): 왼쪽 자판기, 오른쪽 포인트·이용 방법. 비로그인이면 오른쪽 순서가 이용 방법 → 포인트(로그인 안내). 휴대폰은 1단
 - 팀원 담당 파일: `pages/MapPage.tsx`, 메뉴·자주하는 질문·약관 페이지. 이 파일들은 팀원과 상의 없이 크게 바꾸지 않는다.
 - 지도는 처음에 JSON 파일(`client/src/data/bins.json`)로 개발하고, 칸 이름을 `bins`와 같게(`name`, `lat`, `lng`, `fill_level`) 맞춘 뒤 `/api/bins`로 교체한다.
 - 팀원 새 페이지 주소: 자주하는 질문 `/faq`(`pages/Faq.tsx`), 약관 `/terms`(`pages/Terms.tsx`), 공지사항(옵션) `/notice`(`pages/Notice.tsx`)

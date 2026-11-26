@@ -247,26 +247,136 @@ h2 {
 
 /* ===== 홈 ===== */
 .home {
-  max-width: 560px;
+  max-width: 960px;
   margin: 0 auto;
 }
 
-.home-header {
+/* 홈 카드 2단 배치. 왼쪽 자판기 카드는 오른쪽 두 칸 높이만큼 차지 */
+.home-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    "bins point"
+    "bins howto";
+  gap: 16px;
+  align-items: start;
+}
+
+.home-grid.guest {
+  grid-template-areas:
+    "bins howto"
+    "bins point";
+}
+
+.home-grid .card {
+  margin-bottom: 0;
+}
+
+.home-area-bins {
+  grid-area: bins;
+}
+
+.home-area-point {
+  grid-area: point;
+}
+
+.home-area-howto {
+  grid-area: howto;
+}
+
+/* 좁은 화면(휴대폰): 한 줄로. 로그인 = 포인트 → 자판기 → 이용 방법, 비로그인 = 자판기 → 이용 방법 → 포인트 */
+@media (max-width: 700px) {
+  .home-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "point"
+      "bins"
+      "howto";
+  }
+
+  .home-grid.guest {
+    grid-template-areas:
+      "bins"
+      "howto"
+      "point";
+  }
+}
+
+/* 보유 포인트 카드 제목 줄: 제목 왼쪽, 인증 버튼 오른쪽 */
+.point-card-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
+  gap: 10px;
+  margin-bottom: 4px;
 }
 
-.brand {
+.point-card-head .card-title {
   margin: 0;
-  color: var(--main);
-  font-size: 32px;
 }
 
-.brand img {
-  display: block;
-  height: 72px;
+/* 홈 소개 영역 */
+.home-hero {
+  margin: 8px 0 24px;
+}
+
+.home-hero h1 {
+  margin: 0;
+  font-size: 28px;
+  color: var(--text);
+}
+
+.home-hero p {
+  margin: 6px 0 16px;
+  line-height: 1.6;
+  opacity: 0.8;
+}
+
+.home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* 홈 이용 방법 3단계 */
+.howto-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.howto-list li {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+}
+
+.howto-list li:first-child {
+  border-top: none;
+}
+
+.howto-number {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--main);
+  color: var(--bg);
+  font-weight: bold;
+  line-height: 26px;
+  text-align: center;
+}
+
+.howto-title {
+  margin: 0;
+  font-weight: bold;
+}
+
+.howto-text {
+  margin: 2px 0 0;
+  font-size: 14px;
+  opacity: 0.75;
 }
 
 .point-balance {
@@ -289,6 +399,46 @@ h2 {
 
 .bin-list li:first-child {
   border-top: none;
+}
+
+/* 불러오는 중 자리 표시 (스켈레톤): 회색 막대가 천천히 깜빡임 */
+.skeleton {
+  display: block;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--text) 10%, transparent);
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+.skeleton-balance {
+  width: 140px;
+  height: 38px;
+}
+
+.skeleton-line {
+  width: 55%;
+  height: 16px;
+  margin-bottom: 8px;
+}
+
+.skeleton-bar {
+  height: 8px;
+}
+
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
 }
 
 .bin-info {
@@ -576,12 +726,6 @@ button.primary-button:disabled {
   min-height: 480px;
 }
 
-.chat.chat-guest {
-  grid-template-columns: 1fr;
-  max-width: 720px;
-  margin: 0 auto;
-}
-
 .chat-sidebar {
   display: flex;
   flex-direction: column;
@@ -669,17 +813,44 @@ button.primary-button:disabled {
   opacity: 0.75;
 }
 
-.chat-guest-note {
-  margin: 0 0 12px;
-  padding: 10px 14px;
-  border-radius: 8px;
-  font-size: 14px;
-  background: color-mix(in srgb, var(--main) 10%, var(--bg));
+/* 비로그인 왼쪽 안내 칸 */
+.chat-guest-title {
+  margin: 0 0 10px;
+  font-weight: bold;
 }
 
-.chat-guest-note a {
+.chat-guest-empty {
+  margin: 0;
+  padding: 14px 10px;
+  border: 1px dashed var(--dot);
+  border-radius: 8px;
+  font-size: 13px;
+  text-align: center;
+  opacity: 0.75;
+}
+
+.chat-guest-benefits {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.chat-guest-side .chat-sidebar-note {
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.chat-guest-side .chat-new {
+  display: block;
+  box-sizing: border-box;
+}
+
+.chat-guest-register {
+  margin-top: 8px;
+  font-size: 13px;
+  text-align: center;
   color: var(--main);
-  font-weight: bold;
 }
 
 .chat-messages {
@@ -721,7 +892,52 @@ button.primary-button:disabled {
 }
 
 .chat-waiting {
-  opacity: 0.7;
+  color: color-mix(in srgb, var(--text) 70%, transparent);
+}
+
+/* 답변 작성 중의 동그란 점 세 개: 0.2초씩 늦게 시작해서 차례로 커지며 켜졌다 꺼짐 */
+.chat-dots {
+  display: inline-flex;
+  gap: 5px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.chat-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--main);
+  animation: chat-dot-blink 1.2s infinite;
+}
+
+.chat-dot:nth-of-type(2) {
+  animation-delay: 0.2s;
+}
+
+.chat-dot:nth-of-type(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes chat-dot-blink {
+  0%,
+  60%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+
+  30% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+/* 움직임 줄이기 설정을 켠 사용자는 애니메이션 없이 */
+@media (prefers-reduced-motion: reduce) {
+  .chat-dot {
+    animation: none;
+  }
 }
 
 .chat-photo {
@@ -746,7 +962,9 @@ button.primary-button:disabled {
   align-items: center;
   gap: 4px;
   margin-top: 6px;
-  padding: 0;
+  margin-left: -6px;
+  padding: 2px 6px;
+  border-radius: 6px;
   border: none;
   background: none;
   color: var(--main);
@@ -761,8 +979,30 @@ button.primary-button:disabled {
 }
 
 .chat-sources summary {
+  display: inline-block;
+  margin-left: -6px;
+  padding: 2px 6px;
+  border-radius: 6px;
   color: var(--main);
   cursor: pointer;
+}
+
+/* 듣기·참고 자료: 마우스를 올리면 옅은 초록 배경 (누를 수 있다는 표시) */
+.chat-listen:hover,
+.chat-sources summary:hover {
+  background: color-mix(in srgb, var(--main) 10%, transparent);
+}
+
+/* 답 위의 "환경부 지침 근거" 배지 */
+.chat-badge {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--main) 12%, var(--bg));
+  color: var(--main);
+  font-size: 12px;
+  font-weight: bold;
 }
 
 .chat-sources ul {
@@ -917,9 +1157,10 @@ button.primary-button:disabled {
 }
 
 .chat-photo-info {
-  margin: 6px 0 0;
-  font-size: 13px;
-  opacity: 0.75;
+  margin: 8px 0 -4px;
+  font-size: 12px;
+  text-align: right;
+  opacity: 0.7;
 }
 
 /* 좁은 화면(휴대폰): 대화 목록을 위로 */
@@ -932,6 +1173,12 @@ button.primary-button:disabled {
 
   .chat-sidebar {
     max-height: 160px;
+  }
+
+  /* 휴대폰에서는 안내를 짧게 (빈 목록·혜택 목록 숨김) */
+  .chat-guest-empty,
+  .chat-guest-benefits {
+    display: none;
   }
 
   .chat-main {

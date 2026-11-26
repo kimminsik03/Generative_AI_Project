@@ -17,12 +17,18 @@ export class ApiError extends Error {
 export async function api<T>(path: string, options: { method?: string; body?: unknown } = {}): Promise<T> {
   // fetch: 브라우저가 서버에 요청을 보내는 기본 함수. 답이 올 때까지 await로 기다린다
   // "/api/..." 요청은 Vite(vite.config.ts의 proxy)가 8000번 파이썬 서버로 넘겨준다
-  const res = await fetch(`/api${path}`, {
-    method: options.method ?? (options.body ? "POST" : "GET"), // 방식을 안 정했으면 body 유무로 결정
-    headers: options.body ? { "Content-Type": "application/json" } : undefined, // "보내는 내용은 JSON이에요"
-    body: options.body ? JSON.stringify(options.body) : undefined, // 객체 → JSON 글자 (undefined인 칸은 빠짐)
-    credentials: "include", // 로그인 쿠키(httpOnly) 같이 보내기 → 서버가 이걸로 누구인지 확인
-  });
+  let res: Response;
+  try {
+    res = await fetch(`/api${path}`, {
+      method: options.method ?? (options.body ? "POST" : "GET"), // 방식을 안 정했으면 body 유무로 결정
+      headers: options.body ? { "Content-Type": "application/json" } : undefined, // "보내는 내용은 JSON이에요"
+      body: options.body ? JSON.stringify(options.body) : undefined, // 객체 → JSON 글자 (undefined인 칸은 빠짐)
+      credentials: "include", // 로그인 쿠키(httpOnly) 같이 보내기 → 서버가 이걸로 누구인지 확인
+    });
+  } catch {
+    // 서버가 꺼져 있거나 인터넷이 끊기면 fetch가 "Failed to fetch"(영어)를 던진다 → 한국어 문구로 바꿈
+    throw new ApiError(0, "서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.");
+  }
 
   // 서버의 답(JSON 글자)을 다시 객체로 바꾼다. JSON이 아니면 null
   const data = await res.json().catch(() => null);
