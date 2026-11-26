@@ -10,6 +10,10 @@
 | 작업할 때마다 | [매일 작업하는 순서](#매일-작업하는-순서) |
 | 막혔을 때 | [자주 막히는 상황](#자주-막히는-상황) |
 
+> [!NOTE]
+> **11/26 기준:** 팀원 작업이 모두 `main`에 합쳐졌고, GitHub의 feature 브랜치(`feature/incheon-map`, `feature/test`)는 지웠습니다. 지금은 `main`만 있습니다.
+> 평소에는 [매일 작업하는 순서](#매일-작업하는-순서)의 ① 최신 코드 받기만 하면 되고, **다시 코드를 고칠 일이 생기면** 아래 순서대로 새 브랜치에서 작업하세요.
+
 > [!IMPORTANT]
 > **우리 팀 규칙**
 > - **팀원(석민):** `main`에서 직접 작업하지 않습니다. 작업마다 `feature/작업이름` 브랜치를 만들고, 끝나면 Pull Request(PR)로 올립니다.
@@ -50,10 +54,9 @@ git switch -c feature/작업이름
 
 | 작업 | 브랜치 이름 예 |
 |---|---|
-| 자판기 자료 | `feature/bins-data` |
-| 햄버거 메뉴 · 자주하는 질문 · 약관 | `feature/menu` |
-| 지도 | `feature/map` |
-| 회원 탈퇴 | `feature/withdraw` |
+| 기능 테스트하다 찾은 버그 고치기 | `feature/fix-지도-정보창` |
+| 내 페이지 문구 고치기 (FAQ·공지·약관) | `feature/faq-text` |
+| 지도 고치기 | `feature/map-fix` |
 
 ✅ VS Code **왼쪽 아래**가 `main` → `feature/작업이름`으로 바뀌면 성공
 
