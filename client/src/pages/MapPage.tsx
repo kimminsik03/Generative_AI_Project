@@ -25,8 +25,8 @@ export default function MapPage() {
     }
 
     const map = new naver.maps.Map(mapRef.current, {
-      center: new naver.maps.LatLng(37.5665, 126.9780),
-      zoom: 11,
+      center: new naver.maps.LatLng(37.49, 126.68),
+      zoom: 10,
     });
 
     const infoWindow = new naver.maps.InfoWindow({
@@ -100,5 +100,41 @@ export default function MapPage() {
     };
   }, []);
 
-  return <div ref={mapRef} className="map" />;
+  return (
+    <div className="map-page">
+      <header className="map-header">
+        <h1>ReBin 회수기 위치 안내</h1>
+        <p>
+          인천 지역의 ReBin 회수기 위치와 현재 적재 상태를 확인할 수 있어요.
+        </p>
+      </header>
+
+      <section className="map-guide card">
+        <h2 className="card-title">적재 상태 안내</h2>
+
+        <div className="map-legend">
+          <div className="map-legend-item">
+            <span className="map-marker map-marker-low" />
+            <span>여유 (0~49%)</span>
+          </div>
+
+          <div className="map-legend-item">
+            <span className="map-marker map-marker-medium" />
+            <span>보통 (50~79%)</span>
+          </div>
+
+          <div className="map-legend-item">
+            <span className="map-marker map-marker-high" />
+            <span>가득 참 (80~100%)</span>
+          </div>
+        </div>
+      </section>
+
+      <div ref={mapRef} className="map" />
+
+      <p className="map-notice">
+        지도에 표시된 마커를 클릭하면 회수기의 이름과 적재율, 현재 상태를 확인할 수 있습니다.
+      </p>
+    </div>
+  );
 }

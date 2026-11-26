@@ -1,0 +1,1240 @@
+﻿[
+    {
+        "idx":  3,
+        "name":  "업사이클에코센터",
+        "address":  "인천광역시 미추홀구 매소홀로290번길 7",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "업사이클에코센터",
+        "region_3":  null,
+        "latitude":  37.4432153,
+        "longitude":  126.6553661,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAB1711007"
+                    ],
+        "display_devices":  [
+                                "NCAB1711007"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  217,
+        "name":  "롯데마트 연수점 1층",
+        "address":  "인천광역시 연수구 청능대로 87",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "롯데마트 연수점 1층",
+        "region_3":  null,
+        "latitude":  37.415082706966125,
+        "longitude":  126.6751674409779,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBL2412001"
+                    ],
+        "display_devices":  [
+                                "SNBL2412001"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  283,
+        "name":  "용현5동 행정복지센터",
+        "address":  "인천광역시 미추홀구 토금북로 60",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "용현5동 행정복지센터",
+        "region_3":  null,
+        "latitude":  37.45256784141033,
+        "longitude":  126.64042483352392,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAG2205002",
+                        "SNBF2609001"
+                    ],
+        "display_devices":  [
+                                "NCAG2205002",
+                                "SNBF2609001"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  284,
+        "name":  "시민협력플랫폼",
+        "address":  "인천광역시 미추홀구 주안동 1556-14",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "시민협력플랫폼",
+        "region_3":  null,
+        "latitude":  37.4547448781228,
+        "longitude":  126.69184459061492,
+        "input_wastes":  [
+                             "캔",
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "NCAG2205003"
+                    ],
+        "display_devices":  [
+                                "NCAG2205003"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  577,
+        "name":  "인천서해구국민체육센터 ",
+        "address":  "인천광역시 서해구 검암동 496",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "인천서해구국민체육센터 ",
+        "region_3":  null,
+        "latitude":  37.56643944177348,
+        "longitude":  126.67822677386314,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2211015",
+                        "SNBI2211016"
+                    ],
+        "display_devices":  [
+                                "SNBI2211015",
+                                "SNBI2211016"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  578,
+        "name":  "검암경서동 행정복지센터",
+        "address":  "인천광역시 서해구 승학로 480",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "검암경서동 행정복지센터",
+        "region_3":  null,
+        "latitude":  37.56437913577151,
+        "longitude":  126.67356386715706,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2211017"
+                    ],
+        "display_devices":  [
+                                "SNBI2211017"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  579,
+        "name":  "인천서해구청",
+        "address":  "인천광역시 서해구 서곶로 307",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "인천서해구청",
+        "region_3":  null,
+        "latitude":  37.54509898514062,
+        "longitude":  126.67642596627168,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2211018",
+                        "SNBI2211019"
+                    ],
+        "display_devices":  [
+                                "SNBI2211018",
+                                "SNBI2211019"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  580,
+        "name":  "연희동행정복지센터",
+        "address":  "인천광역시 서해구 연희동 723",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "연희동행정복지센터",
+        "region_3":  null,
+        "latitude":  37.54909613450352,
+        "longitude":  126.67852767056696,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2211020"
+                    ],
+        "display_devices":  [
+                                "SNBI2211020"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  581,
+        "name":  "석남2동행정복지센터",
+        "address":  "인천광역시 서해구 거북로 116",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "석남2동행정복지센터",
+        "region_3":  null,
+        "latitude":  37.50253323489809,
+        "longitude":  126.67467020670443,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2211021",
+                        "SNBI2211022"
+                    ],
+        "display_devices":  [
+                                "SNBI2211021",
+                                "SNBI2211022"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  583,
+        "name":  "신현원창동 행정복지센터",
+        "address":  "인천광역시 서해구 신현동 294",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "신현원창동 행정복지센터",
+        "region_3":  null,
+        "latitude":  37.51464923234607,
+        "longitude":  126.67214896692832,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2211023"
+                    ],
+        "display_devices":  [
+                                "SNBI2211023"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  585,
+        "name":  "청라문화센터",
+        "address":  "인천광역시 서해구 청라동 106-2",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "청라문화센터",
+        "region_3":  null,
+        "latitude":  37.52469196300186,
+        "longitude":  126.6341709330132,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2211026"
+                    ],
+        "display_devices":  [
+                                "SNBI2211026"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  586,
+        "name":  "청라3동행정복지센터",
+        "address":  "인천광역시 서해구 청라한내로 89",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "청라3동행정복지센터",
+        "region_3":  null,
+        "latitude":  37.533332780511614,
+        "longitude":  126.62705186576632,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2211027"
+                    ],
+        "display_devices":  [
+                                "SNBI2211027"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  587,
+        "name":  "청라1동행정복지센터",
+        "address":  "인천광역시 서해구 청라동 165-5",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "청라1동행정복지센터",
+        "region_3":  null,
+        "latitude":  37.5325383483781,
+        "longitude":  126.65391764772131,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2211028"
+                    ],
+        "display_devices":  [
+                                "SNBI2211028"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  671,
+        "name":  "이마트 계양점",
+        "address":  "인천광역시 계양구 작전동 941",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "이마트 계양점",
+        "region_3":  null,
+        "latitude":  37.53077194346032,
+        "longitude":  126.73668170626765,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2302016",
+                        "SNBI2302015"
+                    ],
+        "display_devices":  [
+                                "SNBI2302016",
+                                "SNBI2302015"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  830,
+        "name":  "방축공영주차장",
+        "address":  "인천광역시 계양구 방축동 113",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "방축공영주차장",
+        "region_3":  null,
+        "latitude":  37.550611251913885,
+        "longitude":  126.73943258275364,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2310007"
+                    ],
+        "display_devices":  [
+                                "SNBI2310007"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  831,
+        "name":  "계산3동행정복지센터",
+        "address":  "인천광역시 계양구 계산동 480-7",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "계산3동행정복지센터",
+        "region_3":  null,
+        "latitude":  37.53775609454397,
+        "longitude":  126.7293365837914,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2310008"
+                    ],
+        "display_devices":  [
+                                "SNBI2310008"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  832,
+        "name":  "거여목체육공원",
+        "address":  "인천광역시 계양구 서운동 215",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "거여목체육공원",
+        "region_3":  null,
+        "latitude":  37.53393605361497,
+        "longitude":  126.75631743956536,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2310009"
+                    ],
+        "display_devices":  [
+                                "SNBI2310009"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  844,
+        "name":  "가정1동행정복지센터",
+        "address":  "인천광역시 서해구 가정로406번길 25",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "가정1동행정복지센터",
+        "region_3":  null,
+        "latitude":  37.521263774991546,
+        "longitude":  126.67585019920874,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2507011",
+                        "SNBI2310019"
+                    ],
+        "display_devices":  [
+                                "SNBI2507011",
+                                "SNBI2310019"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  845,
+        "name":  "녹청자박물관 앞",
+        "address":  "인천광역시 서해구 경서동 737-9",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "녹청자박물관 앞",
+        "region_3":  null,
+        "latitude":  37.55842664077727,
+        "longitude":  126.65561444263707,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2310018"
+                    ],
+        "display_devices":  [
+                                "SNBI2310018"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  933,
+        "name":  "간석4동행정복지센터",
+        "address":  "인천광역시 남동구 벽돌말로19번길 7",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "간석4동행정복지센터",
+        "region_3":  null,
+        "latitude":  37.466467175813534,
+        "longitude":  126.70067567016926,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2403024"
+                    ],
+        "display_devices":  [
+                                "SNBI2403024"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  934,
+        "name":  "구월2동행정복지센터",
+        "address":  "인천광역시 남동구 구월동 23-1",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "구월2동행정복지센터",
+        "region_3":  null,
+        "latitude":  37.45622689074036,
+        "longitude":  126.7132648975749,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2403023"
+                    ],
+        "display_devices":  [
+                                "SNBI2403023"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  935,
+        "name":  "구월3동행정복지센터",
+        "address":  "인천광역시 남동구 문화서로 84",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "구월3동행정복지센터",
+        "region_3":  null,
+        "latitude":  37.45273500843664,
+        "longitude":  126.69683127918276,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2611003",
+                        "SNBI2403022"
+                    ],
+        "display_devices":  [
+                                "SNBI2611003",
+                                "SNBI2403022"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  937,
+        "name":  "남촌도림동행정복지센터",
+        "address":  "인천광역시 남동구 남촌동로 32",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "남촌도림동행정복지센터",
+        "region_3":  null,
+        "latitude":  37.43234338939438,
+        "longitude":  126.71515535048914,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2403028"
+                    ],
+        "display_devices":  [
+                                "SNBI2403028"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  938,
+        "name":  "만수2동행정복지센터",
+        "address":  "인천광역시 남동구 만수서로 46",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "만수2동행정복지센터",
+        "region_3":  null,
+        "latitude":  37.46147913394383,
+        "longitude":  126.73119985419272,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2403025"
+                    ],
+        "display_devices":  [
+                                "SNBI2403025"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  990,
+        "name":  "청라2동행정복지센터",
+        "address":  "인천광역시 서해구 청라동 155-14",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "청라2동행정복지센터",
+        "region_3":  null,
+        "latitude":  37.53246611767682,
+        "longitude":  126.64401557178296,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2404017"
+                    ],
+        "display_devices":  [
+                                "SNBI2404017"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  991,
+        "name":  "가좌4동행정복지센터",
+        "address":  "인천광역시 서해구 가좌동 339",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "가좌4동행정복지센터",
+        "region_3":  null,
+        "latitude":  37.48795436162025,
+        "longitude":  126.683555805783,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2404018"
+                    ],
+        "display_devices":  [
+                                "SNBI2404018"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1019,
+        "name":  "부평구청소년수련관",
+        "address":  "인천광역시 부평구 삼산동 458-2",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "부평구청소년수련관",
+        "region_3":  null,
+        "latitude":  37.50841634098923,
+        "longitude":  126.73994690310904,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2405033"
+                    ],
+        "display_devices":  [
+                                "SNBI2405033"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1020,
+        "name":  "중부동경로당",
+        "address":  "인천광역시 부평구 부평동 104-10",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "중부동경로당",
+        "region_3":  null,
+        "latitude":  37.50063274156,
+        "longitude":  126.73335246507786,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2405034"
+                    ],
+        "display_devices":  [
+                                "SNBI2405034"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1021,
+        "name":  "부평구청",
+        "address":  "인천광역시 부평구 부평대로 168",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "부평구청",
+        "region_3":  null,
+        "latitude":  37.50720392252447,
+        "longitude":  126.72189749563712,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2405035"
+                    ],
+        "display_devices":  [
+                                "SNBI2405035"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1022,
+        "name":  "산곡4동행정복지센터",
+        "address":  "인천광역시 부평구 부흥로173번길 68",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "산곡4동행정복지센터",
+        "region_3":  null,
+        "latitude":  37.501784003278594,
+        "longitude":  126.71140570252484,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2405037"
+                    ],
+        "display_devices":  [
+                                "SNBI2405037"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1023,
+        "name":  "청천2동행정복지센터",
+        "address":  "인천광역시 부평구 마장로410번길 5",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "청천2동행정복지센터",
+        "region_3":  null,
+        "latitude":  37.514732638806585,
+        "longitude":  126.70461723271336,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2405036"
+                    ],
+        "display_devices":  [
+                                "SNBI2405036"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1024,
+        "name":  "일신동행정복지센터",
+        "address":  "인천광역시 부평구 일신동 103",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "일신동행정복지센터",
+        "region_3":  null,
+        "latitude":  37.4845958117277,
+        "longitude":  126.7471046014861,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2405038"
+                    ],
+        "display_devices":  [
+                                "SNBI2405038"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1025,
+        "name":  "부평6동행정복지센터",
+        "address":  "인천광역시 부평구 부평동 663-23",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "부평6동행정복지센터",
+        "region_3":  null,
+        "latitude":  37.48523490186121,
+        "longitude":  126.72659773791368,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2405039"
+                    ],
+        "display_devices":  [
+                                "SNBI2405039"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1026,
+        "name":  "백운역 북광장",
+        "address":  "인천광역시 부평구 십정동 539",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "백운역 북광장",
+        "region_3":  null,
+        "latitude":  37.48427506424446,
+        "longitude":  126.70858141272986,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2405040"
+                    ],
+        "display_devices":  [
+                                "SNBI2405040"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1027,
+        "name":  "십정2동행정복지센터",
+        "address":  "인천광역시 부평구 동암산로33번길 6-7",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "십정2동행정복지센터",
+        "region_3":  null,
+        "latitude":  37.473679895757165,
+        "longitude":  126.70793860496742,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2405041"
+                    ],
+        "display_devices":  [
+                                "SNBI2405041"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1033,
+        "name":  "롯데마트 영종도점 5층",
+        "address":  "인천광역시 영종구 흰바위로 51",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "롯데마트 영종도점 5층",
+        "region_3":  null,
+        "latitude":  37.492670335577024,
+        "longitude":  126.49167965303228,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2405046"
+                    ],
+        "display_devices":  [
+                                "SNBI2405046"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1034,
+        "name":  "영종동행정복지센터",
+        "address":  "인천광역시 영종구 운남서로 100",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "영종동행정복지센터",
+        "region_3":  null,
+        "latitude":  37.49435579366319,
+        "longitude":  126.53159961710725,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2405047"
+                    ],
+        "display_devices":  [
+                                "SNBI2405047"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1035,
+        "name":  "영종도하늘체육공원 2주차장",
+        "address":  "인천광역시 영종구 중산동 1878-3",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "영종도하늘체육공원 2주차장",
+        "region_3":  null,
+        "latitude":  37.48876294080785,
+        "longitude":  126.55733009526344,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2405048"
+                    ],
+        "display_devices":  [
+                                "SNBI2405048"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1036,
+        "name":  "영종2동행정복지센터",
+        "address":  "인천광역시 영종구 중산동 1912-4",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "영종2동행정복지센터",
+        "region_3":  null,
+        "latitude":  37.49939650433976,
+        "longitude":  126.56876836369835,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2405049"
+                    ],
+        "display_devices":  [
+                                "SNBI2405049"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1050,
+        "name":  "부평구노인복지관",
+        "address":  "인천광역시 부평구 삼산동 441-2",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "부평구노인복지관",
+        "region_3":  null,
+        "latitude":  37.51121617656042,
+        "longitude":  126.73386621260816,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2405053"
+                    ],
+        "display_devices":  [
+                                "SNBI2405053"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1071,
+        "name":  "개항동행정복지센터",
+        "address":  "인천광역시 제물포구 차이나타운로44번길 13-2",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "개항동행정복지센터",
+        "region_3":  null,
+        "latitude":  37.47532870508304,
+        "longitude":  126.61860986594054,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2406016"
+                    ],
+        "display_devices":  [
+                                "SNBI2406016"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1072,
+        "name":  "동인천동행정복지센터",
+        "address":  "인천광역시 제물포구 전동 2-1",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "동인천동행정복지센터",
+        "region_3":  null,
+        "latitude":  37.476703557938144,
+        "longitude":  126.62876924820507,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2406017"
+                    ],
+        "display_devices":  [
+                                "SNBI2406017"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1073,
+        "name":  "이마트 동인천점 4층",
+        "address":  "인천광역시 제물포구 신생동 38",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "이마트 동인천점 4층",
+        "region_3":  null,
+        "latitude":  37.46641082784514,
+        "longitude":  126.62845277401756,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2406018"
+                    ],
+        "display_devices":  [
+                                "SNBI2406018"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1140,
+        "name":  "효성동재활용동네마당",
+        "address":  "인천광역시 계양구 효성동 153-12",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "효성동재활용동네마당",
+        "region_3":  null,
+        "latitude":  37.52885018060764,
+        "longitude":  126.70869940293528,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2408029"
+                    ],
+        "display_devices":  [
+                                "SNBI2408029"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1141,
+        "name":  "작전동재활용동네마당",
+        "address":  "인천광역시 계양구 작전동 71-5",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "작전동재활용동네마당",
+        "region_3":  null,
+        "latitude":  37.53376756483752,
+        "longitude":  126.73060119876205,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2408030"
+                    ],
+        "display_devices":  [
+                                "SNBI2408030"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1142,
+        "name":  "동양동재활용동네마당",
+        "address":  "인천광역시 계양구 동양동 643",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "동양동재활용동네마당",
+        "region_3":  null,
+        "latitude":  37.56348932836857,
+        "longitude":  126.75334630538671,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2408031"
+                    ],
+        "display_devices":  [
+                                "SNBI2408031"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1143,
+        "name":  "귤현동재활용동네마당",
+        "address":  "인천광역시 계양구 귤현동 512",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "귤현동재활용동네마당",
+        "region_3":  null,
+        "latitude":  37.56945263026254,
+        "longitude":  126.74636519450884,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2408032"
+                    ],
+        "display_devices":  [
+                                "SNBI2408032"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1144,
+        "name":  "장기동재활용동네마당",
+        "address":  "인천광역시 계양구 장기동 176",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "장기동재활용동네마당",
+        "region_3":  null,
+        "latitude":  37.57788156971648,
+        "longitude":  126.73116686819192,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2408033"
+                    ],
+        "display_devices":  [
+                                "SNBI2408033"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1255,
+        "name":  "가좌청소년센터",
+        "address":  "인천광역시 서해구 원적로7번길 12",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "가좌청소년센터",
+        "region_3":  null,
+        "latitude":  37.48793029938376,
+        "longitude":  126.67881258027737,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2404019"
+                    ],
+        "display_devices":  [
+                                "SNBI2404019"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1310,
+        "name":  "산곡3동행정복지센터",
+        "address":  "인천광역시 부평구 경원대로 1269-2",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "산곡3동행정복지센터",
+        "region_3":  null,
+        "latitude":  37.49076475099651,
+        "longitude":  126.70957670665103,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2503013"
+                    ],
+        "display_devices":  [
+                                "SNBI2503013"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1311,
+        "name":  "갈산2동행정복지센터",
+        "address":  "인천광역시 부평구 주부토로 173",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "갈산2동행정복지센터",
+        "region_3":  null,
+        "latitude":  37.51068421077717,
+        "longitude":  126.72582347903796,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2503014"
+                    ],
+        "display_devices":  [
+                                "SNBI2503014"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1373,
+        "name":  "만수6동행정복지센터",
+        "address":  "인천광역시 남동구 만수동 1020",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "만수6동행정복지센터",
+        "region_3":  null,
+        "latitude":  37.44355917399432,
+        "longitude":  126.7377249944924,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2403026"
+                    ],
+        "display_devices":  [
+                                "SNBI2403026"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1393,
+        "name":  "연안동행정복지센터",
+        "address":  "인천광역시 제물포구 항동7가 58-84",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "연안동행정복지센터",
+        "region_3":  null,
+        "latitude":  37.452955561579415,
+        "longitude":  126.60455102982476,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2507013"
+                    ],
+        "display_devices":  [
+                                "SNBI2507013"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1394,
+        "name":  "월남촌 사랑마을",
+        "address":  "인천광역시 제물포구 도원서길 94",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "월남촌 사랑마을",
+        "region_3":  null,
+        "latitude":  37.46972124972584,
+        "longitude":  126.63763246879992,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2507012"
+                    ],
+        "display_devices":  [
+                                "SNBI2507012"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1408,
+        "name":  "눈돌공원",
+        "address":  "인천광역시 영종구 운서동 2905",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "눈돌공원",
+        "region_3":  null,
+        "latitude":  37.48445991511687,
+        "longitude":  126.50924341148732,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2508012"
+                    ],
+        "display_devices":  [
+                                "SNBI2508012"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1409,
+        "name":  "영종복합문화센터",
+        "address":  "인천광역시 영종구 찬들로 151",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "영종복합문화센터",
+        "region_3":  null,
+        "latitude":  37.480452572661385,
+        "longitude":  126.53196906574964,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2508013"
+                    ],
+        "display_devices":  [
+                                "SNBI2508013"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1516,
+        "name":  "남동구 논현2동 행정복지센터",
+        "address":  "인천광역시 남동구 논현고잔로 248",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "남동구 논현2동 행정복지센터",
+        "region_3":  null,
+        "latitude":  37.40421456789516,
+        "longitude":  126.7164619084804,
+        "input_wastes":  [
+                             "투명 페트",
+                             "캔"
+                         ],
+        "devices":  [
+                        "SNIC2503001",
+                        "SNBI2403027"
+                    ],
+        "display_devices":  [
+                                "SNIC2503001",
+                                "SNBI2403027"
+                            ],
+        "image_url":  null
+    },
+    {
+        "idx":  1731,
+        "name":  "K-water 아라뱃길지사",
+        "address":  "인천광역시 서해구 정서진1로 41",
+        "address_detail":  null,
+        "region_1":  "인천광역시",
+        "region_2":  "K-water 아라뱃길지사",
+        "region_3":  null,
+        "latitude":  37.55840532818313,
+        "longitude":  126.6076330563064,
+        "input_wastes":  [
+                             "투명 페트"
+                         ],
+        "devices":  [
+                        "SNBI2607001"
+                    ],
+        "display_devices":  [
+                                "SNBI2607001"
+                            ],
+        "image_url":  null
+    }
+]
