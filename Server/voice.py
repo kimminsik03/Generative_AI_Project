@@ -7,6 +7,7 @@
 """
 
 import logging
+import re
 
 from fastapi import APIRouter, File, HTTPException, Request, Response, UploadFile
 from openai import OpenAIError
@@ -42,6 +43,18 @@ TTS_INSTRUCTIONS = """목소리: 에너지 넘치고 경쾌하며 힘을 북돋�
 
 
 # TTS로 들어오는 값 검사 (1단계 ChatBody와 같은 방식). 읽을 글자 1~1000자 (비용이 글자 수에 비례)
+# 괄호와 그 안의 글자: "ReBin(리빈)" → "ReBin". 답에 "(리빈)", "(1개 10P)" 같은 보충 설명이 있으면 두 번 읽혀서 뺀다 (11/26)
+PAREN_RE = re.compile(r"\s*[(（][^()（）]*[)）]")
+# 숫자 바로 뒤의 P(포인트 단위): "480P", "1,000 P" → "480포인트". 뒤에 영어가 이어지면(예: 1PET) 단위가 아니라 그대로 둔다 (11/26)
+POINT_RE = re.compile(r"(?<=\d)\s?P(?![A-Za-z])")
+
+
+def speakable(text: str) -> str:
+    """TTS로 읽을 글자. 괄호 부분을 빼고(비면 원래 글자), 숫자 뒤의 P는 "포인트"로 읽게 바꾼다."""
+    cleaned = PAREN_RE.sub("", text).strip() or text
+    return POINT_RE.sub("포인트", cleaned)
+
+
 class TtsBody(BaseModel):
     text: str = Field(min_length=1, max_length=TTS_TEXT_MAX)
 
@@ -109,7 +122,7 @@ def text_to_speech(body: TtsBody, request: Request, response: Response):
         result = client.audio.speech.create(
             model=TTS_MODEL,  # gpt-4o-mini-tts (ai.py)
             voice=TTS_VOICE,  # 목소리(사람): "cedar" (ai.py)
-            input=body.text,  # 읽을 글자
+            input=speakable(body.text),  # 읽을 글자 (괄호 안 보충 설명은 빼고)
             instructions=TTS_INSTRUCTIONS,  # 말투 지시 (위의 활기찬 말투). 목소리와 따로 정할 수 있다
             response_format="mp3",  # mp3 파일로 받기
         )

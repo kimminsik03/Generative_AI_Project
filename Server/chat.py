@@ -2,7 +2,8 @@
 
 흐름: 질문(+사진) → 로그인 확인 → 사진이면 하루 개수·포인트 확인
       → 이전 대화(DB) + 질문으로 OpenAI 호출
-      → 모델이 "자판기 정보가 필요하다"고 하면 서버가 find_nearby_bins() 실행 (function calling)
+      → 모델이 "자판기 정보·내 포인트가 필요하다"고 하면 서버가 함수 실행 (function calling: get_nearby_bins, get_my_points)
+      → 쓴 함수에 따라 서버가 자판기 카드(bins)와 이동 버튼(links)을 정해 화면에 보냄
       → 답변 성공 후 사진 기록(포인트 차감) → 대화 저장 → 사용자당 대화 10개 넘으면 오래된 것 삭제
 - 로그인 사용자: 대화를 DB에 저장한다(최대 10개). 이전 대화는 서버가 DB에서 꺼낸다. (본인 대화만, 조작 불가)
 - 비로그인 사용자: 대화 하나만. DB에 저장하지 않고, 화면이 그 대화의 최근 메시지(history)를 같이 보낸다.
@@ -19,7 +20,7 @@ import binascii
 import json
 import logging
 import re
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from typing import Literal
 
 from fastapi import APIRouter, HTTPException, Request, Response
@@ -29,14 +30,16 @@ from pydantic import BaseModel, Field
 import rag
 from ai import CHAT_MODEL, client
 from auth import copy_cookies, get_current_user, get_optional_user
-from bins import COLLECT_TIME, find_nearby_bins
+from bins import COLLECT_HOUR, COLLECT_TIME, find_nearby_bins, next_collect_time
 from db import supabase
 from guest_limit import check_guest_limit
+from kst import KST, today_start
 from points import get_balance
+from recycle import DAILY_LIMIT, ITEM_NAMES, MAX_QUANTITY, POINTS, today_count
+from redeem import REDEEM_MAX, REDEEM_MIN
 
 router = APIRouter(prefix="/api/chat", tags=["chat"])
 log = logging.getLogger("uvicorn.error")
-KST = timezone(timedelta(hours=9))
 
 MESSAGE_MAX = 500  # 질문 최대 글자 수
 CONTEXT_MESSAGES = 10  # OpenAI에 같이 보내는 이전 메시지 개수
@@ -65,7 +68,10 @@ SYSTEM_PROMPT = """너는 재활용 웹사이트 'ReBin(리빈)'의 분리배출
 [답할 수 있는 주제]
 1. 분리배출 방법: 재활용품(페트병, 캔, 유리병, 종이, 비닐, 스티로폼 등), 음식물 쓰레기, 위험 물품(건전지, 형광등, 깨진 유리, 약 등)
 2. 근처 ReBin 자판기의 위치와 찬 정도
-3. ReBin 이용 방법: 자판기 앞에서 '인증' 버튼으로 본인 확인 후 페트병·캔·유리병을 넣으면 포인트가 쌓인다.
+3. ReBin 이용 방법: 자판기 앞에서 '인증' 버튼으로 본인 확인 후 페트병·캔을 넣으면 포인트가 쌓인다. (페트병 1개 10P, 캔 1개 15P)
+   ReBin 자판기는 페트병과 캔만 받는다. 유리병은 자판기에 넣을 수 없으니 분리배출 방법(재활용품 배출)으로 안내한다.
+4. 내 포인트: 보유 포인트, 적립·사용 합계, 최근 적립, 오늘 인증 횟수, 환전 가능 여부
+5. ReBin 포인트 제도: 포인트 가치, 적립 기준, 쓰는 곳(환전, 사진 질문). 아래 [포인트 제도]대로만 답한다.
 
 [사진]
 - 사용자가 사진을 올리면 사진 속 물건이 무엇인지 먼저 말하고, 분리배출 방법을 알려 준다.
@@ -75,17 +81,41 @@ SYSTEM_PROMPT = """너는 재활용 웹사이트 'ReBin(리빈)'의 분리배출
 [규칙]
 - 위 주제와 관계없는 질문(날씨, 수학, 코딩, 잡담 등)에는 답하지 말고
   "저는 분리배출과 ReBin 자판기 관련 질문만 도와드릴 수 있어요."라고만 답한다.
+- ReBin 서비스 자체에 대한 질문(포인트, 적립 한도, 인증, 환전, 회원, 자판기 이용 규칙 등)은 관계없는 질문이 아니다. 거절하지 말고
+  아래 [포인트 제도]와 위 규칙에 있는 내용으로 답한다. 거기에 없는 내용이면 지어내지 말고 "아직 정해진 기준이 없어요"라고 답한다.
 - 자기소개를 묻거나("너는 누구야", "뭘 할 수 있어?") 인사하면 잡담으로 보지 말고, 리빈봇이라고 소개한 뒤 할 수 있는 일
   (분리배출 방법 안내, 사진으로 묻기(로그인 필요), 가까운 자판기의 찬 정도·수거 시간, 포인트 쌓는 방법)을 짧게 알려 준다.
 - 자판기 위치·찬 정도·가까운 자판기를 물으면 반드시 get_nearby_bins 함수를 호출해서 받은 정보로만 답한다. 자판기 정보를 지어내지 않는다.
+- 내 포인트·적립 내역·환전 가능 여부를 물으면 반드시 get_my_points 함수를 호출해서 받은 정보로만 답한다. 포인트를 지어내지 않는다.
+  결과의 logged_in이 false면 로그인하면 확인할 수 있다고만 안내한다. 환전은 redeem_min 포인트 이상부터 가능하다.
+- 화면이 답 아래에 [인증하러 가기], [포인트 내역 보기] 같은 이동 버튼을 따로 보여 주므로, 답에 주소(URL)나 링크를 쓰지 않는다.
+- 자판기마다 운영 시간(hours), 지금 운영 중인지(open_now), 받는 품목(accepts), 1인당 하루 개수(daily_limit)가 다르다. 결과에 있는 값으로만 안내하고, 운영 종료인 곳은 지금 이용할 수 없다고 알려 준다.
 - 찬 정도(fill_level)는 0~100%이고 "OO% 참"으로 말한다. 80% 이상이면 곧 가득 찬다고 알려 준다. 100%면 이용할 수 없다고 알려 준다.
 - 위치 정보가 없어 거리를 모르면, 위치 권한을 허용하면 가까운 순서로 알려 줄 수 있다고 안내한다.
-- 자판기 수거 시간은 get_nearby_bins 결과의 collect_time(모든 자판기 공통)과 today(오늘 요일)를 보고 다음 수거가 언제인지 안내한다.
+- 자판기 수거 시간은 get_nearby_bins 결과의 collect_time(모든 자판기 공통)이고, 다음 수거는 결과의 next_collect를 그대로 말한다. 요일을 직접 계산하지 않는다.
 - [참고 자료]가 함께 오면 질문과 관련된 항목만 근거로 답하고, 관련 없는 항목은 무시한다. 자료에 없는 내용은 지어내지 않는다.
 - 자료에 없고 지역마다 기준이 다른 항목(음식물 쓰레기 배출 방식, 대형폐기물, 종량제 봉투 등)일 때만
   "자세한 기준은 사는 지역 구청·주민센터 안내를 확인해 주세요."라고 덧붙인다.
 - 한국어로, 쉽고 짧게(5문장 이내) 답한다. 단계가 있으면 "1." 같은 번호 목록을 쓴다.
 - 화면이 마크다운을 지원하지 않으므로 **굵게**, # 제목, 표 같은 마크다운 기호는 쓰지 않는다.
+"""
+
+# 포인트 제도 (11/26). 숫자는 코드 상수에서 가져온다 → 규칙을 바꾸면 챗봇 안내도 자동으로 같이 바뀐다
+# "1포인트는 얼마야?", "포인트로 뭘 할 수 있어?" 같은 질문에 답하려고 시스템 프롬프트 뒤에 붙인다
+SYSTEM_PROMPT += f"""
+[포인트 제도]
+- 1P는 1원 가치다.
+- 적립: 자판기에서 인증 후 넣으면 페트병 1개 {POINTS["pet"]}P, 캔 1개 {POINTS["can"]}P. 인증은 하루 {DAILY_LIMIT}회까지.
+- 쓰는 곳 1) 환전: {REDEEM_MIN:,}P 이상부터 1P 단위로 신청하고, 1P = 1원으로 바꾼다. 신청하면 포인트가 바로 차감된다. 홈 화면 포인트 줄의 '환전하기'에서 신청한다.
+- 쓰는 곳 2) 리빈봇 사진 질문: 하루 {PHOTO_FREE_PER_DAY}장까지 무료, 그 뒤 1장에 {PHOTO_COST}P, 하루 최대 {PHOTO_DAILY_MAX}장. (로그인 필요)
+- 지금은 시연용 서비스라 환전해도 실제로 입금되지는 않는다. 실제 입금·계좌·현금 수령을 물을 때만 이 점을 알려 준다.
+- 한도: 보유할 수 있는 포인트에는 최대 한도가 없다(계속 쌓인다). 대신 적립에는 하루 제한이 있다.
+  인증은 하루 {DAILY_LIMIT}회, 한 번에 최대 {MAX_QUANTITY}개. 자판기마다 1인당 하루 넣을 수 있는 개수(50·100·200개 중 하나)가 따로 있어서
+  지도에서 자판기를 누르면 볼 수 있다. 환전은 한 번에 최대 {REDEEM_MAX:,}P까지 신청할 수 있다.
+  최대 몇 포인트까지 쌓을 수 있는지 물으면 "보유 한도는 없다"와 함께 위 하루 적립 제한도 같이 알려 준다.
+- 회원 탈퇴: 마이페이지 → 내 정보 관리 맨 아래에서 비밀번호를 확인하고 탈퇴한다. 탈퇴하면 보유 포인트, 적립·환전 내역, 리빈봇 대화가 모두 삭제되고 되돌릴 수 없다.
+  포인트가 남아 있으면 탈퇴 전에 환전을 먼저 신청하라고 안내한다.
+- 여기에 없는 사용처(상품권, 기프티콘, 기부 등)는 지어내지 말고, 지금은 환전과 사진 질문에만 쓸 수 있다고 답한다.
 """
 
 # RAG로 찾은 자료 앞에 붙이는 설명 (build_messages에서 사용)
@@ -112,7 +142,16 @@ TOOLS = [
             # → 모델이 좌표를 지어내지 못하게, 위치는 화면이 보낸 body.lat·body.lng를 서버가 직접 쓴다
             "parameters": {"type": "object", "properties": {}, "additionalProperties": False},
         },
-    }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "get_my_points",
+            "description": "로그인한 사용자의 보유 포인트, 적립·사용 합계, 최근 적립 3건, 오늘 인증 횟수, 환전 가능 여부를 가져온다.",
+            # 이것도 비워 둠 → 누구의 포인트인지는 모델이 아니라 서버가 로그인 세션으로 정한다 (남의 포인트 조회 불가)
+            "parameters": {"type": "object", "properties": {}, "additionalProperties": False},
+        },
+    },
 ]
 
 
@@ -143,11 +182,6 @@ class ChatBody(BaseModel):
 
 
 # ---------- 공용 함수 ----------
-def today_start() -> str:
-    """오늘 한국 시간 0시 (ISO 문자열)"""
-    return datetime.now(KST).replace(hour=0, minute=0, second=0, microsecond=0).isoformat()
-
-
 def photo_today_count(user_id: str) -> int:
     res = (
         supabase.table("photo_uploads")
@@ -273,12 +307,28 @@ def build_messages(history: list[dict], message: str, image: str | None, context
     return messages
 
 
+def next_collect_label() -> str:
+    """다음 수거 시각을 "오늘(수요일) 오전 10시" / "내일(금요일) 오전 10시" / "11월 30일(일요일) 오전 10시"로"""
+    now = datetime.now(KST)
+    collect = next_collect_time(now)
+    weekday = WEEKDAYS[collect.weekday()] + "요일"
+    days = (collect.date() - now.date()).days
+    if days == 0:
+        day = f"오늘({weekday})"
+    elif days == 1:
+        day = f"내일({weekday})"
+    else:
+        day = f"{collect.month}월 {collect.day}일({weekday})"
+    return f"{day} 오전 {COLLECT_HOUR}시"
+
+
 def get_nearby_bins(lat: float | None, lng: float | None) -> str:
     """function calling으로 모델이 요청하면 실행. 결과는 JSON 문자열로 모델에게 돌려준다.
 
     결과 예: {"location_known": true,
-              "collect_time": "월·수·금·일 오전 10시", "today": "목요일",
-              "bins": [{"name": "[테스트] 서울시청 광장", "fill_level": 55, "distance_km": 0.02}, ...]}
+              "collect_time": "월·수·금·일 오전 10시", "today": "목요일", "next_collect": "내일(금요일) 오전 10시",
+              "bins": [{"id": 34, "name": "업사이클에코센터", "address": "인천광역시 ...", "fill_level": 55, "distance_km": 0.02}, ...]}
+    id는 모델이 쓰지 않지만, answer()가 화면에 [지도에서 보기] 링크를 만들 때 쓴다.
     """
     # 홈 화면 "가까운 자판기"와 같은 함수를 재사용 (bins.py). DB 조회 + 거리 계산 + 가까운 순 3곳
     bins = find_nearby_bins(lat, lng, NEARBY_LIMIT)
@@ -288,10 +338,24 @@ def get_nearby_bins(lat: float | None, lng: float | None) -> str:
         "location_known": lat is not None and lng is not None,
         # 수거 시간(모든 자판기 공통)과 오늘 요일. 모델은 날짜를 모르므로 요일을 같이 알려 준다
         "collect_time": COLLECT_TIME,
-        "today": WEEKDAYS[datetime.now().weekday()] + "요일",
-        # 모델이 답하는 데 필요한 칸만 고른다 (id, lat, lng는 빼서 보내는 글자·비용을 줄임)
+        "today": WEEKDAYS[datetime.now(KST).weekday()] + "요일",
+        # 다음 수거 시각은 서버가 계산해서 문장으로 준다 (모델이 요일을 계산하다 틀린 적이 있어서, 11/26)
+        "next_collect": next_collect_label(),
+        # 모델이 답하는 데 필요한 칸만 고른다 (lat, lng는 빼서 보내는 글자·비용을 줄임)
+        # address는 DB에 칸이 있을 때만 값이 있다 (없으면 None)
         "bins": [
-            {"name": b["name"], "fill_level": b["fill_level"], "distance_km": b["distance_km"]}
+            {
+                "id": b["id"],
+                "name": b["name"],
+                "address": b.get("address"),
+                "fill_level": b["fill_level"],
+                "distance_km": b["distance_km"],
+                # 운영 정보 (11/26): 운영 시간 문구, 지금 운영 중인지, 받는 품목(한글), 1인당 하루 개수
+                "hours": b["hours"],
+                "open_now": b["open_now"],
+                "accepts": [ITEM_NAMES.get(t, t) for t in b["accepts"]],
+                "daily_limit": b["daily_limit"],
+            }
             for b in bins
         ],
     }
@@ -299,19 +363,66 @@ def get_nearby_bins(lat: float | None, lng: float | None) -> str:
     return json.dumps(result, ensure_ascii=False)
 
 
-def run_tool(name: str, body: ChatBody) -> str:
-    """모델이 부른 함수를 실행한다. 위치는 모델이 아니라 요청 값(body)에서 가져온다.
+def get_my_points(user_id: str | None) -> str:
+    """function calling: 내 포인트. user_id는 로그인 세션에서 온 값(요청 값 아님). 비로그인이면 None.
+
+    결과 예: {"logged_in": true, "balance": 480, "earned": 1480, "spent": 1000,
+              "recent": [{"item": "페트병", "quantity": 4, "points": 40, "bin": "...", "date": "11-26"}, ...],
+              "today_count": 1, "daily_limit": 5, "redeem_min": 1000, "can_redeem": false}
+    """
+    if user_id is None:
+        return json.dumps({"logged_in": False}, ensure_ascii=False)
+
+    # 보유·적립·사용 합계는 포인트 내역 화면과 같은 함수 (points.py)
+    balance = get_balance(user_id)
+    # 최근 적립 3건 (자판기 이름은 bins와 이어서 가져옴)
+    logs = (
+        supabase.table("recycle_logs")
+        .select("item_type, quantity, points, created_at, bins(name)")
+        .eq("user_id", user_id)
+        .order("created_at", desc=True)
+        .limit(3)
+        .execute()
+        .data
+    )
+    recent = [
+        {
+            "item": ITEM_NAMES.get(log["item_type"], log["item_type"]),
+            "quantity": log["quantity"],
+            "points": log["points"],
+            "bin": (log.get("bins") or {}).get("name"),
+            "date": datetime.fromisoformat(log["created_at"]).astimezone(KST).strftime("%m-%d"),
+        }
+        for log in logs
+    ]
+    result = {
+        "logged_in": True,
+        **balance,
+        "recent": recent,
+        "today_count": today_count(user_id),
+        "daily_limit": DAILY_LIMIT,
+        "redeem_min": REDEEM_MIN,
+        "can_redeem": balance["balance"] >= REDEEM_MIN,
+    }
+    return json.dumps(result, ensure_ascii=False)
+
+
+def run_tool(name: str, body: ChatBody, user_id: str | None) -> str:
+    """모델이 부른 함수를 실행한다. 위치·사용자는 모델이 아니라 요청 값(body)과 로그인 세션에서 가져온다.
 
     name: 모델이 요청한 함수 이름 (TOOLS의 "name")
     body: 화면이 보낸 값. 위치는 여기서 꺼낸다 → 모델이 원하는 좌표가 아니라 사용자의 실제 위치만 쓴다
+    user_id: 로그인 세션의 사용자 (비로그인 None) → 본인 포인트만 조회된다
     """
     if name == "get_nearby_bins":
         return get_nearby_bins(body.lat, body.lng)
+    if name == "get_my_points":
+        return get_my_points(user_id)
     # 모르는 이름이면 실행하지 않고 오류 표시만 돌려준다 (함수를 추가하면 위에 if를 하나 더)
     return json.dumps({"error": "unknown function"})
 
 
-def ask_model(messages: list[dict], body: ChatBody) -> str:
+def ask_model(messages: list[dict], body: ChatBody, user_id: str | None) -> str:
     """OpenAI 호출. 모델이 함수를 부르면 실행해서 결과를 붙이고 다시 묻는다.
 
     기본 질문(분리배출 방법 등)은 반복문을 한 번만 돈다: OpenAI에 묻기 → 답 받기 → 돌려주기.
@@ -340,7 +451,7 @@ def ask_model(messages: list[dict], body: ChatBody) -> str:
         messages.append(reply.model_dump(exclude_none=True))
         # (나) 요청한 함수마다(보통 1개) 서버가 실제로 실행하고
         for call in reply.tool_calls:
-            result = run_tool(call.function.name, body)
+            result = run_tool(call.function.name, body, user_id)
             # (다) 실행 결과를 대화에 붙인다
             #     role "tool" = 함수 실행 결과 (system·user·assistant 다음 네 번째 역할)
             #     tool_call_id = 이 결과가 어느 요청에 대한 답인지 이어 주는 번호
@@ -353,14 +464,14 @@ def ask_model(messages: list[dict], body: ChatBody) -> str:
     return "답변을 만들지 못했어요. 다시 질문해 주세요."
 
 
-def ask_model_safely(messages: list[dict], body: ChatBody) -> str:
+def ask_model_safely(messages: list[dict], body: ChatBody, user_id: str | None) -> str:
     """ask_model + 오류 처리. 오류 원문은 서버 로그에만 남긴다.
 
     오류 원문(키가 틀림, OpenAI 장애 내용 등)을 화면에 그대로 보내면 내부 정보가 노출된다.
     그래서 원문은 서버 터미널에만 기록하고, 화면에는 정해 둔 한국어 문구(ERROR_MESSAGE)만 보낸다.
     """
     try:
-        return ask_model(messages, body)
+        return ask_model(messages, body, user_id)
     except OpenAIError:  # OpenAI 쪽 문제: 키 없음·틀림, OpenAI 서버 장애, 인터넷 끊김 등
         log.exception("OpenAI 호출 실패")  # 원문은 서버 터미널에만
         raise HTTPException(503, ERROR_MESSAGE)  # 503 = "지금 서비스를 쓸 수 없음"
@@ -369,21 +480,68 @@ def ask_model_safely(messages: list[dict], body: ChatBody) -> str:
         raise HTTPException(500, ERROR_MESSAGE)  # 500 = "서버 내부 오류"
 
 
-def answer(history: list[dict], message: str, image: str | None, body: ChatBody) -> tuple[str, list[dict]]:
-    """RAG 검색 → OpenAI 묶음 만들기 → 묻기. (답 글자, 화면에 보여줄 출처 목록)을 돌려준다.
+def tool_results(messages: list[dict]) -> dict[str, dict]:
+    """이번 답에서 실행한 함수들의 결과. {함수 이름: 결과 dict}
 
-    로그인·비로그인 모두 이 함수로 답을 만든다.
+    messages에는 (가) 모델의 함수 요청(assistant, tool_calls)과 (다) 실행 결과(tool)가 붙어 있다.
+    결과 쪽에는 함수 이름이 없어서, 요청의 id(tool_call_id)로 이름을 찾아 잇는다.
+    """
+    names = {}
+    for m in messages:
+        for call in m.get("tool_calls") or []:
+            names[call["id"]] = call["function"]["name"]
+    results = {}
+    for m in messages:
+        if m.get("role") == "tool":
+            results[names.get(m["tool_call_id"], "")] = json.loads(m["content"])
+    return results
+
+
+def make_links(results: dict[str, dict], logged_in: bool) -> list[dict]:
+    """쓴 함수에 따라 말풍선 아래 이동 버튼을 정한다. 링크는 모델이 아니라 서버가 정한다 → 없는 주소가 나오지 않는다.
+
+    자판기 질문: 로그인 [인증하러 가기] / 비로그인 [로그인하기]  (각 자판기의 [지도에서 보기]는 bins 카드)
+    포인트 질문: 로그인 [포인트 내역 보기] + 환전 가능하면 [환전하기] / 비로그인 [로그인하기]
+    """
+    links = []
+    if "get_nearby_bins" in results:
+        if logged_in:
+            links.append({"label": "인증하러 가기", "to": "/recycle"})
+        else:
+            links.append({"label": "로그인하기", "to": "/login"})
+    points = results.get("get_my_points")
+    if points is not None:
+        if points.get("logged_in"):
+            links.append({"label": "포인트 내역 보기", "to": "/points"})
+            if points.get("can_redeem"):
+                links.append({"label": "환전하기", "to": "/redeem"})
+        elif not any(link["to"] == "/login" for link in links):
+            links.append({"label": "로그인하기", "to": "/login"})
+    return links
+
+
+def answer(history: list[dict], message: str, image: str | None, body: ChatBody, user_id: str | None) -> dict:
+    """RAG 검색 → OpenAI 묶음 만들기 → 묻기.
+
+    돌려주는 값: {"reply": 답 글자, "sources": 출처, "bins": 안내한 자판기, "links": 이동 버튼}
+    로그인·비로그인 모두 이 함수로 답을 만든다. (user_id: 비로그인이면 None)
     """
     # ① 지침에서 비슷한 항목 찾기 (rag.py). 사진 질문은 글자가 "사진 속 물건은..."뿐이라 검색하지 않는다
     docs = [] if image else rag.search(history, message)
     # ② [규칙 + 참고 자료 + 이전 대화 + 질문] 묶음 만들기
     messages = build_messages(history, message, image, rag.format_context(docs))
-    # ③ OpenAI에 묻기 (자판기 질문이면 이 안에서 function calling)
-    reply = ask_model_safely(messages, body)
-    # ④ 자판기 함수를 썼으면(messages에 role "tool"이 붙어 있음) 지침과 관계없는 답이므로 출처를 뺀다
-    used_tool = any(m.get("role") == "tool" for m in messages)
-    sources = [] if used_tool else rag.source_list(docs)
-    return reply, sources
+    # ③ OpenAI에 묻기 (자판기·포인트 질문이면 이 안에서 function calling)
+    reply = ask_model_safely(messages, body, user_id)
+    # ④ 함수를 썼으면(자판기·포인트) 지침과 관계없는 답이므로 출처를 뺀다
+    results = tool_results(messages)
+    sources = [] if results else rag.source_list(docs)
+    # ⑤ 함수 결과 → 화면의 자판기 카드(bins)와 이동 버튼(links). 둘 다 저장하지 않는다
+    return {
+        "reply": reply,
+        "sources": sources,
+        "bins": results.get("get_nearby_bins", {}).get("bins", []),
+        "links": make_links(results, user_id is not None),
+    }
 
 
 def save_turn(user_id: str, conversation_id: int | None, message: str, image: str | None, reply: str) -> dict:
@@ -480,9 +638,9 @@ def chat(body: ChatBody, request: Request, response: Response):
         #     ("system" 끼워 넣기, 너무 긴 대화는 ChatBody·ChatTurn 검사에서 이미 막힘)
         history = [{"role": t.role, "content": t.content, "has_image": False} for t in body.history]
         # (4) 여기부터는 로그인과 똑같이 묻는다 (사진 없음 → None). RAG 검색, 자판기 function calling도 동작
-        reply, sources = answer(history, message, None, body)
+        result = answer(history, message, None, body, None)
         # (5) 저장 없이 바로 응답. conversation이 None이라 화면은 대화 번호를 기억하지 않는다
-        return {"reply": reply, "conversation": None, "photo": None, "sources": sources}
+        return {**result, "conversation": None, "photo": None}
 
     # ↓ 사진 검사 (5단계에서 설명)
     photo_cost = 0
@@ -497,7 +655,8 @@ def chat(body: ChatBody, request: Request, response: Response):
         history = recent_messages(body.conversation_id)
 
     # (다)(라) RAG 검색 → [규칙 + 참고 자료 + 이전 대화 + 이번 질문] → OpenAI에 묻기 (오류면 503/500으로 멈춤)
-    reply, sources = answer(history, message, body.image, body)
+    result = answer(history, message, body.image, body, user.id)
+    reply = result["reply"]
 
     # (마) 질문과 답을 DB에 저장 (3단계에서 설명)
     try:
@@ -510,12 +669,12 @@ def chat(body: ChatBody, request: Request, response: Response):
         raise HTTPException(500, ERROR_MESSAGE)
 
     # (바) 화면에 돌려주기. FastAPI가 이 dict를 JSON 글자로 바꿔서 보낸다
-    #   → 화면의 send()에서 res.reply, res.conversation, res.photo, res.sources 로 받음
+    #   → 화면의 send()에서 res.reply, res.conversation, res.photo, res.sources, res.bins, res.links 로 받음
+    # result = reply, sources(RAG 출처), bins(자판기 카드), links(이동 버튼). 셋 다 저장하지 않음 → 다시 연 대화에는 없음
     return {
-        "reply": reply,
+        **result,
         "conversation": conversation,
         "photo": photo_info(user.id) if body.image else None,
-        "sources": sources,  # RAG 출처 (저장하지 않음 → 지난 대화를 다시 열면 출처는 안 보임)
     }
 
 

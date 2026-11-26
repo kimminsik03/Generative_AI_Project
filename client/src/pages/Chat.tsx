@@ -4,9 +4,10 @@
 // - 🎤 녹음 → 서버 STT → 입력창에 글자 넣기 / 🔊 봇 답변 → 서버 TTS → 재생
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { Link } from "react-router-dom";
-import { api } from "../api";
+import { api, errorMessage } from "../api";
 import { useAuth } from "../auth/AuthContext";
 import { getPosition } from "../bins";
+import { formatDistance } from "../format";
 import { resizeImage, speechToText, textToSpeech } from "../chatApi";
 import Icon from "../components/Icon";
 import VoiceMeter from "../components/VoiceMeter";
@@ -16,7 +17,7 @@ const HISTORY_MAX = 10; // 비로그인 사용자가 같이 보내는 이전 메
 const HISTORY_CONTENT_MAX = 2000;
 const RECORD_MAX_MS = 30_000; // 녹음 최대 30초
 const DEFAULT_PHOTO_QUESTION = "사진 속 물건은 어떻게 분리배출해?";
-const EXAMPLES = ["페트병 라벨은 떼야 해?", "깨진 유리는 어떻게 버려?", "근처 자판기 알려줘"];
+const EXAMPLES = ["페트병 라벨은 떼야 해?", "음료 캔은 어떻게 버려?", "근처 자판기 알려줘"];
 
 // RAG 출처 하나 (서버 rag.py의 source_list). 예: 환경부 지침 2쪽 "라. 금속캔 / 기타캔류(부탄가스...)"
 type Source = {
@@ -24,6 +25,23 @@ type Source = {
   page: string;
   item: string;
   detail: string;
+};
+
+// 챗봇이 자판기 함수로 찾은 자판기 (서버 chat.py의 tool_bins). 말풍선 아래 [지도에서 보기] 링크로 보여준다
+type ChatBin = {
+  id: number;
+  name: string;
+  address: string | null; // DB에 주소 칸이 있을 때만 값이 있음
+  fill_level: number;
+  distance_km: number | null; // 위치를 모르면 null
+  hours: string; // 운영 시간 문구 (예: "평일 09:00~18:00")
+  open_now: boolean; // 지금 운영 중인지
+};
+
+// 말풍선 아래 이동 버튼 (서버 chat.py의 make_links가 정함). 예: { label: "인증하러 가기", to: "/recycle" }
+type ChatLink = {
+  label: string;
+  to: string;
 };
 
 type Message = {
@@ -34,6 +52,8 @@ type Message = {
   hasImage: boolean;
   dbId?: number; // 저장된 메시지 id (다시 연 대화의 사진을 서버에서 불러올 때 사용)
   sources?: Source[]; // 봇 답의 참고 자료 (방금 받은 답에만 있음. 저장하지 않아 다시 연 대화에는 없음)
+  bins?: ChatBin[]; // 봇이 안내한 자판기 (방금 받은 답에만 있음. 저장하지 않음)
+  links?: ChatLink[]; // 이동 버튼 (방금 받은 답에만 있음. 저장하지 않음)
 };
 
 type Conversation = {
@@ -54,15 +74,13 @@ type ChatResponse = {
   conversation: Conversation | null;
   photo: PhotoInfo | null;
   sources: Source[];
+  bins: ChatBin[];
+  links: ChatLink[];
 };
 
 type ConversationDetail = Conversation & {
   messages: { id: number; role: "user" | "assistant"; content: string; has_image: boolean }[];
 };
-
-function errorMessage(err: unknown, fallback: string) {
-  return err instanceof Error ? err.message : fallback;
-}
 
 // 로그인·로그아웃하면 key가 바뀌어 화면 상태가 처음부터 다시 시작된다.
 // Chat()은 직접 화면을 그리지 않고, 로그인 여부(loggedIn)만 ChatRoom에 넘겨준다.
@@ -240,7 +258,15 @@ function ChatRoom({ loggedIn }: { loggedIn: boolean }) {
       // [5] 성공: 서버가 준 답(res.reply)과 참고 자료(res.sources)로 봇 말풍선 추가
       setMessages((prev) => [
         ...prev,
-        { key: nextKey(), role: "assistant", content: res.reply, hasImage: false, sources: res.sources },
+        {
+          key: nextKey(),
+          role: "assistant",
+          content: res.reply,
+          hasImage: false,
+          sources: res.sources,
+          bins: res.bins,
+          links: res.links,
+        },
       ]);
       if (res.conversation) {
         setConversationId(res.conversation.id); // 새 대화였으면 서버가 만든 번호를 기억 → 다음 질문부터 이어짐
@@ -494,6 +520,38 @@ function ChatRoom({ loggedIn }: { loggedIn: boolean }) {
                     ))}
                   </ul>
                 </details>
+              )}
+              {/* 자판기 안내: 누르면 지도에서 그 자판기 위치로 바로 이동 (/map?bin=번호) */}
+              {m.bins && m.bins.length > 0 && (
+                <ul className="chat-bins">
+                  {m.bins.map((b) => (
+                    <li key={b.id}>
+                      <Link to={`/map?bin=${b.id}`} className="chat-bin">
+                        <span className="chat-bin-name">{b.name}</span>
+                        {b.address && <span className="chat-bin-address">{b.address}</span>}
+                        <span className="chat-bin-meta">
+                          {b.fill_level}% 참
+                          {b.distance_km !== null && ` · ${formatDistance(b.distance_km)}`}
+                          {` · ${b.hours} `}
+                          <span className={b.open_now ? "bin-open" : "bin-closed"}>
+                            {b.open_now ? "운영 중" : "운영 종료"}
+                          </span>
+                          <span className="chat-bin-go">지도에서 보기 →</span>
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {/* 이동 버튼: 자판기 질문이면 [인증하러 가기], 포인트 질문이면 [포인트 내역 보기]·[환전하기] 등 */}
+              {m.links && m.links.length > 0 && (
+                <div className="chat-links">
+                  {m.links.map((link) => (
+                    <Link key={link.to} to={link.to} className="chat-link">
+                      {link.label} →
+                    </Link>
+                  ))}
+                </div>
               )}
               {/* 듣기 버튼: 봇 말풍선(assistant)에만. 재생 중인 말풍선만 "멈추기"로 바뀜 (7단계 togglePlay) */}
               {m.role === "assistant" && (
