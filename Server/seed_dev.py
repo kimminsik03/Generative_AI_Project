@@ -5,10 +5,11 @@
     Server\\venv\\Scripts\\python Server\\seed_dev.py --clean  # 임시 데이터만 지우기
 
 - 자판기는 만들지 않고, load_bins.py로 넣은 실제 자판기 앞 4곳(id 순)에 적립 기록을 남긴다. (load_bins.py 먼저 실행)
-- 테스트 회원: test@rebin.dev / test1234 (적립 기록과 환전 신청 1건 포함)
+- 테스트 회원: test@rebin.dev (비밀번호는 실행할 때마다 무작위로 만들어 화면에 한 번 출력, 적립 기록과 환전 신청 1건 포함)
 - 실제 사용자 데이터는 건드리지 않는다. (테스트 회원 것만 지움)
 """
 
+import secrets
 import sys
 from datetime import datetime, timedelta, timezone
 
@@ -16,7 +17,7 @@ from db import supabase
 from recycle import POINTS
 
 TEST_EMAIL = "test@rebin.dev"
-TEST_PASSWORD = "test1234"
+TEST_PASSWORD = secrets.token_urlsafe(9)
 TEST_NAME = "테스트회원"
 TEST_PHONE = "01000000000"
 

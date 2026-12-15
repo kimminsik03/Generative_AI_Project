@@ -1,15 +1,15 @@
 # ReBin (리빈) 프로젝트 안내
-
+ 
 재활용 웹사이트. 페트병 자판기 위치·찬 정도를 지도에서 보고, 인증으로 포인트를 쌓고,
 분리배출 방법은 챗봇에게 묻는다. 수퍼빈 앱을 벤치마크로 하되 이름·색·문구는 자체 제작.
-
+ 
 - 마감: 2026-12-15(화) 제출 (11/24 변경, 원래 12/11). 시연은 로컬(배포 안 함)
 - 팀: 2명. 팀장(민식)이 서버와 핵심 기능, 팀원(석민)이 지도·자판기 자료·메뉴 페이지 담당
 - 실제 자판기와 연동하지 않음. 자판기 위치·받는 품목은 수퍼빈 공개 자료(1회 수집), 찬 정도·운영 시간·인증·환전은 시뮬레이션
 - **11/26 기능 개발 완료.** 남은 일: 기능 테스트(석민), 기능·코드 이해, 발표 자료
-
+ 
 ## 기술 스택
-
+ 
 | 구분 | 기술 |
 |---|---|
 | client | React 19, TypeScript, Vite 8, react-router-dom, ESLint |
@@ -18,9 +18,9 @@
 | 챗봇 | OpenAI API (`openai` 패키지). 채팅 `gpt-5.4-mini`(function calling), STT `gpt-4o-mini-transcribe`, TTS `gpt-4o-mini-tts` |
 | RAG | LangChain(`langchain-openai`, `langchain-chroma`) + Chroma 로컬 DB(`Server/chroma_DB/`), 임베딩 `text-embedding-3-large` |
 | 지도 | 네이버 지도 Web Dynamic Map |
-
+ 
 ## 폴더 구조
-
+ 
 ```
 Generative_AI_Project/
 ├── .env                  server + client 공용 환경변수 (커밋 금지)
@@ -37,18 +37,18 @@ Generative_AI_Project/
                           src/ (App.tsx, main.tsx, api.ts, bins.ts, chatApi.ts, format.ts, theme.ts, styles.css,
                                 auth/, components/, pages/, assets/)
 ```
-
+ 
 ## 실행
-
+ 
 - `npm run dev`: 남은 서버 프로세스 정리 후 server + client 동시 실행
 - `npm run dev:server`: `cd Server && venv\Scripts\python -m uvicorn main:app --reload` (8000 포트)
 - `npm run dev:client`: client 실행 (5173 포트, `/api`는 8000으로 프록시)
 - `npm run stop`: 8000 포트를 점유한 프로세스 종료
 - Python 패키지 설치는 반드시 `Server\venv\Scripts\python -m pip install ...` (전역 설치 금지)
 - `.env` 수정 후에는 server와 client 모두 재시작
-
+ 
 ## 반드시 지킬 규칙
-
+ 
 1. **Supabase는 서버에서만 사용한다.** client는 `/api/...`로만 요청하고 supabase-js를 쓰지 않는다.
 2. **비밀 키는 서버 전용.** `SUPABASE_KEY`(sb_secret), `OPENAI_API_KEY`는 client 코드에 절대 넣지 않는다.
    `VITE_`로 시작하는 변수만 브라우저에 노출되므로 비밀 키 이름에 `VITE_`를 붙이지 않는다.
@@ -62,9 +62,9 @@ Generative_AI_Project/
    **나이트 모드(11/26)**: `:root[data-theme="dark"]`에 같은 변수의 어두운 값. **색 변수를 추가하면 나이트 모드 값도 같이 적을 것.**
    푸터의 `components/ThemeToggle.tsx` [데이 | 나이트] → `src/theme.ts`(localStorage `rebin-theme`) → `<html data-theme>`. 깜빡임 방지로 `index.html` 스크립트가 먼저 적용. 상단 로고는 나이트에서 filter로 흰색
 8. **코드 스타일**: 한 줄에 한 문장. 짧아도 세미콜론으로 이어 쓰지 않고 줄을 나눈다.
-
+ 
 ## 로그인 방식 (`Server/auth.py`)
-
+ 
 - 서버가 Supabase Auth로 가입·로그인을 처리하고, access token·refresh token을 **HttpOnly 쿠키**(SameSite=Lax)에 저장한다.
 - 세션 유지 시간: **마지막 요청 후 1시간**(`SESSION_MAX_AGE`). 로그인 상태로 요청할 때마다 refresh 쿠키를 1시간으로 다시 채움 → 쓰는 동안은 안 끊기고, 1시간 쉬면 로그아웃 (11/26, 원래 30일)
 - client는 토큰을 직접 다루지 않고, `GET /api/auth/me`로 로그인 상태를 확인한다. (`client/src/auth/`의 `useAuth()`)
@@ -78,9 +78,9 @@ Generative_AI_Project/
 - 비로그인도 쓸 수 있는 API(챗봇·음성)는 `get_optional_user(request, response)` (미로그인이면 None)
 - 오류 원문은 서버 로그(`uvicorn.error`)에만 남기고, 응답에는 정해 둔 한국어 문구만 보낸다.
 - client 요청은 `api.ts`: `api()`(JSON), `apiFetch()`(파일 요청 기본, chatApi.ts가 사용), `errorMessage(err, 기본 문구)`(catch에서 화면 문구)
-
+ 
 ## DB (Supabase, 모든 테이블 RLS 활성화 · 서버는 secret 키로 접근)
-
+ 
 | 테이블 | 칸 | 비고 |
 |---|---|---|
 | (Supabase Auth) | id(uuid), email, password | 이메일·비밀번호는 Auth가 관리 (bcrypt라 72바이트까지만 의미 있음) |
@@ -91,13 +91,13 @@ Generative_AI_Project/
 | `chat_conversations` | id, user_id(cascade), title(첫 질문 앞 30자), created_at, updated_at | 로그인 사용자 대화. 사용자당 최대 10개, 넘으면 updated_at 오래된 것부터 서버가 삭제 |
 | `chat_messages` | id, conversation_id(chat_conversations 참조, cascade), role(`user`/`assistant`), content, has_image(기본 false), image(text, 사진 data URL), created_at | 사진은 대화를 다시 열 때 보여주기용. 목록 API에서는 image 칸을 빼고 조회 |
 | `photo_uploads` | id, user_id(cascade), cost(>=0, 무료 0 · 추가 20), created_at | 챗봇 사진 질문 기록 (하루 개수 세기 + 포인트 차감) |
-
+ 
 - 글자 칸은 모두 `text`(길이 제한 없음) → 길이 제한은 서버 코드가 검사. DB 제약은 전화번호 형식, 개수·금액 > 0, 운영 정보 범위
 - 보유 포인트는 저장하지 않고 계산: `recycle_logs.points 합계 - redemptions.amount 합계 - photo_uploads.cost 합계`
 - 여러 행을 한 번에 insert할 때 빠진 칸은 기본값이 아니라 null이 된다 (chat_messages.has_image는 꼭 적기)
-
+ 
 ## 서버 API
-
+ 
 | 방식 | 주소 | 하는 일 |
 |---|---|---|
 | POST | `/api/auth/register` | 회원가입 `{ email, password, name, phone }` |
@@ -122,9 +122,9 @@ Generative_AI_Project/
 | GET | `/api/chat/messages/{id}/image` | 올렸던 사진 이미지 (본인 대화만, 아니면 404. 화면 `<img src>`용) |
 | POST | `/api/chat/stt` | 녹음 → 글자. form-data `audio` (webm/mp4/mp3/ogg/wav, 3MB) → `{ text }` |
 | POST | `/api/chat/tts` | 글자 → mp3. `{ text }` (1,000자). 괄호 안은 빼고, 숫자 뒤 P는 "포인트"로 읽음 |
-
+ 
 ## 기능 규칙
-
+ 
 - **인증 = 넣기 전에 본인 확인**: 자판기 앞에서 먼저 "누구인지" 인증하고(로그인 세션으로 확인), 그다음 병·캔을 넣는다.
   흐름: 인증 버튼 → 자판기 선택(운영 종료·가득 찬 곳은 선택 불가) → 본인 확인 → 그 자판기가 받는 품목·개수 입력(투입 시뮬레이션) → 서버가 검사·포인트 계산 후 `recycle_logs` 저장.
 - **item_type 값**: `pet`(페트병), `can`(캔). 화면 표시 이름은 client `format.ts`의 `ITEM_LABELS`, 서버 안내 문구는 `recycle.py`의 `ITEM_NAMES`.
@@ -157,9 +157,9 @@ Generative_AI_Project/
     범위는 환경부 지침(전국 공통)만. 지역 자료는 넣지 않기로 결정(11/24). 구청 안내 문구는 자료에 없고 지역마다 다른 항목일 때만.
     자료 수정 시 `Server\venv\Scripts\python Server\build_rag_db.py` 다시 실행(`--test`는 검색만) + 서버 재시작
   - 수익 모델(발표용): 지금은 포인트로 사진 추가, 확장으로 유료 회원·지자체/운영사 제휴 (README "수익 모델" 참고)
-
+ 
 ## 화면
-
+ 
 - 메뉴(`App.tsx`): 홈, 챗봇, 지도, (로그인 시) 마이페이지, **기타 ▾**(자주 묻는 질문·공지사항·이용약관 펼침, `MORE_LINKS`), 로그인 시 이름·로그아웃 / 비로그인 시 **[로그인 / 회원가입]** 테두리 버튼 하나.
   로그인·회원가입 화면 맨 위에 탭 `components/AuthTabs.tsx`로 서로 오감. 700px 이하는 햄버거 메뉴
 - 홈: 소개(제목 "헷갈리면 묻고, 넣으면 쌓이고" + 오른쪽 [리빈봇에게 묻기] 채움·[자판기 찾기] 테두리)
@@ -168,7 +168,7 @@ Generative_AI_Project/
 - 지도(`MapPage.tsx`, 팀원 작성 + 팀장 연결): `GET /api/bins`로 마커(찬 정도별 색), 정보창에 주소·찬 정도·투입 가능·1인당 개수·운영 시간. `/map?bin=번호`면 그 자판기로 이동·정보창(챗봇 카드용)
 - 마이페이지 → 내 정보 관리(`/account`): 기본 정보, 비밀번호 변경, 맨 아래 회원 탈퇴 카드(비밀번호 + "확인했어요" 체크 + 확인 창)
 - 접속 팝업(`components/OpenPopup.tsx`, App.tsx 맨 아래): "리빈 v1 오픈" [일주일 동안 안 보기](localStorage `rebin-popup-hide-until`) [닫기], 바깥·Esc로도 닫힘
-- 푸터(`components/Footer.tsx`, App.tsx의 `<main>` 다음): 소개 + GitHub 아이콘(팀장 프로필, 저장소가 Private라) + [데이 | 나이트] + 서비스·내 계정·도움말 링크,
+- 푸터(`components/Footer.tsx`, App.tsx의 `<main>` 다음): 소개 + GitHub 아이콘(팀장 프로필) + [데이 | 나이트] + 서비스·내 계정·도움말 링크,
   아래줄 개인정보 처리방침(`/terms#privacy`)·이용약관(`/terms`)·저작권. 색은 `--footer-bg`·`--footer-text`. `#root`를 세로 flex로 해서 짧은 페이지에서도 맨 아래에 붙음
 - 로고: `client/src/assets/logo-original.png`(Nano Banana 생성, 흰 배경 원본)에서 흰 배경을 지워 만든 투명 PNG 2개.
   `logo.png`(초록, 상단 메뉴 40px) · `logo-white.png`(흰색, 푸터 52px). 이미지 색은 CSS 변수로 안 바뀌므로 사이트 색을 바꾸면 로고도 다시 만들 것.
@@ -182,9 +182,9 @@ Generative_AI_Project/
   파라미터 이름은 반드시 `ncpKeyId` (옛 이름 `ncpClientId`는 인증 실패).
   지도 페이지에서는 스크립트를 또 넣지 말고 바로 `new naver.maps.Map(div, {...})`를 쓰면 된다. 타입은 `@types/navermaps` 설치·등록됨.
   NCP 콘솔 Web 서비스 URL에는 `http://localhost` 등록됨(포트 없이). 배포 시 배포 주소 추가
-
+ 
 ## 문서
-
+ 
 - `README.md` = 프로젝트 개요(동기·요구사항·진행 상황·데이터 출처·일정). 기능이 완료되면 "요구사항과 진행 상황" 표도 갱신
 - `docs/팀원-가이드.md` = 팀원 할 일(기능 테스트 체크리스트)·규칙·Claude 무료 버전 사용법
 - `docs/환경-구축-가이드.md` = 프로그램 설치·clone·패키지·.env·실행, Windows 전용 (설치·실행 명령이 바뀌면 이 파일을 고칠 것)
@@ -193,18 +193,18 @@ Generative_AI_Project/
   **기능 완료·API 추가·파일 추가 시 이 파일의 진행 상황 표와 API 표도 같이 갱신할 것.**
 - `docs/코드-읽기-가이드.md` = 팀장 공부용. 기능별 흐름 그림 + 표(순서·파일·부분·줄 링크·하는 일) + 설명·주석 진행 상황(챗봇 1·2·4·6·7·9(RAG)단계만 설명·주석 완료, 나머지 ⬜).
   기능 추가나 큰 수정으로 줄이 바뀌면 이 문서의 줄 번호도 갱신할 것
-
+ 
 ## 데이터·도구
-
+ 
 - 자판기: `Server\venv\Scripts\python Server\load_bins.py`가 `data_collection/incheon_bins.json`(이름·주소·좌표) + `incheon_pet_locations.json`(받는 품목)을 DB `bins`에 넣음.
   "[테스트]" 자판기·그 적립 기록 삭제, 같은 이름은 정보만 다시 채움(중복 없음). 인천 58곳만 사용(서울 자료는 안 씀). 필요한 DB 칸 SQL은 파일 맨 위 설명
 - 회원: 11/26 회원 전체 삭제(사용자 요청). 지금은 팀장 본인 계정만 있고, 시연도 그 계정으로 함
-- 개발용 테스트 회원: `Server\venv\Scripts\python Server\seed_dev.py` (다시 만들기) / `--clean` (지우기). `test@rebin.dev` / `test1234` (보유 480P), 적립 기록은 실제 자판기 앞 4곳(id 순). `load_bins.py` 먼저
-- GitHub 저장소 `kimminsik03/Generative_AI_Project` (Private, `main`만 있음 — 11/26 feature 브랜치 삭제). `.env`·`venv`·`node_modules`·`chroma_DB` 제외.
+- 개발용 테스트 회원: `Server\venv\Scripts\python Server\seed_dev.py` (다시 만들기) / `--clean` (지우기). `test@rebin.dev` (비밀번호는 실행할 때 화면에 출력되는 무작위 값, 보유 480P), 적립 기록은 실제 자판기 앞 4곳(id 순). `load_bins.py` 먼저
+- GitHub 저장소 `kimminsik03/Generative_AI_Project` (`main`만 있음 — 11/26 feature 브랜치 삭제). `.env`·`venv`·`node_modules`·`chroma_DB` 제외.
   **git 규칙:** 팀장은 브랜치 없이 `main`에 직접 커밋(push 전 동작 확인 + `git pull` 먼저), 팀원은 `feature/작업이름` 브랜치 → PR → 팀장이 Merge.
-
+ 
 ## 진행 상황
-
+ 
 | 기능 | 상태 |
 |---|---|
 | 환경 구축, Supabase 연결, 화면 틀 | ✅ 11/17 |
@@ -218,9 +218,9 @@ Generative_AI_Project/
 | 메뉴 정리, 나이트 모드, 접속 팝업, 푸터 GitHub, 코드 정리 | ✅ 11/26 |
 | 기능 테스트 (석민) | ⬜ |
 | 기능·코드 이해 (코드 읽기 가이드), 발표 자료 (팀장) | ⬜ |
-
+ 
 ## 일정
-
+ 
 | 기간 | 팀원 | 팀장 |
 |---|---|---|
 | 1주 (~11/22) | 자판기 자료 조사, 메뉴·FAQ·약관 페이지 ✅ | 환경 구축, 회원가입·로그인, 홈, 인증·포인트 ✅ |
@@ -228,3 +228,4 @@ Generative_AI_Project/
 | 11/27(금) | 팀장과 만남: 기능 테스트 분담, 발표 역할 정하기 | |
 | 3주 (11/30~12/11) | 기능 테스트, 시험 준비 | 기능·코드 이해, 발표 자료, 시연 준비 |
 | 12/15(화) | 제출 · 시연(팀장 노트북, 로컬) | |
+ 
